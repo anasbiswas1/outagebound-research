@@ -124,6 +124,7 @@ SEEDS = {
     "development_7": 2026123001,
     "calibration_7": 2026123002,
     "test_7": 2026123003,           # used in notebook 10 only
+    "matched_7": 2026123004,        # matched control: twin windows whose truth and bank share the pilot's parameters
     "development_19": 2026123011,
     "tuning_19": 2026123012,
     "test_19": 2026123013,
