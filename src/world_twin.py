@@ -6,7 +6,8 @@ when its share gives it at least the service floor. Served users are stored as b
 
 Telemetry for a window is the user count per cell, split into the inner and outer half of the cell area, and the
 measured load per cell. The window's truth placement and its bank of K placements are drawn from the same telemetry.
-Notebook 01 fits this model to the reference world; until then it is also the truth of the matched control.
+Notebook 01 fits two of its parameters to the reference world (a path-loss offset and the efficiency of the rate
+formula); with the pilot's values it is also the truth of the matched control.
 """
 from __future__ import annotations
 
@@ -28,6 +29,21 @@ BIAS = 10 ** (cf.SHED_BIAS_DB / 10)
 N0 = 10 ** (cf.NOISE_DBM / 10.0)
 NEED_SCALE = cf.SERVICE_FLOOR_BPS / cf.BANDWIDTH_HZ
 ON, SHED, OFF = cf.ON, cf.SHED, cf.OFF
+
+# Parameters fitted to the reference world in notebook 01. The defaults are the pilot's values (the matched control).
+PARAMS = {"pl_offset_db": 0.0, "se_factor": 0.6}
+
+
+def set_params(**kw):
+    unknown = set(kw) - set(PARAMS)
+    if unknown:
+        raise KeyError(unknown)
+    PARAMS.update({k: float(v) for k, v in kw.items()})
+
+
+def load_params(path):
+    import json
+    set_params(**json.loads(open(path).read())["params"])
 
 # ----------------------------------------------------------------------------- layout
 A1 = np.array([1.0, 0.0]) * cf.ISD_M
@@ -70,7 +86,7 @@ def draw_power(rng, n_in, n_out):
     diff = pos[:, None, None, :] - (CELLS[None, :, None, :] + IMAGES[None, None, :, :])
     d = np.sqrt((diff ** 2).sum(-1)).min(-1)
     d = np.maximum(d, 35.0)
-    pl = 128.1 + 37.6 * np.log10(d / 1000.0)
+    pl = 128.1 + PARAMS["pl_offset_db"] + 37.6 * np.log10(d / 1000.0)
     sh = rng.normal(0.0, cf.SHADOW_DB, size=pl.shape)
     wall = np.where(rng.random(pl.shape[0]) < cf.INDOOR_SHARE, cf.INDOOR_LOSS_DB, 0.0)[:, None]
     return 10 ** ((cf.TX_DBM + cf.GAIN_DB - pl - sh - wall) / 10.0)
@@ -170,7 +186,7 @@ def popcount(v):
 
 
 @nb.njit(parallel=True, cache=True)
-def served_tables(P, levels, rho_base, n0, need_scale, sinr_min, se_cap, bias_gain):
+def served_tables(P, levels, rho_base, n0, need_scale, sinr_min, se_cap, bias_gain, se_factor):
     U, nj = P.shape
     nc = levels.shape[0]
     W = (U + 63) // 64
@@ -208,7 +224,7 @@ def served_tables(P, levels, rho_base, n0, need_scale, sinr_min, se_cap, bias_ga
                     ps = P[u, best]
                     sinr = ps / (n0 + tot - rho[best] * ps)
                     if sinr >= sinr_min:
-                        se = 0.6 * np.log2(1.0 + sinr)
+                        se = se_factor * np.log2(1.0 + sinr)
                         if se > se_cap:
                             se = se_cap
                         cell[u] = best
@@ -258,7 +274,7 @@ def baseline_use(P):
     rho = np.zeros(J)
     lv = LEVELS[BASE:BASE + 1]
     for _ in range(8):
-        _, util = served_tables(P, lv, rho, N0, NEED_SCALE, SINR_MIN, cf.SPECTRAL_CAP, BIAS)
+        _, util = served_tables(P, lv, rho, N0, NEED_SCALE, SINR_MIN, cf.SPECTRAL_CAP, BIAS, PARAMS["se_factor"])
         rho = util[0].copy()
     return rho
 
@@ -300,7 +316,7 @@ class Placement:
 
 def placement_from_power(P: np.ndarray) -> Placement:
     rho = baseline_use(P)
-    bits, _ = served_tables(P, LEVELS, rho, N0, NEED_SCALE, SINR_MIN, cf.SPECTRAL_CAP, BIAS)
+    bits, _ = served_tables(P, LEVELS, rho, N0, NEED_SCALE, SINR_MIN, cf.SPECTRAL_CAP, BIAS, PARAMS["se_factor"])
     home = OWNER[np.argmax(P, axis=1)]
     return Placement(bits=bits, home=home, rho=rho)
 
@@ -335,3 +351,10 @@ def draw_window(seed_seq, K: int = cf.K_BANK) -> Window:
 
 def window_seeds(name: str, n: int):
     return np.random.SeedSequence(cf.SEEDS[name]).spawn(n)
+
+
+def bank_from_telemetry(n_in, n_out, seed_seq, K: int = cf.K_BANK) -> list:
+    """The gate's bank for a window whose truth comes from elsewhere (the reference world): K placements drawn
+    from the window's telemetry with the twin's current parameters."""
+    rng = np.random.default_rng(seed_seq)
+    return [placement_from_power(draw_power(rng, n_in, n_out)) for _ in range(K)]

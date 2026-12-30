@@ -49,3 +49,41 @@ on it is run. The plan itself (`docs/plan_v2_1.md`) is not edited.
 14. **Pass marks.** Copied from Section 5 into `config.PASS_MARKS` unchanged.
 15. **Menu at 7 cells.** Under the request limit every one of the 288 settings can be reached in one window from any
     standing setting, so the menu of a window is the whole list.
+
+## Amendment 1 (notebook 01, 30 December 2026): the reference world's level of detail, telemetry and the twin fit
+
+1. **Reference world.** Sionna 2.2.1 (`sionna-no-rt`, Apache-2.0), TR 38.901 urban macro channels at 3.5 GHz with
+   line of sight drawn per link, shadow fading, low-loss outdoor-to-indoor loss and frequency-selective fading; seven
+   omnidirectional cells (46 dBm, 12 dBi, 25 m) with wrap-around; users at 1.5 m outdoors and on floors 1 to 8 of
+   4- to 8-floor buildings indoors (80 in 100 indoors); 20 MHz at 30 kHz (51 resource blocks in 13 groups of 4, the
+   last of 3), noise figure 9 dB. All values are in `config.REF`.
+2. **Serving rule, made concrete.** Each window is a burst of 80 slots of 0.5 ms with one channel draw. Every user
+   has the service floor's worth of data for the burst (1,200 bits). Users attach to the strongest cell that is on
+   (a cell that sheds load is 3 dB less attractive). Each cell gives each resource-block group to the user with the
+   highest proportional-fair metric (achievable rate over discounted past rate, discount 0.98) among users whose
+   buffers are not yet covered; Sionna's own PF scheduler has no buffers, so the metric is used inside this rule. The
+   achievable rate on a group comes from a table of expected bits per resource element against SINR, built from
+   Sionna's link adaptation and block error tables. Each scheduled user's modulation and coding is chosen by Sionna's
+   inner-loop link adaptation at a 10 in 100 block error target on the effective SINR of its allocation (the mean
+   of log2(1 + SINR) over its groups), and decoding is drawn from Sionna's block error tables; a failed block stays
+   in the buffer. Interference on a group comes from neighbouring cells that used it in the previous slot (every cell
+   that is on, in the first slot). A user is served when its buffer is delivered within the burst. Channels are
+   generated in calls of at most 512 users, because the library correlates large-scale fading across all users of a
+   call; the correlation between users in different calls is not modelled.
+3. **Telemetry.** The user counts per cell (inner and outer half) as before, and the measured baseline use: the share
+   of resource-block-group slots used at baseline in the burst. A user's home tenant is the owner of the cell with the
+   strongest received power at baseline.
+4. **Load at 7 cells.** Development, calibration and test windows keep the pilot's load draw (`world_twin.draw_counts`),
+   so the three sets come from one distribution. The daily profile from the Milan records (4 to 10 November 2013, the
+   busiest 2 x 2 block of squares and its six neighbours about 500 m away) is built in notebook 01 and first used by the
+   time runs of notebook 04. If the records cannot be fetched or read, the synthetic profile is used and the reason
+   recorded.
+5. **Twin fit.** Path-loss offset on {0, 5, ..., 30} dB and rate efficiency on {0.4, 0.5, ..., 1.0}, chosen by the
+   smallest mean absolute difference (share of all users) of lost users over all settings plus the same difference
+   for users served at baseline, on 30 development windows with 2 placements each. A best point on the edge of the
+   grid is reported as such. The result is saved in
+   `reports/01_twin_fit.json` and loaded by later notebooks for the reference-world study; the matched control keeps
+   the pilot's values. The twin's error is measured on all 100 development windows with banks of 16, with a preview of
+   each window's margin score; the preview does not set the margin.
+6. **Records.** Served tables stay in the Drive store (`store/ref7/`); the repository holds per-window summaries
+   (`records/windows_7.csv`, calibration rows without truth summaries) and a SHA-256 manifest (`records/ref7_manifest.csv`).

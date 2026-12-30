@@ -54,6 +54,30 @@ CROWD_SHARE, CROWD_LO, CROWD_HI = 0.30, 3.0, 4.5
 TAU_SLEEP, TAU_SHED = 0.35, 0.90  # scripted honest policy: sleep below, shed load above this use of the own cell
 INNER_SHARE = 0.5                # telemetry counts users per cell split into the inner and outer half of the area
 
+# ----------------------------------------------------------------------------- the reference world (Section 8.1, notebook 01)
+REF = {
+    "fc": 3.5e9,             # carrier, Hz
+    "scs": 30e3,             # subcarrier spacing, Hz
+    "n_prb": 51,             # 20 MHz at 30 kHz
+    "rbg_prb": 4,            # resource blocks per scheduling group (13 groups)
+    "data_symbols": 12,      # data symbols per slot after control and reference signals
+    "slots": 80,             # simulated burst per window
+    "slot_s": 0.5e-3,        # slot length, s
+    "tx_dbm": 46.0,
+    "bs_gain_db": 12.0,      # antenna gain of the omnidirectional cells
+    "nf_db": 9.0,            # user receiver noise figure
+    "bs_height": 25.0,
+    "ut_height": 1.5,
+    "o2i": "low",            # TR 38.901 low-loss building model
+    "indoor_share": 0.8,
+    "cio_shed_db": -3.0,     # a cell that sheds load is this much less attractive
+    "bler_target": 0.1,
+    "pf_beta": 0.98,         # proportional fairness averaging
+    "mcs_table": 1,
+    "se_cutoff": 0.05,       # bits per resource element below which a group is not schedulable for the user
+    "chunk": 512,            # users per channel call
+}
+
 # ----------------------------------------------------------------------------- requests, leases, windows (Sections 7.6, 8.2)
 WINDOW_MINUTES = 15
 REQUESTS_PER_CELL = 1            # one request per cell per window ...

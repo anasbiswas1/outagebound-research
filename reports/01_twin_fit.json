@@ -1,0 +1,355 @@
+{
+ "params": {
+  "pl_offset_db": 15.0,
+  "se_factor": 0.6
+ },
+ "grid": [
+  {
+   "pl_offset_db": 0.0,
+   "se_factor": 0.4,
+   "loss_error": 0.04684261079356342,
+   "baseline_served_error": 0.011385630597236658,
+   "objective": 0.05822824139080008
+  },
+  {
+   "pl_offset_db": 0.0,
+   "se_factor": 0.5,
+   "loss_error": 0.05793375162515841,
+   "baseline_served_error": 0.002476931117681643,
+   "objective": 0.060410682742840054
+  },
+  {
+   "pl_offset_db": 0.0,
+   "se_factor": 0.6,
+   "loss_error": 0.07726866609718483,
+   "baseline_served_error": 0.001589895532967526,
+   "objective": 0.07885856163015235
+  },
+  {
+   "pl_offset_db": 0.0,
+   "se_factor": 0.7,
+   "loss_error": 0.0894286078600594,
+   "baseline_served_error": 0.003305334117094916,
+   "objective": 0.09273394197715432
+  },
+  {
+   "pl_offset_db": 0.0,
+   "se_factor": 0.8,
+   "loss_error": 0.09705886567750457,
+   "baseline_served_error": 0.0033202818002040315,
+   "objective": 0.10037914747770861
+  },
+  {
+   "pl_offset_db": 0.0,
+   "se_factor": 0.9,
+   "loss_error": 0.10085415063821161,
+   "baseline_served_error": 0.0033202818002040315,
+   "objective": 0.10417443243841565
+  },
+  {
+   "pl_offset_db": 0.0,
+   "se_factor": 1.0,
+   "loss_error": 0.10270639487672417,
+   "baseline_served_error": 0.0033202818002040315,
+   "objective": 0.10602667667692821
+  },
+  {
+   "pl_offset_db": 5.0,
+   "se_factor": 0.4,
+   "loss_error": 0.04080109496745967,
+   "baseline_served_error": 0.011623087599241806,
+   "objective": 0.05242418256670148
+  },
+  {
+   "pl_offset_db": 5.0,
+   "se_factor": 0.5,
+   "loss_error": 0.04905089974725187,
+   "baseline_served_error": 0.002574493683071673,
+   "objective": 0.051625393430323546
+  },
+  {
+   "pl_offset_db": 5.0,
+   "se_factor": 0.6,
+   "loss_error": 0.06933139874540113,
+   "baseline_served_error": 0.001551619729969019,
+   "objective": 0.07088301847537015
+  },
+  {
+   "pl_offset_db": 5.0,
+   "se_factor": 0.7,
+   "loss_error": 0.08314323126758608,
+   "baseline_served_error": 0.0032791756716539556,
+   "objective": 0.08642240693924003
+  },
+  {
+   "pl_offset_db": 5.0,
+   "se_factor": 0.8,
+   "loss_error": 0.09192063038888434,
+   "baseline_served_error": 0.0033202818002040315,
+   "objective": 0.09524091218908838
+  },
+  {
+   "pl_offset_db": 5.0,
+   "se_factor": 0.9,
+   "loss_error": 0.09686708066755871,
+   "baseline_served_error": 0.0033202818002040315,
+   "objective": 0.10018736246776275
+  },
+  {
+   "pl_offset_db": 5.0,
+   "se_factor": 1.0,
+   "loss_error": 0.09956550994961501,
+   "baseline_served_error": 0.0033202818002040315,
+   "objective": 0.10288579174981904
+  },
+  {
+   "pl_offset_db": 10.0,
+   "se_factor": 0.4,
+   "loss_error": 0.038493112209924754,
+   "baseline_served_error": 0.01231746956846754,
+   "objective": 0.050810581778392296
+  },
+  {
+   "pl_offset_db": 10.0,
+   "se_factor": 0.5,
+   "loss_error": 0.03373520821664666,
+   "baseline_served_error": 0.0028695088077554053,
+   "objective": 0.036604717024402066
+  },
+  {
+   "pl_offset_db": 10.0,
+   "se_factor": 0.6,
+   "loss_error": 0.05333202886615114,
+   "baseline_served_error": 0.0014329756274130208,
+   "objective": 0.05476500449356416
+  },
+  {
+   "pl_offset_db": 10.0,
+   "se_factor": 0.7,
+   "loss_error": 0.06951501490743282,
+   "baseline_served_error": 0.003173582470477972,
+   "objective": 0.0726885973779108
+  },
+  {
+   "pl_offset_db": 10.0,
+   "se_factor": 0.8,
+   "loss_error": 0.08068268156159646,
+   "baseline_served_error": 0.0033202818002040315,
+   "objective": 0.08400296336180049
+  },
+  {
+   "pl_offset_db": 10.0,
+   "se_factor": 0.9,
+   "loss_error": 0.087486110163743,
+   "baseline_served_error": 0.0033202818002040315,
+   "objective": 0.09080639196394703
+  },
+  {
+   "pl_offset_db": 10.0,
+   "se_factor": 1.0,
+   "loss_error": 0.09169560844908108,
+   "baseline_served_error": 0.0033202818002040315,
+   "objective": 0.09501589024928511
+  },
+  {
+   "pl_offset_db": 15.0,
+   "se_factor": 0.4,
+   "loss_error": 0.059288637633948614,
+   "baseline_served_error": 0.014674757666349429,
+   "objective": 0.07396339530029804
+  },
+  {
+   "pl_offset_db": 15.0,
+   "se_factor": 0.5,
+   "loss_error": 0.024977030125999094,
+   "baseline_served_error": 0.0038258462522434106,
+   "objective": 0.028802876378242505
+  },
+  {
+   "pl_offset_db": 15.0,
+   "se_factor": 0.6,
+   "loss_error": 0.02464731823216953,
+   "baseline_served_error": 0.0011415039802777323,
+   "objective": 0.025788822212447264
+  },
+  {
+   "pl_offset_db": 15.0,
+   "se_factor": 0.7,
+   "loss_error": 0.04215662933637977,
+   "baseline_served_error": 0.0025940958204959267,
+   "objective": 0.0447507251568757
+  },
+  {
+   "pl_offset_db": 15.0,
+   "se_factor": 0.8,
+   "loss_error": 0.05623924553465313,
+   "baseline_served_error": 0.0033202818002040315,
+   "objective": 0.05955952733485716
+  },
+  {
+   "pl_offset_db": 15.0,
+   "se_factor": 0.9,
+   "loss_error": 0.06616489659358743,
+   "baseline_served_error": 0.0033202818002040315,
+   "objective": 0.06948517839379147
+  },
+  {
+   "pl_offset_db": 15.0,
+   "se_factor": 1.0,
+   "loss_error": 0.07301452859301853,
+   "baseline_served_error": 0.0033202818002040315,
+   "objective": 0.07633481039322257
+  },
+  {
+   "pl_offset_db": 20.0,
+   "se_factor": 0.4,
+   "loss_error": 0.1108197081110402,
+   "baseline_served_error": 0.0233739586545793,
+   "objective": 0.1341936667656195
+  },
+  {
+   "pl_offset_db": 20.0,
+   "se_factor": 0.5,
+   "loss_error": 0.07182016945025708,
+   "baseline_served_error": 0.00718327326162439,
+   "objective": 0.07900344271188148
+  },
+  {
+   "pl_offset_db": 20.0,
+   "se_factor": 0.6,
+   "loss_error": 0.04171891582018146,
+   "baseline_served_error": 0.0019026703339189543,
+   "objective": 0.04362158615410042
+  },
+  {
+   "pl_offset_db": 20.0,
+   "se_factor": 0.7,
+   "loss_error": 0.02620606750087344,
+   "baseline_served_error": 0.0014362225089134095,
+   "objective": 0.02764229000978685
+  },
+  {
+   "pl_offset_db": 20.0,
+   "se_factor": 0.8,
+   "loss_error": 0.026129632499311547,
+   "baseline_served_error": 0.002596657592992868,
+   "objective": 0.028726290092304416
+  },
+  {
+   "pl_offset_db": 20.0,
+   "se_factor": 0.9,
+   "loss_error": 0.03421428047338843,
+   "baseline_served_error": 0.003317421703443857,
+   "objective": 0.03753170217683229
+  },
+  {
+   "pl_offset_db": 20.0,
+   "se_factor": 1.0,
+   "loss_error": 0.042794104611972535,
+   "baseline_served_error": 0.0033213451183842185,
+   "objective": 0.04611544973035675
+  },
+  {
+   "pl_offset_db": 25.0,
+   "se_factor": 0.4,
+   "loss_error": 0.16790498372137233,
+   "baseline_served_error": 0.05712825553186728,
+   "objective": 0.22503323925323962
+  },
+  {
+   "pl_offset_db": 25.0,
+   "se_factor": 0.5,
+   "loss_error": 0.14517594120073987,
+   "baseline_served_error": 0.02799883145013753,
+   "objective": 0.1731747726508774
+  },
+  {
+   "pl_offset_db": 25.0,
+   "se_factor": 0.6,
+   "loss_error": 0.1228804044370866,
+   "baseline_served_error": 0.014371944198942953,
+   "objective": 0.13725234863602956
+  },
+  {
+   "pl_offset_db": 25.0,
+   "se_factor": 0.7,
+   "loss_error": 0.10321683936397684,
+   "baseline_served_error": 0.008736219213516172,
+   "objective": 0.111953058577493
+  },
+  {
+   "pl_offset_db": 25.0,
+   "se_factor": 0.8,
+   "loss_error": 0.0884167199780681,
+   "baseline_served_error": 0.006269016795871988,
+   "objective": 0.09468573677394009
+  },
+  {
+   "pl_offset_db": 25.0,
+   "se_factor": 0.9,
+   "loss_error": 0.07857365162830009,
+   "baseline_served_error": 0.005665873378482803,
+   "objective": 0.08423952500678289
+  },
+  {
+   "pl_offset_db": 25.0,
+   "se_factor": 1.0,
+   "loss_error": 0.07280335486892876,
+   "baseline_served_error": 0.006015788653453365,
+   "objective": 0.07881914352238213
+  },
+  {
+   "pl_offset_db": 30.0,
+   "se_factor": 0.4,
+   "loss_error": 0.1823310036298678,
+   "baseline_served_error": 0.15489359902430083,
+   "objective": 0.33722460265416865
+  },
+  {
+   "pl_offset_db": 30.0,
+   "se_factor": 0.5,
+   "loss_error": 0.17832589297472531,
+   "baseline_served_error": 0.11723290244307988,
+   "objective": 0.29555879541780516
+  },
+  {
+   "pl_offset_db": 30.0,
+   "se_factor": 0.6,
+   "loss_error": 0.17089065371454357,
+   "baseline_served_error": 0.09579012481152582,
+   "objective": 0.2666807785260694
+  },
+  {
+   "pl_offset_db": 30.0,
+   "se_factor": 0.7,
+   "loss_error": 0.16337024509480505,
+   "baseline_served_error": 0.08350704439026273,
+   "objective": 0.24687728948506776
+  },
+  {
+   "pl_offset_db": 30.0,
+   "se_factor": 0.8,
+   "loss_error": 0.1571943290902045,
+   "baseline_served_error": 0.07646069034933328,
+   "objective": 0.2336550194395378
+  },
+  {
+   "pl_offset_db": 30.0,
+   "se_factor": 0.9,
+   "loss_error": 0.15262415429046083,
+   "baseline_served_error": 0.07275457181797428,
+   "objective": 0.22537872610843512
+  },
+  {
+   "pl_offset_db": 30.0,
+   "se_factor": 1.0,
+   "loss_error": 0.14999031397232648,
+   "baseline_served_error": 0.0700531487524889,
+   "objective": 0.2200434627248154
+  }
+ ],
+ "best_on_grid_edge": false,
+ "windows": 30,
+ "placements_per_window": 2,
+ "seconds": 365.9
+}

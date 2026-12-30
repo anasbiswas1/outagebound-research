@@ -1,0 +1,100 @@
+{
+ "windows": 10,
+ "neighbour": {
+  "pairs": 9120,
+  "users_compared": 17691442,
+  "violations": 0,
+  "largest_rise_db": 0.0
+ },
+ "load": {
+  "unserved_share_mean": 0.12784114461392165,
+  "unserved_share_mean_more_load": 0.181652407720685,
+  "windows_where_more_load_lowered_mean_loss": 0,
+  "settings_where_more_load_lowered_loss": 29,
+  "settings": 2880,
+  "per_window": [
+   {
+    "users": 2227,
+    "added": 561,
+    "unserved_share_mean": 0.08771607279777527,
+    "unserved_share_mean_more_load": 0.13225001096725464,
+    "settings_where_more_load_lowered_loss": 1,
+    "settings": 288
+   },
+   {
+    "users": 2425,
+    "added": 612,
+    "unserved_share_mean": 0.09924543648958206,
+    "unserved_share_mean_more_load": 0.15047825872898102,
+    "settings_where_more_load_lowered_loss": 1,
+    "settings": 288
+   },
+   {
+    "users": 2741,
+    "added": 690,
+    "unserved_share_mean": 0.12584617733955383,
+    "unserved_share_mean_more_load": 0.1876823753118515,
+    "settings_where_more_load_lowered_loss": 1,
+    "settings": 288
+   },
+   {
+    "users": 1899,
+    "added": 480,
+    "unserved_share_mean": 0.0652499720454216,
+    "unserved_share_mean_more_load": 0.10034886002540588,
+    "settings_where_more_load_lowered_loss": 3,
+    "settings": 288
+   },
+   {
+    "users": 4248,
+    "added": 1066,
+    "unserved_share_mean": 0.26790058612823486,
+    "unserved_share_mean_more_load": 0.3571673035621643,
+    "settings_where_more_load_lowered_loss": 0,
+    "settings": 288
+   },
+   {
+    "users": 1099,
+    "added": 280,
+    "unserved_share_mean": 0.029126865789294243,
+    "unserved_share_mean_more_load": 0.036693718284368515,
+    "settings_where_more_load_lowered_loss": 16,
+    "settings": 288
+   },
+   {
+    "users": 4191,
+    "added": 1053,
+    "unserved_share_mean": 0.2776104509830475,
+    "unserved_share_mean_more_load": 0.36662226915359497,
+    "settings_where_more_load_lowered_loss": 0,
+    "settings": 288
+   },
+   {
+    "users": 2367,
+    "added": 595,
+    "unserved_share_mean": 0.0963669866323471,
+    "unserved_share_mean_more_load": 0.14537565410137177,
+    "settings_where_more_load_lowered_loss": 5,
+    "settings": 288
+   },
+   {
+    "users": 3052,
+    "added": 770,
+    "unserved_share_mean": 0.15224872529506683,
+    "unserved_share_mean_more_load": 0.22115391492843628,
+    "settings_where_more_load_lowered_loss": 0,
+    "settings": 288
+   },
+   {
+    "users": 2065,
+    "added": 524,
+    "unserved_share_mean": 0.07710017263889313,
+    "unserved_share_mean_more_load": 0.11875171214342117,
+    "settings_where_more_load_lowered_loss": 2,
+    "settings": 288
+   }
+  ]
+ },
+ "neighbour_holds": true,
+ "load_holds": true
+}

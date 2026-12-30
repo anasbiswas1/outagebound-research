@@ -20,5 +20,12 @@ safety margin, calibrated so that the chance of any limit-breaking request on a 
 
 Window tables and raw public data stay on Drive, outside the repository.
 
+## Data
+- Reference-world channels: 3GPP TR 38.901 urban macro model as implemented in Sionna (Apache-2.0).
+- Daily load shape: Telecom Italia, Telecommunications - SMS, Call, Internet - MI (Harvard Dataverse,
+  doi:10.7910/DVN/EGZHFV), from BigDataChallenge contest (http://www.telecomitalia.com/tit/en/bigdatachallenge.html),
+  under the Open Database License (ODbL) 1.0. The derived profile in `records/load_profile_7.csv` is offered under the
+  same licence.
+
 ## License
-MIT
+MIT for the code. Derived data files keep the licence of their source (see Data).
