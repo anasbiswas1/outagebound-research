@@ -14,3 +14,15 @@ Build notes that do not change the plan. Changes to plan v2.1 are recorded in `a
   which made a burst about six times faster on CPU. The twin's two parameters became adjustable (`world_twin.PARAMS`,
   defaults the pilot's), and notebook 00's tests still give the pilot's numbers. Each window has three seed streams:
   telemetry, reference drop and channels, and the twin's bank.
+- Notebook 02 (30 December 2026): CPU. The ledger and the exact search merge user types whose eligible rescue groups
+  agree (no answer changes). `src/world_scale.py` gives the 19- and 37-cell layouts on the twin's kernel; a drawn state
+  carries the table of the state with every subset of its changes undone, so the 7-cell counting kernel runs on it
+  unchanged with tenants renumbered locally. `src/stress.py` holds the boost menu and rising load;
+  `src/who_pays.py` the comparisons, pricing by arrival with exact information, the trap search, P3, P5 and the
+  margin rule for the ledger. Reference windows are read without the radio library, so the notebook runs on a CPU
+  runtime.
+- Notebook 03 (30 December 2026): CPU. Each calibration window is reduced once to a record (`src/calibrate.py`):
+  per setting the gate's need under two accounts and under one, the truth, and per grid step the setting the honest
+  policy reaches and the menu attacker's worst harm. Steps, halves, redraws and kinds of window are then operations on
+  these records. `calibrate.run_by_need` repeats Algorithm 1 with the counter-offer for a gate given by its need per
+  setting (one account, exact information); a test checks that it reaches the same setting as `gate.run_window`.

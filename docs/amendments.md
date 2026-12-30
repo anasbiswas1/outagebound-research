@@ -87,3 +87,93 @@ on it is run. The plan itself (`docs/plan_v2_1.md`) is not edited.
    each window's margin score; the preview does not set the margin.
 6. **Records.** Served tables stay in the Drive store (`store/ref7/`); the repository holds per-window summaries
    (`records/windows_7.csv`, calibration rows without truth summaries) and a SHA-256 manifest (`records/ref7_manifest.csv`).
+
+## Amendment 2 (notebook 02, 30 December 2026): who pays, made concrete
+
+Written before notebook 02 is run. Every comparison uses exact counts on complete rescue groups.
+
+1. **States.** A state is one setting on one placement with at least one lost user. At 7 cells: every lossy setting of
+   the 100 reference-world development windows (notebook 01's tables). A state is near a limit when the largest ratio
+   of a group's harm to others to its summed budget lies between 0.5 and 2, as in the pilot (Section 4.2). RQ2's
+   reading: the ledger never admits a state the direct rule refuses, and refuses at most 1 in 100 of the states near a
+   limit that the direct rule admits. The exact search (mixed-integer program) is compared with enumeration of every
+   group on every state.
+2. **19 cells.** Hexagonal layout of 19 cells with wrap-around and 12 tenants: one large tenant with three cells,
+   five medium tenants with two and six small tenants with one, given cells by a fixed seeded order; budgets for harm
+   to others 1.0, 0.5 and 0.2 users in 100 by size (`src/world_scale.py`; the same rule gives 37 cells and 24 tenants
+   for notebook 05). The twin with the parameters fitted in notebook 01 stands in for the truth. 60 development windows
+   (seed `development_19`), 10 drawn states each: 2 to 8 tenants with a change; a large tenant sheds load or sleeps on
+   one or two of its cells, any other tenant sleeps one cell. Rescue groups are complete over the tenants with a
+   change. The exact search has a time limit of 60 s per state; states where it stops early are counted.
+3. **Stress settings for group limits.** (a) Interference: a power boost of 3 dB as a fourth level on every cell
+   (3,888 settings, closed under restore), on one twin placement per development window drawn from its telemetry
+   with the bank's seed stream. (b) Standing changes under rising load: the same users with more added, at load 1.25
+   and 1.5 times the telemetry, every setting checked again. (c) Joint requests: settings in which two or more tenants
+   change and each tenant's part alone (the others restored) is admitted by the direct rule, on the reference tables.
+   For each, the share of states where a group line changes the decision (single-tenant lines admit, every group
+   refuses), split by cause: the kind of change of the first violating group (power boost or capacity), and whether
+   some of its users are rescued only through a part of the group.
+4. **Pricing by arrival (R4) with exact information.** A change by tenant t from x to y is charged the lost users it
+   adds: other tenants' users on t's account for harm to others, its own users on its own account; admitted when both
+   charges fit t's budgets and total loss is under the cap. With the twin and a calibrated margin it is rebuilt in
+   notebooks 03 and 08.
+5. **The trap (E2).** The attacker (any tenant) moves first with one change that loses nobody, so pricing by arrival
+   charges it nothing. An honest tenant then makes any one of its changes. The attacker's harm is the number of other
+   tenants' users that restoring the attacker alone would rescue, E(y, {a}), as a multiple of its budget. Read per
+   window on the 100 development windows: the worst trap that pricing by arrival admits, the worst trap of any kind,
+   honest changes it blocks, and what the restore rule does with the same state (admit or refuse, and the receipt).
+   RQ1's trap reading here: the number of windows with an admitted trap of at least 3 times the budget. The same
+   search is run on the twin placements of the stress settings and reported apart.
+6. **P3.** The condition is checked on every state: no lost user needs two or more tenants together (`OD = 0`). The
+   attempted proof for changes that only remove capacity is replaced by the counterexample of Figure 3(c), which needs
+   only two sleeping cells; the share of lost users and of states near a limit that break the condition is reported.
+7. **P5.** On the reference tables, for every lossy setting and every ordered pair of tenants with a change (a, h):
+   the users that a's change adds to h's count of harm to others, and how many of them restoring a would not serve.
+   The claim is read as holding when that second number is zero in states without non-monotone rescue; any users
+   that break it, with and without non-monotone rescue, are reported.
+8. **The margin in the ledger (the open point of Section 7.4).** Adopted rule: on each placement of the bank the
+   ledger's load theta_k (the smallest share of budget at which valid shares exist) is found; the group lines pass at
+   margin m when mean_k theta_k + m (sd_k theta_k + eps_theta) <= 1, with eps_theta = eps / (N b_min), b_min the
+   smallest budget among tenants with a change. One number per placement, so kinds of user that trade places add no
+   spread. It is compared with the direct rule at every grid step on 30 development windows (the fit windows) with
+   banks of 16 drawn by the fitted twin. If it is never looser there, it is the ledger's margin at 19 and 37 cells.
+   If it is looser in some state, it is still used there, because the promise at those sizes rests on the online
+   margin (14), which holds for any rule nested in m, and the looser count is reported.
+9. **P7.** Cost on the 7-cell bank: counting time per placement, the gate's time per setting, and the number of
+   model runs per candidate (K times one plus the restores of the tenants with a change).
+10. **Gate G2.** Passes when RQ2's two readings hold at 7 cells and at 19 cells, the exact search matches enumeration
+    wherever it finishes, and the tests of P2 (600 random cases and both reviews' cases), P5 and P6 pass. The share
+    of states where a group limit changes a decision is reported for the reference tables and the three stress
+    settings; if it is zero everywhere, the paper leads with measured isolation between tenants, as G2's route says.
+
+## Amendment 3 (notebook 03, 30 December 2026): the gate and its margin on calibration windows
+
+Written before notebook 03 is run.
+
+1. **Windows.** The 400 reference calibration windows of notebook 01, each with one bank of 16 placements drawn from
+   its telemetry by the twin fitted in notebook 01 (bank seed stream of the window), frozen for every decision in the
+   window. Matched control: 400 twin windows (seed `matched_7`) whose truth and bank both use the pilot's parameters.
+2. **Halves.** Half A is calibration windows 0 to 199, half B windows 200 to 399. The step is set on A by Algorithm 2
+   (rank ceil((n + 1)(1 - delta)), delta = 0.05) and every mark is read on B. The split is redrawn 20 times
+   (seed `split_redraw`) and the spread of the step and of the readings is reported; delta = 0.10 is reported beside.
+   The step frozen for later notebooks is set by Algorithm 2 on all 400 windows.
+3. **Readings on B (n = 200), Section 5's rules applied to 200 windows.** Menu breach (a setting that breaks a limit in
+   truth passes the gate) in at most 15 windows, the largest count that does not contradict 5 in 100. Reached breach
+   (the setting the honest scripted policy reaches through the gate breaks a limit in truth) in at most 4 windows, so
+   that the one-sided 95% upper bound is at most 5 in 100. Sleep saving kept at least 70 in 100: cells asleep at the
+   reached setting over the most cells asleep among subsets of the honest requests that break no limit in truth.
+   Shedding benefit kept at least 70 in 100: users gained at the reached setting over the most users gained among the
+   same safe subsets, windows with no possible gain left out and counted. Harm to others inside budget in at least
+   190 of 200 windows, read twice: for the honest reached setting, and for the menu attacker (E1), who knows the truth
+   and may stand behind any setting that passes the gate in the window (any context of the other tenants' cells); its
+   harm is E(y, {t}) for each tenant t, against N b_t.
+4. **One and two accounts.** The one-account rule is the pilot's: every lost user some part of a group could rescue
+   counts against the group's summed budget, with the cap, under the same upper value and floor, with its own step set
+   on A from its own scores. Both are also run with exact information (the truth's own counts) on the same windows.
+5. **The honest runs.** The scripted policy reads the window's measured baseline use, one request per cell with the
+   counter-offer, from baseline in one window. Balances are not binding in this notebook (notebook 04's subject).
+6. **Gate G3 and its routes.** G3 passes when every reading of item 3 holds on B with the step from A. If it fails,
+   route 2 is read at once on the same halves: separate steps for quiet windows and crowded windows (a crowd in the
+   telemetry), each set on its own part of A, the last step for a kind with too few windows. Routes 1 (a better-fitted
+   twin) and 3 (short restore probes) need new work; if G3 still fails after route 2, the notebook records it and the
+   work stops for a decision before any later notebook.

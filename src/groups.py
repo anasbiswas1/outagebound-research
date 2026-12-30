@@ -103,13 +103,15 @@ def user_types(S: np.ndarray, base: int, restore: np.ndarray, x: int, home: np.n
 
 def eligible(types, account: str = "others"):
     """Per type, the rescue groups that can carry a charge: for harm to others those that leave out the home;
-    for one shared account (the pilot's check 1) every smallest rescue group."""
-    out = []
+    for one shared account (the pilot's check 1) every smallest rescue group. Types whose eligible groups agree are
+    merged (their weights added): the ledger, the exact search and the group counts depend on nothing else, and
+    averaging two solutions of the ledger keeps it valid, so merging changes no answer."""
+    merged = {}
     for w, h, sets in types:
-        ms = [M for M in sets if not (account == "others" and (M >> h & 1))]
+        ms = tuple(sorted(M for M in sets if not (account == "others" and (M >> h & 1))))
         if ms:
-            out.append((w, h, ms))
-    return out
+            merged[ms] = merged.get(ms, 0.0) + w
+    return [(w, -1, list(ms)) for ms, w in merged.items()]
 
 
 # ----------------------------------------------------------------------------- the ledger, equations (7) and (8)
@@ -198,7 +200,7 @@ def direct_ok_types(types, budget_users, own_users=None) -> bool:
 
 
 # ----------------------------------------------------------------------------- exact search
-def worst_group(types, budget_users, account: str = "others"):
+def worst_group(types, budget_users, account: str = "others", time_limit=None):
     """Largest (count - summed budget) over groups, by a mixed-integer program. Returns (overrun >= 0, mask)."""
     el = eligible(types, account)
     nt = len(budget_users)
@@ -228,8 +230,9 @@ def worst_group(types, budget_users, account: str = "others"):
         rows.append(terms)
         ub.append(0.0)
     res = milp(obj, integrality=[1] * nt + [0] * (nu + ny), bounds=Bounds(0, 1),
-               constraints=LinearConstraint(np.array(rows), -np.inf, np.array(ub)), options={"mip_rel_gap": 0})
-    if not res.success:
+               constraints=LinearConstraint(np.array(rows), -np.inf, np.array(ub)),
+               options={"mip_rel_gap": 0, **({"time_limit": float(time_limit)} if time_limit else {})})
+    if res.status != 0:
         raise RuntimeError(res.message)
     mask = sum(1 << t for t in range(nt) if res.x[t] > 0.5)
     return max(0.0, float(-res.fun)), int(mask)

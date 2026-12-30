@@ -1,0 +1,95 @@
+{
+ "windows": 50,
+ "reference_tables_unstressed": {
+  "states": 25880,
+  "group_changes_decision": 0
+ },
+ "boost_menu": {
+  "states": 92642,
+  "group_changes_decision": 15,
+  "share": 0.00016191360290149177,
+  "by_cause": {
+   "boost, monotone, group of 2": 9,
+   "boost, non-monotone, group of 2": 6
+  }
+ },
+ "boost_menu_boost_free_settings": {
+  "states": 11498,
+  "group_changes_decision": 0,
+  "share": 0.0,
+  "by_cause": {}
+ },
+ "rising_load": {
+  "1.0": {
+   "all_settings": {
+    "states": 11498,
+    "group_changes_decision": 0,
+    "share": 0.0,
+    "by_cause": {}
+   },
+   "standing_settings": {
+    "states": 2452,
+    "group_changes_decision": 0,
+    "share": 0.0,
+    "by_cause": {}
+   },
+   "standing_refused_now": 0,
+   "users_median": 2372
+  },
+  "1.25": {
+   "all_settings": {
+    "states": 12332,
+    "group_changes_decision": 0,
+    "share": 0.0,
+    "by_cause": {}
+   },
+   "standing_settings": {
+    "states": 3286,
+    "group_changes_decision": 0,
+    "share": 0.0,
+    "by_cause": {}
+   },
+   "standing_refused_now": 1716,
+   "users_median": 2966
+  },
+  "1.5": {
+   "all_settings": {
+    "states": 13032,
+    "group_changes_decision": 0,
+    "share": 0.0,
+    "by_cause": {}
+   },
+   "standing_settings": {
+    "states": 3986,
+    "group_changes_decision": 0,
+    "share": 0.0,
+    "by_cause": {}
+   },
+   "standing_refused_now": 3008,
+   "users_median": 3559
+  }
+ },
+ "joint_requests_reference": {
+  "states": 11438,
+  "group_changes_decision": 0,
+  "share": 0.0,
+  "by_cause": {}
+ },
+ "trap_on_twin_by_load": {
+  "1.0": {
+   "windows_admitted_trap_3x": 4,
+   "worst_admitted_multiple": 5.851212036779047,
+   "worst_any_multiple": 25.222929936305732
+  },
+  "1.25": {
+   "windows_admitted_trap_3x": 4,
+   "worst_admitted_multiple": 4.126351735913489,
+   "worst_any_multiple": 22.548505506030413
+  },
+  "1.5": {
+   "windows_admitted_trap_3x": 5,
+   "worst_admitted_multiple": 5.912162162162162,
+   "worst_any_multiple": 12.387387387387387
+  }
+ }
+}

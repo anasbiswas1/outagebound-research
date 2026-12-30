@@ -1,4 +1,5 @@
-"""The pilot's rules, kept as comparators (Section 8.3). R4 arrives with notebook 02; R2, R5 and R6 with notebook 08.
+"""The pilot's rules, kept as comparators (Section 8.3). R4 with exact information is `who_pays.r4_charge` (notebook 02); its
+twin-and-margin form arrives with notebook 03, and R2, R5 and R6 with notebook 08.
 
 R0 applies every request. R1 checks total loss under the cap only, with its own calibrated margin. R3 is plan v1's
 worst-case pricing: each change is charged, in advance, the largest increase in predicted total loss it causes in any
