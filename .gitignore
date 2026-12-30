@@ -1,0 +1,23 @@
+# large stores and third-party code
+data/
+external/
+store/
+
+# secrets, never commit
+.secrets/
+*.env
+.git-credentials
+
+# python and numba caches
+__pycache__/
+*.py[cod]
+*.nbi
+*.nbc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# os
+.DS_Store
+
+# partial files left by a stopped session
+*.tmp

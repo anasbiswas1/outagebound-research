@@ -1,0 +1,8 @@
+cell,tenant,budget_others_in_100,own_budget_in_100,levels,counter_offer_for_sleep
+0,T0,1.0,5.0,"on, shed load, asleep",shed load
+1,T0,1.0,5.0,"on, shed load, asleep",shed load
+2,T1,0.5,5.0,"on, asleep",none
+3,T2,0.2,5.0,"on, asleep",none
+4,T3,0.2,5.0,"on, asleep",none
+5,T4,0.2,5.0,"on, asleep",none
+6,T5,0.2,5.0,"on, asleep",none

@@ -1,0 +1,13 @@
+{
+  "python": "3.13.18",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "numba": "0.64.0",
+  "pandas": "2.2.3",
+  "pytest": "9.2.0",
+  "cpus": 2,
+  "settings": 288,
+  "groups": 63,
+  "bank_size": 16,
+  "git_head": "bf4a3e565ac9697a6dae8cf40aec57c360f31b1d"
+}

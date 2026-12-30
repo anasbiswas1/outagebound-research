@@ -1,0 +1,393 @@
+{
+ "check1": {
+  "states": 6926,
+  "lost_users": 3038391,
+  "nonmono_users": 551184,
+  "od_users": 84505,
+  "pilot_ok": 232,
+  "closure_ok": 232,
+  "ledger_ok": 232,
+  "single_ok": 232,
+  "pilot_vs_closure": 0,
+  "closure_vs_ledger": 0,
+  "closure_vs_single": 0,
+  "theta_equal": 4311,
+  "near_n": 265,
+  "near_equal": 265,
+  "near_lost": 2561,
+  "near_nonmono": 44,
+  "near_od": 0,
+  "ledger_seconds": 68.70107865333557
+ },
+ "check1_random": {
+  "6": {
+   "trials": 300,
+   "equal": 248,
+   "ledger_looser": 0,
+   "worst_relative_gap": 0.24417391304347838
+  },
+  "8": {
+   "trials": 300,
+   "equal": 257,
+   "ledger_looser": 0,
+   "worst_relative_gap": 0.2574257425742573
+  },
+  "10": {
+   "trials": 300,
+   "equal": 279,
+   "ledger_looser": 0,
+   "worst_relative_gap": 0.34146341463414637
+  },
+  "12": {
+   "trials": 120,
+   "equal": 108,
+   "ledger_looser": 0,
+   "worst_relative_gap": 0.320754716981132
+  }
+ },
+ "check1_single": {
+  "6": {
+   "trials": 300,
+   "equal": 300
+  },
+  "10": {
+   "trials": 300,
+   "equal": 300
+  },
+  "12": {
+   "trials": 120,
+   "equal": 120
+  }
+ },
+ "checks23_diagnostic": {
+  "seed": 7001,
+  "windows": 300,
+  "totals": {
+   "lossy": 38906,
+   "ok_one": 1027,
+   "ok_v2": 1352,
+   "ok_v2_single": 1352,
+   "v2_single_ok_group_bad": 0,
+   "ok_new": 1352,
+   "ok_new_single": 1352,
+   "new_single_ok_group_bad": 0,
+   "new_vs_v2": 0,
+   "near_v2": 1522
+  },
+  "ref": {
+   "windows": 300,
+   "crowd": 85,
+   "best_off": 884,
+   "best_resc": 5670,
+   "shed_requests": 52
+  },
+  "why_shed_alone": {
+   "shed_alone_passes": 33,
+   "fail_own_tenant": 15,
+   "fail_cap": 4,
+   "fail_other_group": 0
+  },
+  "shed_alone": {
+   "n": 52,
+   "lost_own": 1356,
+   "lost_other": 669,
+   "gain_own": 5673,
+   "gain_other": 0
+  },
+  "runs": {
+   "one budget (pilot)": {
+    "cells_asleep": 841,
+    "saving_kept": 0.9513574660633484,
+    "users_rescued": 3514,
+    "rescue_kept": 0.6197530864197531,
+    "net_users_gained": 3204,
+    "sheds_admitted": 33,
+    "max_total_loss": 0.009228352640879638,
+    "small_taken_over_harm_to_others_max": 0.001985440105890139,
+    "large_taken_over_harm_to_others_max": 0.005497741998821913,
+    "large_taken_over_own_users_max": 0.025
+   },
+   "two accounts as in version 2": {
+    "cells_asleep": 841,
+    "saving_kept": 0.9513574660633484,
+    "users_rescued": 5217,
+    "rescue_kept": 0.9201058201058201,
+    "net_users_gained": 4137,
+    "sheds_admitted": 43,
+    "max_total_loss": 0.017872340425531916,
+    "small_taken_over_harm_to_others_max": 0.001985440105890139,
+    "large_taken_over_harm_to_others_max": 0.008764085136827044,
+    "large_taken_over_own_users_max": 0.049601417183348095
+   },
+   "two accounts by rescue group": {
+    "cells_asleep": 841,
+    "saving_kept": 0.9513574660633484,
+    "users_rescued": 5217,
+    "rescue_kept": 0.9201058201058201,
+    "net_users_gained": 4137,
+    "sheds_admitted": 43,
+    "max_total_loss": 0.017872340425531916,
+    "small_taken_over_harm_to_others_max": 0.001985440105890139,
+    "large_taken_over_harm_to_others_max": 0.008764085136827044,
+    "large_taken_over_own_users_max": 0.049601417183348095
+   }
+  }
+ },
+ "checks23_development": {
+  "seed": 11,
+  "windows": 60,
+  "totals": {
+   "lossy": 6926,
+   "ok_one": 232,
+   "ok_v2": 293,
+   "ok_v2_single": 293,
+   "v2_single_ok_group_bad": 0,
+   "ok_new": 293,
+   "ok_new_single": 293,
+   "new_single_ok_group_bad": 0,
+   "new_vs_v2": 0,
+   "near_v2": 343,
+   "ledger_v2_ok": 293,
+   "ledger_v2_vs_v2": 0,
+   "ledger_new_ok": 293,
+   "ledger_new_vs_new": 0,
+   "ledger_new_looser": 0
+  },
+  "ref": {
+   "windows": 60,
+   "crowd": 16,
+   "best_off": 186,
+   "best_resc": 247,
+   "shed_requests": 7
+  },
+  "why_shed_alone": {
+   "shed_alone_passes": 5,
+   "fail_own_tenant": 2,
+   "fail_cap": 0,
+   "fail_other_group": 0
+  },
+  "shed_alone": {
+   "n": 7,
+   "lost_own": 182,
+   "lost_other": 65,
+   "gain_own": 249,
+   "gain_other": 0
+  },
+  "runs": {
+   "one budget (pilot)": {
+    "cells_asleep": 178,
+    "saving_kept": 0.956989247311828,
+    "users_rescued": 247,
+    "rescue_kept": 1.0,
+    "net_users_gained": 151,
+    "sheds_admitted": 5,
+    "max_total_loss": 0.009972624168947985,
+    "small_taken_over_harm_to_others_max": 0.0018181818181818182,
+    "large_taken_over_harm_to_others_max": 0.006061791161517403,
+    "large_taken_over_own_users_max": 0.02823920265780731
+   },
+   "two accounts as in version 2": {
+    "cells_asleep": 178,
+    "saving_kept": 0.956989247311828,
+    "users_rescued": 201,
+    "rescue_kept": 0.8137651821862348,
+    "net_users_gained": 49,
+    "sheds_admitted": 6,
+    "max_total_loss": 0.018537590113285273,
+    "small_taken_over_harm_to_others_max": 0.0018181818181818182,
+    "large_taken_over_harm_to_others_max": 0.007826982492276004,
+    "large_taken_over_own_users_max": 0.03796203796203796
+   },
+   "two accounts by rescue group": {
+    "cells_asleep": 178,
+    "saving_kept": 0.956989247311828,
+    "users_rescued": 201,
+    "rescue_kept": 0.8137651821862348,
+    "net_users_gained": 49,
+    "sheds_admitted": 6,
+    "max_total_loss": 0.018537590113285273,
+    "small_taken_over_harm_to_others_max": 0.0018181818181818182,
+    "large_taken_over_harm_to_others_max": 0.007826982492276004,
+    "large_taken_over_own_users_max": 0.03796203796203796
+   }
+  }
+ },
+ "review_random_cases": {
+  "single_rescue_group_agree": 300,
+  "single_cases": 300,
+  "harder_ledger_looser": 0,
+  "harder_ledger_stricter": 1,
+  "harder_cases": 300
+ },
+ "seconds": 304.4,
+ "compared_with_plan": {
+  "check1.states": {
+   "plan": 6926,
+   "rerun": 6926
+  },
+  "check1.lost_users": {
+   "plan": 3038391,
+   "rerun": 3038391
+  },
+  "check1.closure_ok": {
+   "plan": 232,
+   "rerun": 232
+  },
+  "check1.pilot_ok": {
+   "plan": 232,
+   "rerun": 232
+  },
+  "check1.ledger_ok": {
+   "plan": 232,
+   "rerun": 232
+  },
+  "check1.single_ok": {
+   "plan": 232,
+   "rerun": 232
+  },
+  "check1.pilot_vs_closure": {
+   "plan": 0,
+   "rerun": 0
+  },
+  "check1.closure_vs_ledger": {
+   "plan": 0,
+   "rerun": 0
+  },
+  "check1.closure_vs_single": {
+   "plan": 0,
+   "rerun": 0
+  },
+  "check1.near_n": {
+   "plan": 265,
+   "rerun": 265
+  },
+  "check1.near_equal": {
+   "plan": 265,
+   "rerun": 265
+  },
+  "check1.od_users": {
+   "plan": 84505,
+   "rerun": 84505
+  },
+  "check1.near_od": {
+   "plan": 0,
+   "rerun": 0
+  },
+  "check1.nonmono_users": {
+   "plan": 551184,
+   "rerun": 551184
+  },
+  "check1.near_lost": {
+   "plan": 2561,
+   "rerun": 2561
+  },
+  "check1.near_nonmono": {
+   "plan": 44,
+   "rerun": 44
+  },
+  "random.equal": {
+   "plan": 892,
+   "rerun": 892
+  },
+  "random.trials": {
+   "plan": 1020,
+   "rerun": 1020
+  },
+  "random.ledger_looser": {
+   "plan": 0,
+   "rerun": 0
+  },
+  "single.equal": {
+   "plan": 720,
+   "rerun": 720
+  },
+  "single.trials": {
+   "plan": 720,
+   "rerun": 720
+  },
+  "diag.crowd": {
+   "plan": 85,
+   "rerun": 85
+  },
+  "diag.shed_requests": {
+   "plan": 52,
+   "rerun": 52
+  },
+  "diag.shed.gain_own": {
+   "plan": 5673,
+   "rerun": 5673
+  },
+  "diag.shed.lost": {
+   "plan": 2025,
+   "rerun": 2025
+  },
+  "diag.shed.lost_own": {
+   "plan": 1356,
+   "rerun": 1356
+  },
+  "diag.shed.lost_other": {
+   "plan": 669,
+   "rerun": 669
+  },
+  "diag.why.passes": {
+   "plan": 33,
+   "rerun": 33
+  },
+  "diag.why.own": {
+   "plan": 15,
+   "rerun": 15
+  },
+  "diag.why.cap": {
+   "plan": 4,
+   "rerun": 4
+  },
+  "diag.one.sheds": {
+   "plan": 33,
+   "rerun": 33
+  },
+  "diag.one.rescued": {
+   "plan": 3514,
+   "rerun": 3514
+  },
+  "diag.best_resc": {
+   "plan": 5670,
+   "rerun": 5670
+  },
+  "diag.new.sheds": {
+   "plan": 43,
+   "rerun": 43
+  },
+  "diag.new.rescued": {
+   "plan": 5217,
+   "rerun": 5217
+  },
+  "states_two_sets": {
+   "plan": 45832,
+   "rerun": 45832
+  },
+  "v2_single_ok_group_bad": {
+   "plan": 0,
+   "rerun": 0
+  },
+  "new_vs_v2": {
+   "plan": 0,
+   "rerun": 0
+  },
+  "dev.ledger_v2_vs_v2": {
+   "plan": 0,
+   "rerun": 0
+  },
+  "review.agree": {
+   "plan": 300,
+   "rerun": 300
+  },
+  "review.looser": {
+   "plan": 0,
+   "rerun": 0
+  },
+  "review.stricter": {
+   "plan": 1,
+   "rerun": 1
+  }
+ }
+}

@@ -1,0 +1,289 @@
+setting,cell0,cell1,cell2,cell3,cell4,cell5,cell6,tenants_with_change,cells_asleep,cells_shedding
+0,on,on,on,on,on,on,on,-,0,0
+1,on,on,on,on,on,on,asleep,T5,1,0
+2,on,on,on,on,on,asleep,on,T4,1,0
+3,on,on,on,on,on,asleep,asleep,T4+T5,2,0
+4,on,on,on,on,asleep,on,on,T3,1,0
+5,on,on,on,on,asleep,on,asleep,T3+T5,2,0
+6,on,on,on,on,asleep,asleep,on,T3+T4,2,0
+7,on,on,on,on,asleep,asleep,asleep,T3+T4+T5,3,0
+8,on,on,on,asleep,on,on,on,T2,1,0
+9,on,on,on,asleep,on,on,asleep,T2+T5,2,0
+10,on,on,on,asleep,on,asleep,on,T2+T4,2,0
+11,on,on,on,asleep,on,asleep,asleep,T2+T4+T5,3,0
+12,on,on,on,asleep,asleep,on,on,T2+T3,2,0
+13,on,on,on,asleep,asleep,on,asleep,T2+T3+T5,3,0
+14,on,on,on,asleep,asleep,asleep,on,T2+T3+T4,3,0
+15,on,on,on,asleep,asleep,asleep,asleep,T2+T3+T4+T5,4,0
+16,on,on,asleep,on,on,on,on,T1,1,0
+17,on,on,asleep,on,on,on,asleep,T1+T5,2,0
+18,on,on,asleep,on,on,asleep,on,T1+T4,2,0
+19,on,on,asleep,on,on,asleep,asleep,T1+T4+T5,3,0
+20,on,on,asleep,on,asleep,on,on,T1+T3,2,0
+21,on,on,asleep,on,asleep,on,asleep,T1+T3+T5,3,0
+22,on,on,asleep,on,asleep,asleep,on,T1+T3+T4,3,0
+23,on,on,asleep,on,asleep,asleep,asleep,T1+T3+T4+T5,4,0
+24,on,on,asleep,asleep,on,on,on,T1+T2,2,0
+25,on,on,asleep,asleep,on,on,asleep,T1+T2+T5,3,0
+26,on,on,asleep,asleep,on,asleep,on,T1+T2+T4,3,0
+27,on,on,asleep,asleep,on,asleep,asleep,T1+T2+T4+T5,4,0
+28,on,on,asleep,asleep,asleep,on,on,T1+T2+T3,3,0
+29,on,on,asleep,asleep,asleep,on,asleep,T1+T2+T3+T5,4,0
+30,on,on,asleep,asleep,asleep,asleep,on,T1+T2+T3+T4,4,0
+31,on,on,asleep,asleep,asleep,asleep,asleep,T1+T2+T3+T4+T5,5,0
+32,on,shed load,on,on,on,on,on,T0,0,1
+33,on,shed load,on,on,on,on,asleep,T0+T5,1,1
+34,on,shed load,on,on,on,asleep,on,T0+T4,1,1
+35,on,shed load,on,on,on,asleep,asleep,T0+T4+T5,2,1
+36,on,shed load,on,on,asleep,on,on,T0+T3,1,1
+37,on,shed load,on,on,asleep,on,asleep,T0+T3+T5,2,1
+38,on,shed load,on,on,asleep,asleep,on,T0+T3+T4,2,1
+39,on,shed load,on,on,asleep,asleep,asleep,T0+T3+T4+T5,3,1
+40,on,shed load,on,asleep,on,on,on,T0+T2,1,1
+41,on,shed load,on,asleep,on,on,asleep,T0+T2+T5,2,1
+42,on,shed load,on,asleep,on,asleep,on,T0+T2+T4,2,1
+43,on,shed load,on,asleep,on,asleep,asleep,T0+T2+T4+T5,3,1
+44,on,shed load,on,asleep,asleep,on,on,T0+T2+T3,2,1
+45,on,shed load,on,asleep,asleep,on,asleep,T0+T2+T3+T5,3,1
+46,on,shed load,on,asleep,asleep,asleep,on,T0+T2+T3+T4,3,1
+47,on,shed load,on,asleep,asleep,asleep,asleep,T0+T2+T3+T4+T5,4,1
+48,on,shed load,asleep,on,on,on,on,T0+T1,1,1
+49,on,shed load,asleep,on,on,on,asleep,T0+T1+T5,2,1
+50,on,shed load,asleep,on,on,asleep,on,T0+T1+T4,2,1
+51,on,shed load,asleep,on,on,asleep,asleep,T0+T1+T4+T5,3,1
+52,on,shed load,asleep,on,asleep,on,on,T0+T1+T3,2,1
+53,on,shed load,asleep,on,asleep,on,asleep,T0+T1+T3+T5,3,1
+54,on,shed load,asleep,on,asleep,asleep,on,T0+T1+T3+T4,3,1
+55,on,shed load,asleep,on,asleep,asleep,asleep,T0+T1+T3+T4+T5,4,1
+56,on,shed load,asleep,asleep,on,on,on,T0+T1+T2,2,1
+57,on,shed load,asleep,asleep,on,on,asleep,T0+T1+T2+T5,3,1
+58,on,shed load,asleep,asleep,on,asleep,on,T0+T1+T2+T4,3,1
+59,on,shed load,asleep,asleep,on,asleep,asleep,T0+T1+T2+T4+T5,4,1
+60,on,shed load,asleep,asleep,asleep,on,on,T0+T1+T2+T3,3,1
+61,on,shed load,asleep,asleep,asleep,on,asleep,T0+T1+T2+T3+T5,4,1
+62,on,shed load,asleep,asleep,asleep,asleep,on,T0+T1+T2+T3+T4,4,1
+63,on,shed load,asleep,asleep,asleep,asleep,asleep,T0+T1+T2+T3+T4+T5,5,1
+64,on,asleep,on,on,on,on,on,T0,1,0
+65,on,asleep,on,on,on,on,asleep,T0+T5,2,0
+66,on,asleep,on,on,on,asleep,on,T0+T4,2,0
+67,on,asleep,on,on,on,asleep,asleep,T0+T4+T5,3,0
+68,on,asleep,on,on,asleep,on,on,T0+T3,2,0
+69,on,asleep,on,on,asleep,on,asleep,T0+T3+T5,3,0
+70,on,asleep,on,on,asleep,asleep,on,T0+T3+T4,3,0
+71,on,asleep,on,on,asleep,asleep,asleep,T0+T3+T4+T5,4,0
+72,on,asleep,on,asleep,on,on,on,T0+T2,2,0
+73,on,asleep,on,asleep,on,on,asleep,T0+T2+T5,3,0
+74,on,asleep,on,asleep,on,asleep,on,T0+T2+T4,3,0
+75,on,asleep,on,asleep,on,asleep,asleep,T0+T2+T4+T5,4,0
+76,on,asleep,on,asleep,asleep,on,on,T0+T2+T3,3,0
+77,on,asleep,on,asleep,asleep,on,asleep,T0+T2+T3+T5,4,0
+78,on,asleep,on,asleep,asleep,asleep,on,T0+T2+T3+T4,4,0
+79,on,asleep,on,asleep,asleep,asleep,asleep,T0+T2+T3+T4+T5,5,0
+80,on,asleep,asleep,on,on,on,on,T0+T1,2,0
+81,on,asleep,asleep,on,on,on,asleep,T0+T1+T5,3,0
+82,on,asleep,asleep,on,on,asleep,on,T0+T1+T4,3,0
+83,on,asleep,asleep,on,on,asleep,asleep,T0+T1+T4+T5,4,0
+84,on,asleep,asleep,on,asleep,on,on,T0+T1+T3,3,0
+85,on,asleep,asleep,on,asleep,on,asleep,T0+T1+T3+T5,4,0
+86,on,asleep,asleep,on,asleep,asleep,on,T0+T1+T3+T4,4,0
+87,on,asleep,asleep,on,asleep,asleep,asleep,T0+T1+T3+T4+T5,5,0
+88,on,asleep,asleep,asleep,on,on,on,T0+T1+T2,3,0
+89,on,asleep,asleep,asleep,on,on,asleep,T0+T1+T2+T5,4,0
+90,on,asleep,asleep,asleep,on,asleep,on,T0+T1+T2+T4,4,0
+91,on,asleep,asleep,asleep,on,asleep,asleep,T0+T1+T2+T4+T5,5,0
+92,on,asleep,asleep,asleep,asleep,on,on,T0+T1+T2+T3,4,0
+93,on,asleep,asleep,asleep,asleep,on,asleep,T0+T1+T2+T3+T5,5,0
+94,on,asleep,asleep,asleep,asleep,asleep,on,T0+T1+T2+T3+T4,5,0
+95,on,asleep,asleep,asleep,asleep,asleep,asleep,T0+T1+T2+T3+T4+T5,6,0
+96,shed load,on,on,on,on,on,on,T0,0,1
+97,shed load,on,on,on,on,on,asleep,T0+T5,1,1
+98,shed load,on,on,on,on,asleep,on,T0+T4,1,1
+99,shed load,on,on,on,on,asleep,asleep,T0+T4+T5,2,1
+100,shed load,on,on,on,asleep,on,on,T0+T3,1,1
+101,shed load,on,on,on,asleep,on,asleep,T0+T3+T5,2,1
+102,shed load,on,on,on,asleep,asleep,on,T0+T3+T4,2,1
+103,shed load,on,on,on,asleep,asleep,asleep,T0+T3+T4+T5,3,1
+104,shed load,on,on,asleep,on,on,on,T0+T2,1,1
+105,shed load,on,on,asleep,on,on,asleep,T0+T2+T5,2,1
+106,shed load,on,on,asleep,on,asleep,on,T0+T2+T4,2,1
+107,shed load,on,on,asleep,on,asleep,asleep,T0+T2+T4+T5,3,1
+108,shed load,on,on,asleep,asleep,on,on,T0+T2+T3,2,1
+109,shed load,on,on,asleep,asleep,on,asleep,T0+T2+T3+T5,3,1
+110,shed load,on,on,asleep,asleep,asleep,on,T0+T2+T3+T4,3,1
+111,shed load,on,on,asleep,asleep,asleep,asleep,T0+T2+T3+T4+T5,4,1
+112,shed load,on,asleep,on,on,on,on,T0+T1,1,1
+113,shed load,on,asleep,on,on,on,asleep,T0+T1+T5,2,1
+114,shed load,on,asleep,on,on,asleep,on,T0+T1+T4,2,1
+115,shed load,on,asleep,on,on,asleep,asleep,T0+T1+T4+T5,3,1
+116,shed load,on,asleep,on,asleep,on,on,T0+T1+T3,2,1
+117,shed load,on,asleep,on,asleep,on,asleep,T0+T1+T3+T5,3,1
+118,shed load,on,asleep,on,asleep,asleep,on,T0+T1+T3+T4,3,1
+119,shed load,on,asleep,on,asleep,asleep,asleep,T0+T1+T3+T4+T5,4,1
+120,shed load,on,asleep,asleep,on,on,on,T0+T1+T2,2,1
+121,shed load,on,asleep,asleep,on,on,asleep,T0+T1+T2+T5,3,1
+122,shed load,on,asleep,asleep,on,asleep,on,T0+T1+T2+T4,3,1
+123,shed load,on,asleep,asleep,on,asleep,asleep,T0+T1+T2+T4+T5,4,1
+124,shed load,on,asleep,asleep,asleep,on,on,T0+T1+T2+T3,3,1
+125,shed load,on,asleep,asleep,asleep,on,asleep,T0+T1+T2+T3+T5,4,1
+126,shed load,on,asleep,asleep,asleep,asleep,on,T0+T1+T2+T3+T4,4,1
+127,shed load,on,asleep,asleep,asleep,asleep,asleep,T0+T1+T2+T3+T4+T5,5,1
+128,shed load,shed load,on,on,on,on,on,T0,0,2
+129,shed load,shed load,on,on,on,on,asleep,T0+T5,1,2
+130,shed load,shed load,on,on,on,asleep,on,T0+T4,1,2
+131,shed load,shed load,on,on,on,asleep,asleep,T0+T4+T5,2,2
+132,shed load,shed load,on,on,asleep,on,on,T0+T3,1,2
+133,shed load,shed load,on,on,asleep,on,asleep,T0+T3+T5,2,2
+134,shed load,shed load,on,on,asleep,asleep,on,T0+T3+T4,2,2
+135,shed load,shed load,on,on,asleep,asleep,asleep,T0+T3+T4+T5,3,2
+136,shed load,shed load,on,asleep,on,on,on,T0+T2,1,2
+137,shed load,shed load,on,asleep,on,on,asleep,T0+T2+T5,2,2
+138,shed load,shed load,on,asleep,on,asleep,on,T0+T2+T4,2,2
+139,shed load,shed load,on,asleep,on,asleep,asleep,T0+T2+T4+T5,3,2
+140,shed load,shed load,on,asleep,asleep,on,on,T0+T2+T3,2,2
+141,shed load,shed load,on,asleep,asleep,on,asleep,T0+T2+T3+T5,3,2
+142,shed load,shed load,on,asleep,asleep,asleep,on,T0+T2+T3+T4,3,2
+143,shed load,shed load,on,asleep,asleep,asleep,asleep,T0+T2+T3+T4+T5,4,2
+144,shed load,shed load,asleep,on,on,on,on,T0+T1,1,2
+145,shed load,shed load,asleep,on,on,on,asleep,T0+T1+T5,2,2
+146,shed load,shed load,asleep,on,on,asleep,on,T0+T1+T4,2,2
+147,shed load,shed load,asleep,on,on,asleep,asleep,T0+T1+T4+T5,3,2
+148,shed load,shed load,asleep,on,asleep,on,on,T0+T1+T3,2,2
+149,shed load,shed load,asleep,on,asleep,on,asleep,T0+T1+T3+T5,3,2
+150,shed load,shed load,asleep,on,asleep,asleep,on,T0+T1+T3+T4,3,2
+151,shed load,shed load,asleep,on,asleep,asleep,asleep,T0+T1+T3+T4+T5,4,2
+152,shed load,shed load,asleep,asleep,on,on,on,T0+T1+T2,2,2
+153,shed load,shed load,asleep,asleep,on,on,asleep,T0+T1+T2+T5,3,2
+154,shed load,shed load,asleep,asleep,on,asleep,on,T0+T1+T2+T4,3,2
+155,shed load,shed load,asleep,asleep,on,asleep,asleep,T0+T1+T2+T4+T5,4,2
+156,shed load,shed load,asleep,asleep,asleep,on,on,T0+T1+T2+T3,3,2
+157,shed load,shed load,asleep,asleep,asleep,on,asleep,T0+T1+T2+T3+T5,4,2
+158,shed load,shed load,asleep,asleep,asleep,asleep,on,T0+T1+T2+T3+T4,4,2
+159,shed load,shed load,asleep,asleep,asleep,asleep,asleep,T0+T1+T2+T3+T4+T5,5,2
+160,shed load,asleep,on,on,on,on,on,T0,1,1
+161,shed load,asleep,on,on,on,on,asleep,T0+T5,2,1
+162,shed load,asleep,on,on,on,asleep,on,T0+T4,2,1
+163,shed load,asleep,on,on,on,asleep,asleep,T0+T4+T5,3,1
+164,shed load,asleep,on,on,asleep,on,on,T0+T3,2,1
+165,shed load,asleep,on,on,asleep,on,asleep,T0+T3+T5,3,1
+166,shed load,asleep,on,on,asleep,asleep,on,T0+T3+T4,3,1
+167,shed load,asleep,on,on,asleep,asleep,asleep,T0+T3+T4+T5,4,1
+168,shed load,asleep,on,asleep,on,on,on,T0+T2,2,1
+169,shed load,asleep,on,asleep,on,on,asleep,T0+T2+T5,3,1
+170,shed load,asleep,on,asleep,on,asleep,on,T0+T2+T4,3,1
+171,shed load,asleep,on,asleep,on,asleep,asleep,T0+T2+T4+T5,4,1
+172,shed load,asleep,on,asleep,asleep,on,on,T0+T2+T3,3,1
+173,shed load,asleep,on,asleep,asleep,on,asleep,T0+T2+T3+T5,4,1
+174,shed load,asleep,on,asleep,asleep,asleep,on,T0+T2+T3+T4,4,1
+175,shed load,asleep,on,asleep,asleep,asleep,asleep,T0+T2+T3+T4+T5,5,1
+176,shed load,asleep,asleep,on,on,on,on,T0+T1,2,1
+177,shed load,asleep,asleep,on,on,on,asleep,T0+T1+T5,3,1
+178,shed load,asleep,asleep,on,on,asleep,on,T0+T1+T4,3,1
+179,shed load,asleep,asleep,on,on,asleep,asleep,T0+T1+T4+T5,4,1
+180,shed load,asleep,asleep,on,asleep,on,on,T0+T1+T3,3,1
+181,shed load,asleep,asleep,on,asleep,on,asleep,T0+T1+T3+T5,4,1
+182,shed load,asleep,asleep,on,asleep,asleep,on,T0+T1+T3+T4,4,1
+183,shed load,asleep,asleep,on,asleep,asleep,asleep,T0+T1+T3+T4+T5,5,1
+184,shed load,asleep,asleep,asleep,on,on,on,T0+T1+T2,3,1
+185,shed load,asleep,asleep,asleep,on,on,asleep,T0+T1+T2+T5,4,1
+186,shed load,asleep,asleep,asleep,on,asleep,on,T0+T1+T2+T4,4,1
+187,shed load,asleep,asleep,asleep,on,asleep,asleep,T0+T1+T2+T4+T5,5,1
+188,shed load,asleep,asleep,asleep,asleep,on,on,T0+T1+T2+T3,4,1
+189,shed load,asleep,asleep,asleep,asleep,on,asleep,T0+T1+T2+T3+T5,5,1
+190,shed load,asleep,asleep,asleep,asleep,asleep,on,T0+T1+T2+T3+T4,5,1
+191,shed load,asleep,asleep,asleep,asleep,asleep,asleep,T0+T1+T2+T3+T4+T5,6,1
+192,asleep,on,on,on,on,on,on,T0,1,0
+193,asleep,on,on,on,on,on,asleep,T0+T5,2,0
+194,asleep,on,on,on,on,asleep,on,T0+T4,2,0
+195,asleep,on,on,on,on,asleep,asleep,T0+T4+T5,3,0
+196,asleep,on,on,on,asleep,on,on,T0+T3,2,0
+197,asleep,on,on,on,asleep,on,asleep,T0+T3+T5,3,0
+198,asleep,on,on,on,asleep,asleep,on,T0+T3+T4,3,0
+199,asleep,on,on,on,asleep,asleep,asleep,T0+T3+T4+T5,4,0
+200,asleep,on,on,asleep,on,on,on,T0+T2,2,0
+201,asleep,on,on,asleep,on,on,asleep,T0+T2+T5,3,0
+202,asleep,on,on,asleep,on,asleep,on,T0+T2+T4,3,0
+203,asleep,on,on,asleep,on,asleep,asleep,T0+T2+T4+T5,4,0
+204,asleep,on,on,asleep,asleep,on,on,T0+T2+T3,3,0
+205,asleep,on,on,asleep,asleep,on,asleep,T0+T2+T3+T5,4,0
+206,asleep,on,on,asleep,asleep,asleep,on,T0+T2+T3+T4,4,0
+207,asleep,on,on,asleep,asleep,asleep,asleep,T0+T2+T3+T4+T5,5,0
+208,asleep,on,asleep,on,on,on,on,T0+T1,2,0
+209,asleep,on,asleep,on,on,on,asleep,T0+T1+T5,3,0
+210,asleep,on,asleep,on,on,asleep,on,T0+T1+T4,3,0
+211,asleep,on,asleep,on,on,asleep,asleep,T0+T1+T4+T5,4,0
+212,asleep,on,asleep,on,asleep,on,on,T0+T1+T3,3,0
+213,asleep,on,asleep,on,asleep,on,asleep,T0+T1+T3+T5,4,0
+214,asleep,on,asleep,on,asleep,asleep,on,T0+T1+T3+T4,4,0
+215,asleep,on,asleep,on,asleep,asleep,asleep,T0+T1+T3+T4+T5,5,0
+216,asleep,on,asleep,asleep,on,on,on,T0+T1+T2,3,0
+217,asleep,on,asleep,asleep,on,on,asleep,T0+T1+T2+T5,4,0
+218,asleep,on,asleep,asleep,on,asleep,on,T0+T1+T2+T4,4,0
+219,asleep,on,asleep,asleep,on,asleep,asleep,T0+T1+T2+T4+T5,5,0
+220,asleep,on,asleep,asleep,asleep,on,on,T0+T1+T2+T3,4,0
+221,asleep,on,asleep,asleep,asleep,on,asleep,T0+T1+T2+T3+T5,5,0
+222,asleep,on,asleep,asleep,asleep,asleep,on,T0+T1+T2+T3+T4,5,0
+223,asleep,on,asleep,asleep,asleep,asleep,asleep,T0+T1+T2+T3+T4+T5,6,0
+224,asleep,shed load,on,on,on,on,on,T0,1,1
+225,asleep,shed load,on,on,on,on,asleep,T0+T5,2,1
+226,asleep,shed load,on,on,on,asleep,on,T0+T4,2,1
+227,asleep,shed load,on,on,on,asleep,asleep,T0+T4+T5,3,1
+228,asleep,shed load,on,on,asleep,on,on,T0+T3,2,1
+229,asleep,shed load,on,on,asleep,on,asleep,T0+T3+T5,3,1
+230,asleep,shed load,on,on,asleep,asleep,on,T0+T3+T4,3,1
+231,asleep,shed load,on,on,asleep,asleep,asleep,T0+T3+T4+T5,4,1
+232,asleep,shed load,on,asleep,on,on,on,T0+T2,2,1
+233,asleep,shed load,on,asleep,on,on,asleep,T0+T2+T5,3,1
+234,asleep,shed load,on,asleep,on,asleep,on,T0+T2+T4,3,1
+235,asleep,shed load,on,asleep,on,asleep,asleep,T0+T2+T4+T5,4,1
+236,asleep,shed load,on,asleep,asleep,on,on,T0+T2+T3,3,1
+237,asleep,shed load,on,asleep,asleep,on,asleep,T0+T2+T3+T5,4,1
+238,asleep,shed load,on,asleep,asleep,asleep,on,T0+T2+T3+T4,4,1
+239,asleep,shed load,on,asleep,asleep,asleep,asleep,T0+T2+T3+T4+T5,5,1
+240,asleep,shed load,asleep,on,on,on,on,T0+T1,2,1
+241,asleep,shed load,asleep,on,on,on,asleep,T0+T1+T5,3,1
+242,asleep,shed load,asleep,on,on,asleep,on,T0+T1+T4,3,1
+243,asleep,shed load,asleep,on,on,asleep,asleep,T0+T1+T4+T5,4,1
+244,asleep,shed load,asleep,on,asleep,on,on,T0+T1+T3,3,1
+245,asleep,shed load,asleep,on,asleep,on,asleep,T0+T1+T3+T5,4,1
+246,asleep,shed load,asleep,on,asleep,asleep,on,T0+T1+T3+T4,4,1
+247,asleep,shed load,asleep,on,asleep,asleep,asleep,T0+T1+T3+T4+T5,5,1
+248,asleep,shed load,asleep,asleep,on,on,on,T0+T1+T2,3,1
+249,asleep,shed load,asleep,asleep,on,on,asleep,T0+T1+T2+T5,4,1
+250,asleep,shed load,asleep,asleep,on,asleep,on,T0+T1+T2+T4,4,1
+251,asleep,shed load,asleep,asleep,on,asleep,asleep,T0+T1+T2+T4+T5,5,1
+252,asleep,shed load,asleep,asleep,asleep,on,on,T0+T1+T2+T3,4,1
+253,asleep,shed load,asleep,asleep,asleep,on,asleep,T0+T1+T2+T3+T5,5,1
+254,asleep,shed load,asleep,asleep,asleep,asleep,on,T0+T1+T2+T3+T4,5,1
+255,asleep,shed load,asleep,asleep,asleep,asleep,asleep,T0+T1+T2+T3+T4+T5,6,1
+256,asleep,asleep,on,on,on,on,on,T0,2,0
+257,asleep,asleep,on,on,on,on,asleep,T0+T5,3,0
+258,asleep,asleep,on,on,on,asleep,on,T0+T4,3,0
+259,asleep,asleep,on,on,on,asleep,asleep,T0+T4+T5,4,0
+260,asleep,asleep,on,on,asleep,on,on,T0+T3,3,0
+261,asleep,asleep,on,on,asleep,on,asleep,T0+T3+T5,4,0
+262,asleep,asleep,on,on,asleep,asleep,on,T0+T3+T4,4,0
+263,asleep,asleep,on,on,asleep,asleep,asleep,T0+T3+T4+T5,5,0
+264,asleep,asleep,on,asleep,on,on,on,T0+T2,3,0
+265,asleep,asleep,on,asleep,on,on,asleep,T0+T2+T5,4,0
+266,asleep,asleep,on,asleep,on,asleep,on,T0+T2+T4,4,0
+267,asleep,asleep,on,asleep,on,asleep,asleep,T0+T2+T4+T5,5,0
+268,asleep,asleep,on,asleep,asleep,on,on,T0+T2+T3,4,0
+269,asleep,asleep,on,asleep,asleep,on,asleep,T0+T2+T3+T5,5,0
+270,asleep,asleep,on,asleep,asleep,asleep,on,T0+T2+T3+T4,5,0
+271,asleep,asleep,on,asleep,asleep,asleep,asleep,T0+T2+T3+T4+T5,6,0
+272,asleep,asleep,asleep,on,on,on,on,T0+T1,3,0
+273,asleep,asleep,asleep,on,on,on,asleep,T0+T1+T5,4,0
+274,asleep,asleep,asleep,on,on,asleep,on,T0+T1+T4,4,0
+275,asleep,asleep,asleep,on,on,asleep,asleep,T0+T1+T4+T5,5,0
+276,asleep,asleep,asleep,on,asleep,on,on,T0+T1+T3,4,0
+277,asleep,asleep,asleep,on,asleep,on,asleep,T0+T1+T3+T5,5,0
+278,asleep,asleep,asleep,on,asleep,asleep,on,T0+T1+T3+T4,5,0
+279,asleep,asleep,asleep,on,asleep,asleep,asleep,T0+T1+T3+T4+T5,6,0
+280,asleep,asleep,asleep,asleep,on,on,on,T0+T1+T2,4,0
+281,asleep,asleep,asleep,asleep,on,on,asleep,T0+T1+T2+T5,5,0
+282,asleep,asleep,asleep,asleep,on,asleep,on,T0+T1+T2+T4,5,0
+283,asleep,asleep,asleep,asleep,on,asleep,asleep,T0+T1+T2+T4+T5,6,0
+284,asleep,asleep,asleep,asleep,asleep,on,on,T0+T1+T2+T3,5,0
+285,asleep,asleep,asleep,asleep,asleep,on,asleep,T0+T1+T2+T3+T5,6,0
+286,asleep,asleep,asleep,asleep,asleep,asleep,on,T0+T1+T2+T3+T4,6,0
+287,asleep,asleep,asleep,asleep,asleep,asleep,asleep,T0+T1+T2+T3+T4+T5,7,0
