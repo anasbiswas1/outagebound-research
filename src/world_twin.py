@@ -166,13 +166,15 @@ def _changed(x: int) -> int:
 RESTORE = _build_restore()
 CHANGED = np.array([_changed(x) for x in range(C)], dtype=np.int64)
 ASLEEP = (LEVELS == OFF).sum(axis=1)
-SHEDDING = (LEVELS == SHED).sum(axis=1)
+SHEDDING = ((LEVELS == SHED) | (LEVELS == cf.SHED_LIGHT)).sum(axis=1)
 
 
 def lower_level(cell: int, level: int):
     """The counter-offer: the lower level of the same change, or None."""
     if level == OFF and SHED in cf.CELL_LEVELS[cell]:
         return SHED
+    if level == SHED and cf.SHED_LIGHT in cf.CELL_LEVELS[cell]:
+        return cf.SHED_LIGHT
     return None
 
 
@@ -200,6 +202,8 @@ def served_tables(P, levels, rho_base, n0, need_scale, sinr_min, se_cap, bias_ga
             on[j] = levels[x, j] != 2
             if levels[x, j] == 1:
                 gain[j] = bias_gain
+            elif levels[x, j] == 3:                      # light shed: half the offset in dB
+                gain[j] = np.sqrt(bias_gain)
             if on[j]:
                 rho[j] = rho_base[j]
         cell = np.empty(U, np.int64)

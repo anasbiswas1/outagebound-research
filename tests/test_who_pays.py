@@ -70,7 +70,7 @@ def test_scale_counts_match_reference_definitions():
 
 # ----------------------------------------------------------------------------- the boost menu
 def test_boost_menu_shape_and_restores():
-    assert stress.C_B == 4 * 4 * 3 ** 5
+    assert stress.C_B == int(np.prod([len(lv) + 1 for lv in cf.CELL_LEVELS]))
     assert np.all(stress.LEVELS_B[stress.BASE_B] == cf.ON)
     assert stress.IN_288.sum() == wt.C
     x = stress.INDEX_B[(stress.BOOST, cf.ON, cf.OFF, cf.ON, cf.ON, stress.BOOST, cf.ON)]

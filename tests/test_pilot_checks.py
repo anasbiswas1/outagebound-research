@@ -2,6 +2,10 @@
 Stage 5). The three-window totals were recorded with the pilot's own code before the move into src/."""
 import pilot_checks as pc
 
+import pytest  # noqa: E402
+
+pytestmark = pytest.mark.pilot_menu
+
 
 def test_checks23_three_windows_match_the_pilot_code():
     r = pc.checks23(3, "pilot_development", with_ledger=True)["totals"]

@@ -193,7 +193,8 @@ def attach(gain: torch.Tensor, lv: torch.Tensor):
     dev = gain.device
     S, U = lv.shape[0], gain.shape[0]
     on = lv != wt.OFF
-    bias = torch.where(lv == wt.SHED, 10 ** (REF["cio_shed_db"] / 10), 1.0).to(torch.float32)
+    bias = torch.where(lv == wt.SHED, 10 ** (REF["cio_shed_db"] / 10),
+                       torch.where(lv == cf.SHED_LIGHT, 10 ** (REF["cio_shed_db"] / 20), 1.0)).to(torch.float32)
     P = power_per_rbg_w()
     N0 = torch.tensor(noise_w(), dtype=torch.float32, device=dev)
     rsrp = gain.mean(-1) * P                                                   # [U, 7]

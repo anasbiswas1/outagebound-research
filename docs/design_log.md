@@ -30,3 +30,12 @@ Build notes that do not change the plan. Changes to plan v2.1 are recorded in `a
   of the window's burst on the same users and channels), then CPU. `src/probes.py` holds Algorithm 1b, the allowances, the
   route-3 reduction of a window and its readings. `world_ref.simulate` takes the burst length and buffer as optional
   arguments; the default burst is unchanged, which a test checks.
+- After notebook 03b (30 December 2026): exploratory matched-control runs outside the repository, on CPU, to find why
+  shedding failed. (1) Phone signal reports (top three cells, 1 dB steps, 2 dB error) in the bank: margin 5.0 to 1.75,
+  shedding 58 to 54, sleep 83 to 85, reached breaches 0 to 4. (2) Truth against bank mean on 100 matched development
+  windows: slopes 1.00 for every line and action kind (counts only). (3) Single sheds the gate refused were safe, with
+  true harm to others just under the limit. (4) A light shed level with the counter-offer stepping down: every G3
+  reading passed on half B. This led to amendment 5.
+- Notebook 03c (30 December 2026): `config.MENU` selects the graded menu (default) or the pilot's; the twin's kernel
+  reads level 3 as a light shed (square root of the full shed's attach factor), the reference world gives it half the
+  offset in dB, and the boost level of the stress settings moved to code 4.

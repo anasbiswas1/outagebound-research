@@ -4,6 +4,10 @@ import numpy as np
 import world_twin as wt
 from attribution import placement_counts
 
+import pytest  # noqa: E402
+
+pytestmark = pytest.mark.pilot_menu
+
 # N, total lost users summed over the 288 settings (truth), the same summed over a 16-placement bank
 PILOT = [(3827, 124219, 2013517), (3417, 72581, 1136039), (1808, 2120, 33830)]
 

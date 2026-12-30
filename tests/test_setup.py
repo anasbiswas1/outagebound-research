@@ -43,9 +43,10 @@ def test_grid_is_rising_and_starts_at_zero():
     assert g[0] == 0.0 and all(a < b for a, b in zip(g, g[1:]))
 
 
-def test_menu_has_288_settings_and_restores_stay_on_it():
-    assert wt.C == 3 * 3 * 2 ** 5 == 288
-    assert wt.NG == 63 and wt.RESTORE.shape == (288, 63)
+def test_menu_size_and_restores_stay_on_it():
+    n = {"pilot": 3 * 3 * 2 ** 5, "graded": 4 * 4 * 2 ** 5}[cf.MENU]       # 288 on the pilot's menu, 512 (amendment 5)
+    assert wt.C == n
+    assert wt.NG == 63 and wt.RESTORE.shape == (n, 63)
     assert set(np.unique(wt.RESTORE)) <= set(range(wt.C))
     for x in range(wt.C):
         assert wt.RESTORE[x, -1] == wt.BASE                       # restoring every tenant is the baseline
@@ -59,7 +60,8 @@ def test_menu_has_288_settings_and_restores_stay_on_it():
 def test_ownership_and_counter_offers():
     assert [wt.CELLS_OF[t] for t in range(wt.NT)] == [(0, 1), (2,), (3,), (4,), (5,), (6,)]
     assert wt.lower_level(0, wt.OFF) == wt.SHED and wt.lower_level(2, wt.OFF) is None
-    assert wt.lower_level(0, wt.SHED) is None
+    assert wt.lower_level(0, wt.SHED) == (cf.SHED_LIGHT if cf.MENU == "graded" else None)
+    assert wt.lower_level(0, cf.SHED_LIGHT) is None
     assert wt.PRIORITY == [0, 1, 2, 3, 4, 5]
 
 

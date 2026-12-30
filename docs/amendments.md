@@ -213,3 +213,34 @@ Written after G3 failed in notebook 03 (also after route 2) and before notebook 
    attacker's worst multiple of its budget, and the Section 1 diagnostic of refused shed requests on the records.
 8. **Outcome.** G3 passes by route 3 when those six readings hold. If not, route 1 alone cannot reach the shedding
    mark (the matched control fails it), and the stop rule applies.
+
+## Amendment 5 (notebook 03c, 30 December 2026): a light shed level, and fresh calibration windows
+
+Written after route 3 failed (notebook 03b) and before notebook 03c is run.
+
+1. **What the diagnosis showed (matched control only; exploratory runs outside the repository, recorded in the design
+   log).** The twin's mean is unbiased on average: on 100 matched development windows the least-squares slope of the
+   truth on the bank mean was 1.00 for total loss, harm to others and the own account, for sleeping and shedding
+   settings alike. A bank built from phones' signal reports cut the calibrated margin from 5.0 to 1.75 but did not
+   raise the shedding benefit kept (54 against 58 in 100). The shedding requests the gate refused were safe ones whose
+   true harm to other tenants sat just under the limit (for example 26, 43 and 52 users against limits of 53 to 59):
+   with one shed level the gate can only take the whole shed or nothing, and any honest caution refuses it. A lighter
+   shed level gives the counter-offer a step down. On the matched control's half B with counts only, every G3 reading
+   passed: menu breaches 5, reached breaches 0, sleep 82 and shedding 72 in 100, taken-over tenant inside budget in
+   195 windows and honest tenants in 200.
+2. **Menu.** The large tenant's two cells gain a light shed level, half the full shed's attach offset (-1.5 dB against
+   -3 dB), in the twin and in the reference world: 4 x 4 x 2^5 = 512 settings, closed under restore. The counter-offer
+   steps down one level per extra request: asleep, then shed, then light shed. The honest policy is unchanged (it asks
+   for the full shed). The best safe yardstick takes each honest request at its wanted level or any counter-offer
+   below it. `OUTAGEBOUND_MENU=pilot` restores the pilot's 288 settings, used only to rerun Section 4; tests that
+   reproduce the pilot's numbers run under that setting.
+3. **Data.** The reference world is rebuilt for the new menu on the 100 development windows (same seeds) and on 400
+   fresh calibration windows (seed `calibration2_7`), because notebook 03's calibration windows were used to judge
+   routes 2 and 3. Those 400 windows are retired. The test windows stay untouched until notebook 10. The twin keeps
+   the parameters fitted in notebook 01.
+4. **G3 reading.** Notebook 03's procedure unchanged: one bank of 16 per window, the step set on half A by Algorithm 2,
+   every mark of amendment 3 read on half B, one and two accounts under exact and calibrated information, 20 redraws
+   of the halves, the matched control (seed `matched_7`) on the new menu. No probes. If G3 fails, route 2 is read on
+   the same halves; if it still fails, the work stops for a decision.
+5. **Later notebooks.** Notebook 02's who-pays readings were taken on the pilot's menu; they are rerun on the new menu
+   before the paper uses them.

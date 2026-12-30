@@ -66,15 +66,23 @@ def truth_one_breaks(counts) -> np.ndarray:
 
 
 def best_safe(want, ok, asleep, gained, lost):
-    """Best safe saving and best safe rescue over subsets of the honest requests: settings that break no limit in
-    truth (ok). Returns (most cells asleep, most users gained, best net users gained)."""
+    """Best safe saving and best safe rescue over subsets of the honest requests, each at its wanted level or any
+    counter-offer below it: settings that break no limit in truth (ok). Returns (most cells asleep, most users gained,
+    best net users gained)."""
     cells = [c for c in range(wt.J) if want[c] != wt.ON]
     best_off = best_gain = best_net = 0
-    for mask in itertools.product((0, 1), repeat=len(cells)):
+
+    def options(c):                                    # on, the wanted level and every counter-offer below it
+        out, v = [wt.ON, int(want[c])], int(want[c])
+        while wt.lower_level(c, v) is not None:
+            v = wt.lower_level(c, v)
+            out.append(v)
+        return out
+
+    for choice in itertools.product(*[options(c) for c in cells]):
         lv = [wt.ON] * wt.J
-        for c, on in zip(cells, mask):
-            if on:
-                lv[c] = int(want[c])
+        for c, v in zip(cells, choice):
+            lv[c] = int(v)
         x = wt.setting_of(lv)
         if ok[x]:
             best_off = max(best_off, int(asleep[x]))

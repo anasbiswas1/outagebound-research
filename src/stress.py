@@ -24,7 +24,7 @@ import numpy as np
 import config as cf
 import world_twin as wt
 
-BOOST = 3
+BOOST = 4                        # level code after the light shed (3)
 BOOST_DB = 3.0
 BOOST_GAIN = 10 ** (BOOST_DB / 10)
 LEVEL_NAMES = {**cf.LEVEL_NAMES, BOOST: "power boost"}

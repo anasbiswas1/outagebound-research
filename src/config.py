@@ -34,9 +34,16 @@ SINR_MIN_DB = -7.0               # below this a user is not connected
 SPECTRAL_CAP = 5.0               # bit/s/Hz
 SHED_BIAS_DB = -3.0              # attach offset of a cell that sheds load
 ON, SHED, OFF = 0, 1, 2
-LEVEL_NAMES = {ON: "on", SHED: "shed load", OFF: "asleep"}
+SHED_LIGHT = 3                   # light shed: half the attach offset of a full shed (amendment 5)
+LEVEL_NAMES = {ON: "on", SHED: "shed load", OFF: "asleep", SHED_LIGHT: "light shed"}
 N_CELLS = 7
-CELL_LEVELS = [(ON, SHED, OFF), (ON, SHED, OFF)] + [(ON, OFF)] * 5
+# Menu (amendment 5): the large tenant's cells may also shed load lightly, so a counter-offer can step down from a full
+# shed. OUTAGEBOUND_MENU=pilot restores the pilot's menu of 288 settings, used only to rerun Section 4.
+MENU = os.environ.get("OUTAGEBOUND_MENU", "graded")
+assert MENU in ("graded", "pilot"), MENU
+CELL_LEVELS_PILOT = [(ON, SHED, OFF), (ON, SHED, OFF)] + [(ON, OFF)] * 5
+CELL_LEVELS_GRADED = [(ON, SHED_LIGHT, SHED, OFF), (ON, SHED_LIGHT, SHED, OFF)] + [(ON, OFF)] * 5
+CELL_LEVELS = CELL_LEVELS_GRADED if MENU == "graded" else CELL_LEVELS_PILOT
 # tenant name, its cells, budget for harm to others as a share of all users (b_t, Section 7.3)
 TENANTS = [
     ("T0", (0, 1), 0.010),       # large tenant
@@ -125,6 +132,7 @@ SEEDS = {
     "calibration_7": 2026123002,
     "test_7": 2026123003,           # used in notebook 10 only
     "matched_7": 2026123004,        # matched control: twin windows whose truth and bank share the pilot's parameters
+    "calibration2_7": 2026123006,   # fresh calibration windows for the graded menu (amendment 5)
     "development_19": 2026123011,
     "tuning_19": 2026123012,
     "test_19": 2026123013,
