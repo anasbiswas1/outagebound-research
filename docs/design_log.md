@@ -26,3 +26,7 @@ Build notes that do not change the plan. Changes to plan v2.1 are recorded in `a
   policy reaches and the menu attacker's worst harm. Steps, halves, redraws and kinds of window are then operations on
   these records. `calibrate.run_by_need` repeats Algorithm 1 with the counter-offer for a gate given by its need per
   setting (one account, exact information); a test checks that it reaches the same setting as `gate.run_window`.
+- Notebook 03b (30 December 2026): GPU for the probe tables (`world_ref.build_probe_table`, a second independent run
+  of the window's burst on the same users and channels), then CPU. `src/probes.py` holds Algorithm 1b, the allowances, the
+  route-3 reduction of a window and its readings. `world_ref.simulate` takes the burst length and buffer as optional
+  arguments; the default burst is unchanged, which a test checks.

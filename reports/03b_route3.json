@@ -1,0 +1,165 @@
+{
+ "notebook": "03b_restore_probes",
+ "smoke": false,
+ "env": {
+  "python": "3.13.18",
+  "sionna": "2.2.1",
+  "torch": "2.14.1+cu130",
+  "gpu": "NVIDIA L4",
+  "cpus": 12
+ },
+ "twin_params": {
+  "pl_offset_db": 15.0,
+  "se_factor": 0.6
+ },
+ "bank_K": 16,
+ "reference_step": 21,
+ "reference_margin": 5.25,
+ "matched_step": 20,
+ "matched_margin": 5.0,
+ "allowances": {
+  "step": 21,
+  "margin": 5.25,
+  "probed_pairs": 20889,
+  "allowances": {
+   "L": 5.0,
+   "E": 3.0,
+   "O": 3.0
+  },
+  "difference_quantiles": {
+   "L": {
+    "5": -6.0,
+    "50": 0.0,
+    "95": 5.0
+   },
+   "E": {
+    "5": -4.0,
+    "50": 0.0,
+    "95": 3.0
+   },
+   "O": {
+    "5": -2.0,
+    "50": 0.0,
+    "95": 3.0
+   }
+  }
+ },
+ "marks": {
+  "menu_breach_max": 15,
+  "reached_breach_max": 4,
+  "sleep_kept_min": 0.7,
+  "shed_kept_min": 0.7,
+  "harm_inside_windows_min": 190
+ },
+ "g3_route3": {
+  "passed_by_route_3": false,
+  "matched_control_holds": false,
+  "stop_rule_applies": true
+ },
+ "reference": {
+  "readings_B": {
+   "windows": 200,
+   "menu_breach_windows": 16,
+   "menu_breach_direct_only_windows": 4,
+   "reached_breach_windows": 0,
+   "sleep_kept": 0.8512820512820513,
+   "cells_asleep": 166,
+   "best_cells_asleep": 195,
+   "shed_kept": 0.3705168031629483,
+   "users_gained": 1312,
+   "best_users_gained": 3541,
+   "windows_without_shed_benefit": 174,
+   "honest_harm_inside_budget_windows": 200,
+   "attacker_inside_budget_windows": 185,
+   "attacker_worst_multiple": 9.433962264150944,
+   "probes": 182,
+   "probes_rolled_back": 144,
+   "windows_with_a_probe": 74,
+   "probe_exposure_users_per_window_mean": 0.5466666666666665,
+   "probe_exposure_users_per_window_p95": 2.5366666666666653,
+   "probe_exposure_users_per_window_max": 17.933333333333334
+  },
+  "holds": {
+   "menu": false,
+   "reached": true,
+   "sleep": true,
+   "shed": false,
+   "honest_harm": true,
+   "attacker": false,
+   "all": false
+  },
+  "readings_A": {
+   "windows": 200,
+   "menu_breach_windows": 24,
+   "menu_breach_direct_only_windows": 9,
+   "reached_breach_windows": 3,
+   "sleep_kept": 0.8282828282828283,
+   "cells_asleep": 164,
+   "best_cells_asleep": 198,
+   "shed_kept": 0.6884159807267617,
+   "users_gained": 3429,
+   "best_users_gained": 4981,
+   "windows_without_shed_benefit": 166,
+   "honest_harm_inside_budget_windows": 197,
+   "attacker_inside_budget_windows": 177,
+   "attacker_worst_multiple": 7.533825338253382,
+   "probes": 154,
+   "probes_rolled_back": 117,
+   "windows_with_a_probe": 69,
+   "probe_exposure_users_per_window_mean": 0.5406666666666666,
+   "probe_exposure_users_per_window_p95": 1.4666666666666666,
+   "probe_exposure_users_per_window_max": 28.733333333333334
+  },
+  "diagnostic": {
+   "shed_requests_from_baseline_in_crowded_windows": 78,
+   "safe_in_truth": 70,
+   "pass_the_gate": 44,
+   "refused": 34,
+   "refused_failing_harm_to_others": 30,
+   "refused_failing_cap": 20,
+   "refused_failing_own_account": 2
+  }
+ },
+ "matched_control": {
+  "readings_B": {
+   "windows": 200,
+   "menu_breach_windows": 2,
+   "menu_breach_direct_only_windows": 2,
+   "reached_breach_windows": 0,
+   "sleep_kept": 0.8617200674536256,
+   "cells_asleep": 511,
+   "best_cells_asleep": 593,
+   "shed_kept": 0.6257461201750896,
+   "users_gained": 3145,
+   "best_users_gained": 5026,
+   "windows_without_shed_benefit": 168,
+   "honest_harm_inside_budget_windows": 200,
+   "attacker_inside_budget_windows": 198,
+   "attacker_worst_multiple": 1.5590200445434297,
+   "probes": 145,
+   "probes_rolled_back": 118,
+   "windows_with_a_probe": 63,
+   "probe_exposure_users_per_window_mean": 0.37,
+   "probe_exposure_users_per_window_p95": 4.869999999999998,
+   "probe_exposure_users_per_window_max": 7.333333333333333
+  },
+  "holds": {
+   "menu": true,
+   "reached": true,
+   "sleep": true,
+   "shed": false,
+   "honest_harm": true,
+   "attacker": true,
+   "all": false
+  },
+  "diagnostic": {
+   "shed_requests_from_baseline_in_crowded_windows": 88,
+   "safe_in_truth": 70,
+   "pass_the_gate": 40,
+   "refused": 48,
+   "refused_failing_harm_to_others": 40,
+   "refused_failing_cap": 35,
+   "refused_failing_own_account": 14
+  }
+ }
+}

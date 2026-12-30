@@ -177,3 +177,39 @@ Written before notebook 03 is run.
    telemetry), each set on its own part of A, the last step for a kind with too few windows. Routes 1 (a better-fitted
    twin) and 3 (short restore probes) need new work; if G3 still fails after route 2, the notebook records it and the
    work stops for a decision before any later notebook.
+
+## Amendment 4 (notebook 03b, 30 December 2026): restore probes, route 3 of gate G3
+
+Written after G3 failed in notebook 03 (also after route 2) and before notebook 03b is run. Safety held; sleep saving
+(68 in 100) and shedding benefit (31 in 100; 58 in 100 in the matched control) did not.
+
+1. **Probe zone.** A request that passes at the calibrated step is admitted as before. A request that fails there but
+   passes with no margin (the twin's mean count inside every limit) may be probed; any other request is refused.
+2. **The probe.** The change is put in place for a 1-minute test, then the requesting tenant's change is undone for a
+   1-minute restore test; in each test the network counts users below the service floor by home tenant. Measured for
+   the requesting tenant t: total loss L_p, its harm to other tenants' users E_p (lost users of other tenants served
+   again when t alone is put back) and its own account O_p (lost users of t served again when t is put back).
+3. **Keep or roll back.** Kept when L_p + s_L <= c N, E_p + s_E <= N b_t and O_p + s_O <= o_t N_t (equations 18 to 20)
+   and every other line, group lines with other tenants included, passes on the calibrated upper values; otherwise
+   rolled back, and the tenant may not probe the same cell in the next window. At most one probe per tenant per
+   window; it uses the extra request allowed after a refusal, so a probed request gets no counter-offer.
+4. **Allowances.** s_L, s_E and s_O are the 95th percentiles, over every probed setting and requesting tenant on the
+   100 development windows at the calibrated step, of the window's count minus the probe's count; never below zero.
+5. **Exposure.** One fifteenth of the window's lost users under the probed setting plus one fifteenth of the lost
+   users during the restore minute, charged to the tenant (notebook 04) and reported.
+6. **Simulation.** Probe tables: the reference world rerun for all 288 settings of every development and calibration
+   window on the same users and channels, as a second independent run of the window's burst (same length and data
+   per user) with its own scheduler start and decoding draws. Revised on 30 December 2026 before any Colab run: the
+   approved text said 20 slots instead of 80 with a quarter of the data, but the offline check showed that such a
+   burst cannot give more than 13 grants per slot and cell, so it lost more users than the window by construction
+   (median 546 more on the check windows); the probe's purpose is to measure the window's loss, so the full burst is
+   used. Banks, honest requests and the step set on half A are notebook 03's. The matched
+   control's probes read the twin's truth exactly (allowances zero) and are reported as an upper reference.
+7. **Readings on half B, step from half A unchanged.** A limit-breaking setting admitted directly or kept after a
+   probe (the menu attacker may stand behind any such setting) in at most 15 windows; the honest reached setting
+   breaks a limit in at most 4; sleep saving and shedding benefit kept at least 70 in 100; honest harm and the menu
+   attacker inside budget in at least 190 windows, the attacker's rolled-back probes counted at their exposure.
+   Reported: probes per window, share rolled back, exposure per window (mean, 95th percentile, largest), the
+   attacker's worst multiple of its budget, and the Section 1 diagnostic of refused shed requests on the records.
+8. **Outcome.** G3 passes by route 3 when those six readings hold. If not, route 1 alone cannot reach the shedding
+   mark (the matched control fails it), and the stop rule applies.

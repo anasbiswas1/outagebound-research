@@ -208,7 +208,8 @@ def attach(gain: torch.Tensor, lv: torch.Tensor):
     return serv, 10 * torch.log10(sinr.mean(-1).clamp_min(1e-12)), g_serv
 
 
-def simulate(gain: torch.Tensor, levels: np.ndarray, link: LinkLayer, seed: int, full_activity: bool = False):
+def simulate(gain: torch.Tensor, levels: np.ndarray, link: LinkLayer, seed: int, full_activity: bool = False,
+             slots: int = None, buffer_bits: float = None):
     """gain [U, 7, R]; levels [S, 7] cell levels. Returns served [S, U] bool, use [S, 7] (share of resource-block
     group slots used), serving cell [S, U] (-1 if no cell is on), mean SINR at full activity [S, U] (dB)."""
     import sionna
@@ -227,11 +228,13 @@ def simulate(gain: torch.Tensor, levels: np.ndarray, link: LinkLayer, seed: int,
     sig = P * g_serv
     cellmask = (serv[:, None, :] == torch.arange(wt.J, device=dev)[None, :, None])  # [S, 7, U]
     act = on[:, :, None].expand(S, wt.J, R).to(torch.float32)                  # first slot: full activity
-    buffer = torch.where(has, torch.tensor(BUFFER_BITS, device=dev), torch.zeros((), device=dev)).expand(S, U).clone()
+    n_slots = REF["slots"] if slots is None else int(slots)
+    bits0 = BUFFER_BITS if buffer_bits is None else float(buffer_bits)
+    buffer = torch.where(has, torch.tensor(bits0, device=dev), torch.zeros((), device=dev)).expand(S, U).clone()
     avg = torch.ones((S, U), device=dev)
     used = torch.zeros((S, wt.J), device=dev)
     ar_s = torch.arange(S, device=dev)
-    for _ in range(REF["slots"]):
+    for _ in range(n_slots):
         if full_activity:
             act = on[:, :, None].expand(S, wt.J, R).to(torch.float32)
         total = torch.einsum("scr,ucr->sur", act * P, gain)                     # [S, U, R]
@@ -266,7 +269,7 @@ def simulate(gain: torch.Tensor, levels: np.ndarray, link: LinkLayer, seed: int,
         used += new_act.sum(-1)
         act = new_act
     served = has & (buffer <= 0)
-    return served, used / (REF["slots"] * R), serv, sinr_full_db
+    return served, used / (n_slots * R), serv, sinr_full_db
 
 
 # ----------------------------------------------------------------------------- a whole window
@@ -326,6 +329,27 @@ def build_window(seeds, link: LinkLayer, device: str, settings_batch: int = 96) 
     home = wt.OWNER[np.argmax(rsrp, axis=1)]
     return RefWindow(n_in=n_in, n_out=n_out, load=float(load), hot=int(hot), bits=bits, home=home, use=use,
                      seconds=time.time() - t0)
+
+
+PROBE_SEED_OFFSET = 10_000_019      # a probe's own scheduler start and decoding draws (amendment 4, item 6)
+
+
+def build_probe_table(seeds, link: LinkLayer, device: str, settings_batch: int = 288) -> np.ndarray:
+    """Served bitsets for all 288 settings in a test: a second, independent run of the window's burst on the same users
+    and the same channels (same length and data per user), with its own scheduler start and decoding draws. A shorter
+    burst is not used: with 13 resource-block groups per slot it cannot give more than 13 grants per slot and cell, so
+    it would lose more users than the window by construction."""
+    _, drop, gain, sim_seed = drop_and_gain(seeds, device)
+    U = drop.pos.shape[0]
+    W = (U + 63) // 64
+    bits = np.zeros((wt.C, W), dtype=np.uint64)
+    for a0 in range(0, wt.C, settings_batch):
+        sl = slice(a0, min(wt.C, a0 + settings_batch))
+        served, _, _, _ = simulate(gain, wt.LEVELS[sl], link, sim_seed + PROBE_SEED_OFFSET + a0)
+        s_np = served.cpu().numpy()
+        for i, x in enumerate(range(sl.start, sl.stop)):
+            bits[x] = wt.bitset(s_np[i], W)
+    return bits
 
 
 def save_window(path, w: RefWindow):

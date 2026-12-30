@@ -99,3 +99,16 @@ def test_twin_parameters_default_to_the_pilot():
     wt.set_params(**keep)
     with pytest.raises(KeyError):
         wt.set_params(gain=1.0)
+
+
+def test_short_test_burst(small, link):
+    """Amendment 4: the default burst is unchanged when its length is passed explicitly, and a probe (the same burst
+    with its own random draws) serves users at a similar rate."""
+    drop, gain = small
+    lv = wt.LEVELS[[wt.BASE, wt.set_level(wt.BASE, 2, cf.OFF)]]
+    a, _, _, _ = wr.simulate(gain, lv, link, 11)
+    b, _, _, _ = wr.simulate(gain, lv, link, 11, slots=cf.REF["slots"], buffer_bits=wr.BUFFER_BITS)
+    assert torch.equal(a, b)
+    c, _, _, _ = wr.simulate(gain, lv, link, 11 + wr.PROBE_SEED_OFFSET)     # a probe: same burst, its own draws
+    assert c.shape == a.shape
+    assert abs(float(c.float().mean()) - float(a.float().mean())) < 0.25
