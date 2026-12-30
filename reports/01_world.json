@@ -1,0 +1,91 @@
+{
+ "session": {
+  "started": "2026-12-30 13:52:05",
+  "gpu": "Tesla T4",
+  "splits": {
+   "development": {
+    "built": 100,
+    "loaded": 0,
+    "seconds_total": 352.3,
+    "seconds_per_window_mean": 3.5
+   },
+   "calibration": {
+    "built": 400,
+    "loaded": 0,
+    "seconds_total": 1482.0,
+    "seconds_per_window_mean": 3.68
+   }
+  }
+ },
+ "sionna": "2.2.1",
+ "torch": "2.14.1+cu130",
+ "device": "cuda",
+ "gpu": "Tesla T4",
+ "reference_world": {
+  "fc": 3500000000.0,
+  "scs": 30000.0,
+  "n_prb": 51,
+  "rbg_prb": 4,
+  "data_symbols": 12,
+  "slots": 80,
+  "slot_s": 0.0005,
+  "tx_dbm": 46.0,
+  "bs_gain_db": 12.0,
+  "nf_db": 9.0,
+  "bs_height": 25.0,
+  "ut_height": 1.5,
+  "o2i": "low",
+  "indoor_share": 0.8,
+  "cio_shed_db": -3.0,
+  "bler_target": 0.1,
+  "pf_beta": 0.98,
+  "mcs_table": 1,
+  "se_cutoff": 0.05,
+  "chunk": 512
+ },
+ "windows": {
+  "development": 100,
+  "calibration": 400
+ },
+ "seconds_per_window_mean": 3.64,
+ "seconds_per_setting_mean": 0.0126,
+ "development": {
+  "baseline_served_share_mean": 0.992616,
+  "loss_share_mean": 0.13016060000000002,
+  "settings_over_cap_mean": 155.49,
+  "settings_breaking_mean": 197.51
+ },
+ "g1_checks": {
+  "neighbour_holds": true,
+  "load_holds": true
+ },
+ "twin_params": {
+  "pl_offset_db": 15.0,
+  "se_factor": 0.6
+ },
+ "twin_error": {
+  "windows": 100,
+  "loss_abs_error_share_mean": 0.028160176133027476,
+  "loss_abs_error_share_p90": 0.045138555169652726,
+  "loss_bias_share_mean": -0.023782804552794037,
+  "harm_abs_error_share_mean": 0.023124984111894203,
+  "own_abs_error_share_mean": 0.004177257115193703,
+  "baseline_served_ref_mean": 0.9926157403058352,
+  "baseline_served_twin_mean": 0.9931672570826415,
+  "settings_breaking_true": 19751,
+  "settings_breaking_twin_mean": 18344,
+  "missed_by_twin_mean": 1982,
+  "false_alarms_of_twin_mean": 575,
+  "score_last_step_windows": 0,
+  "score_median": 11.0,
+  "score_p95": 21.049999999999997
+ },
+ "load_profile_source": "synthetic",
+ "g1": {
+  "tables_complete": true,
+  "built_in_this_session": 500,
+  "checks_hold": true,
+  "twin_error_measured": true,
+  "passed": true
+ }
+}

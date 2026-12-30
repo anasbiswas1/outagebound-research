@@ -1,0 +1,24 @@
+{
+ "source": "synthetic",
+ "reason": "HTTPError: HTTP Error 403: Forbidden",
+ "windows": 672,
+ "crowd_events": 33,
+ "peak_to_median": [
+  2.5,
+  6.359,
+  2.617,
+  2.46,
+  3.254,
+  2.75,
+  2.543
+ ],
+ "trough_to_median": [
+  0.397,
+  0.333,
+  0.387,
+  0.365,
+  0.383,
+  0.38,
+  0.36
+ ]
+}
