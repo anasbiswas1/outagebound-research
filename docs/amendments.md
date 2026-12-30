@@ -244,3 +244,23 @@ Written after route 3 failed (notebook 03b) and before notebook 03c is run.
    the same halves; if it still fails, the work stops for a decision.
 5. **Later notebooks.** Notebook 02's who-pays readings were taken on the pilot's menu; they are rerun on the new menu
    before the paper uses them.
+
+## Amendment 6 (notebook 03d, 30 December 2026): route 1 on the graded menu, a corrected twin
+
+Written after notebook 03c and before notebook 03d is run. In 03c the matched control passed every G3 reading but the
+reference world did not (sleep 68.5, shedding 38, taken-over tenant inside budget in 188 windows). In crowded windows
+the twin's mean already refused every limit-breaking setting (window scores of 0) and still refused most safe sheds; in
+quiet windows it was optimistic and set the margin. One margin cannot cover errors in opposite directions.
+
+1. **Correction.** For each line (total loss, harm to others, own account), each kind of setting (sleep only, or any
+   shed) and each kind of window (quiet, or crowded in the telemetry), one slope a, truth = a x bank mean, fitted by
+   least squares through the origin on the 100 development windows of the graded menu, over every line that is not
+   zero by construction; slopes kept between 0.25 and 4. The gate uses a x mean and a x spread in the upper value (9),
+   the receipt is scaled with the harm slope, and the one-account comparison uses the same slopes. The margin is then
+   set by Algorithm 2 exactly as before (`src/twin_correct.py`).
+2. **Reading.** On notebook 03c's 400 calibration windows (seed `calibration2_7`): step on half A, every mark of
+   amendment 3 on half B, one and two accounts, exact information, 20 redraws, delta = 0.10 beside. These windows were
+   read once in notebook 03c with the uncorrected twin; the locked test windows of notebook 10, untouched, give the
+   final verdict on whatever design passes here.
+3. **Outcome.** If G3 passes, the corrected twin and the light shed level are the method from here on. If it fails,
+   route 2 is read on the same halves; if it still fails, the work stops for a decision.

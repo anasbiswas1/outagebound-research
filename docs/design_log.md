@@ -39,3 +39,6 @@ Build notes that do not change the plan. Changes to plan v2.1 are recorded in `a
 - Notebook 03c (30 December 2026): `config.MENU` selects the graded menu (default) or the pilot's; the twin's kernel
   reads level 3 as a light shed (square root of the full shed's attach factor), the reference world gives it half the
   offset in dB, and the boost level of the stress settings moved to code 4.
+- Notebook 03d (30 December 2026): CPU. `src/twin_correct.py` fits and applies the slopes; `calibrate.reduce_window`
+  takes an optional correction hook, which also scales the one-account comparison. With every slope 1 the reduction is
+  unchanged, which a test checks.

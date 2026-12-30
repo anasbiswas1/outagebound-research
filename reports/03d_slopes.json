@@ -1,0 +1,91 @@
+{
+ "slopes": [
+  {
+   "line": "E",
+   "settings": "sleep only",
+   "windows": "quiet",
+   "slope": 1.2057441501681934
+  },
+  {
+   "line": "E",
+   "settings": "sleep only",
+   "windows": "crowded",
+   "slope": 1.232917970919254
+  },
+  {
+   "line": "E",
+   "settings": "shed",
+   "windows": "quiet",
+   "slope": 1.2769564583261017
+  },
+  {
+   "line": "E",
+   "settings": "shed",
+   "windows": "crowded",
+   "slope": 1.3950674132137164
+  },
+  {
+   "line": "L",
+   "settings": "sleep only",
+   "windows": "quiet",
+   "slope": 1.1754823448216762
+  },
+  {
+   "line": "L",
+   "settings": "sleep only",
+   "windows": "crowded",
+   "slope": 1.1571938231971892
+  },
+  {
+   "line": "L",
+   "settings": "shed",
+   "windows": "quiet",
+   "slope": 1.1884025688935937
+  },
+  {
+   "line": "L",
+   "settings": "shed",
+   "windows": "crowded",
+   "slope": 1.2584944761236179
+  },
+  {
+   "line": "O",
+   "settings": "sleep only",
+   "windows": "quiet",
+   "slope": 1.147782908778922
+  },
+  {
+   "line": "O",
+   "settings": "sleep only",
+   "windows": "crowded",
+   "slope": 1.031403875970741
+  },
+  {
+   "line": "O",
+   "settings": "shed",
+   "windows": "quiet",
+   "slope": 1.144071725790672
+  },
+  {
+   "line": "O",
+   "settings": "shed",
+   "windows": "crowded",
+   "slope": 1.1284235547325268
+  }
+ ],
+ "development_windows": 100,
+ "lines_per_cell": {
+  "L|sleep only|quiet": 9525,
+  "L|sleep only|crowded": 3175,
+  "L|shed|quiet": 28800,
+  "L|shed|crowded": 9600,
+  "E|sleep only|quiet": 523275,
+  "E|sleep only|crowded": 174425,
+  "E|shed|quiet": 1624500,
+  "E|shed|crowded": 541500,
+  "O|sleep only|quiet": 31200,
+  "O|sleep only|crowded": 10400,
+  "O|shed|quiet": 100800,
+  "O|shed|crowded": 33600
+ }
+}

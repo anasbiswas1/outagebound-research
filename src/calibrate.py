@@ -38,7 +38,7 @@ def loose_balances() -> Balances:
     return Balances(big, big)
 
 
-def one_account_need(counts_list, N: int, eps: float = cf.EPS_FLOOR) -> np.ndarray:
+def one_account_need(counts_list, N: int, eps: float = cf.EPS_FLOOR, scale=None) -> np.ndarray:
     """The pilot's one account under the same upper value: every lost user that some part of a group could rescue
     counts against the group's summed budget (EX), plus the cap. Zero by construction as for two accounts."""
     EX = np.stack([c.EX for c in counts_list]).astype(float)
@@ -46,6 +46,9 @@ def one_account_need(counts_list, N: int, eps: float = cf.EPS_FLOOR) -> np.ndarr
     K = EX.shape[0]
     sd = (lambda v: v.std(axis=0, ddof=1)) if K > 1 else (lambda v: np.zeros(v.shape[1:]))
     mEX, sEX, mL, sL = EX.mean(0), sd(EX), L.mean(0), sd(L)
+    if scale is not None:                              # the twin correction of amendment 6: (aL, aE) per setting
+        aL, aE = scale
+        mL, sL, mEX, sEX = mL * aL, sL * aL, mEX * aE[:, None], sEX * aE[:, None]
     lim_E = N * wt.GROUP_SHARE
     need = np.full(wt.C, np.inf)
     for y in range(wt.C):
@@ -141,12 +144,16 @@ class CalWindow:
         return bool((self.breaks_two if account == "two" else self.breaks_one)[x])
 
 
-def reduce_window(index, truth_counts, bank, use, hot) -> CalWindow:
+def reduce_window(index, truth_counts, bank, use, hot, correct=None) -> CalWindow:
+    """correct: optional (stats, hot) -> stats applied to the bank statistics (amendment 6); its slopes also scale the
+    one-account comparison, through `correct.scale(hot)` when the hook provides it."""
     cns = [placement_counts(p) for p in bank]
     stats = BankStats.from_counts(cns)
+    if correct is not None:
+        stats = correct(stats, hot)
     N = int(truth_counts.N)
     need_two = np.array([stats.need(y) if y != wt.BASE else np.inf for y in range(wt.C)])
-    need_one = one_account_need(cns, stats.N)
+    need_one = one_account_need(cns, stats.N, scale=getattr(correct, "scale", lambda h: None)(hot) if correct else None)
     b2 = truth_breaks(truth_counts)
     b1 = truth_one_breaks(truth_counts)
     req = honest_requests(use)
