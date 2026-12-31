@@ -76,3 +76,15 @@ Build notes that do not change the plan. Changes to plan v2.1 are recorded in `a
   flag `passed` is false only because the exact search matched enumeration on 45,428 of 45,430 states at 7 cells: in
   the other two the solver stopped 0.2 and 0.7 in 100 short of the largest overrun, both over budget by more than
   1,300 users, so neither decision changed. Group limits change a decision in 21 states of the boost menu.
+- After notebook 03f (31 December 2026): exploratory runs in the same runtime, outside the repository. (1) Route 3 with
+  one allowance for the three lines set by a window score on the development windows (3.6 users): half B of the
+  calibration3 windows gave menu breaches 16, sleep 79, shedding 80, taken-over tenant inside budget 184. (2) Probes
+  only where the twin's need lies between half the margin and the margin (allowance 2.3 users): 18, 82, 82, 182; between
+  three quarters of the margin and the margin (allowance 0): 15, 74, 79, 185. (3) Banks of 8 against 16 on the
+  development windows: the same sleep and shedding kept. (4) The twin on the reference world's own channels, 20
+  development windows: loss bias 0.39 in 100 with the tables as built, -0.10 read 0.25 dB better, -0.58 read 0.5 dB
+  better. This led to amendment 10.
+- Notebook 03g (31 December 2026): run from cells added to notebook 03e's open runtime, without uploading a file.
+  `twin_sched.phone_reports`, `report_gains` and `report_bank` give the twin from reports; `TableLink.from_file` takes
+  the shift of the link tables. Tests check the reports' error, that each link's level stays within its reported step,
+  and the shift.

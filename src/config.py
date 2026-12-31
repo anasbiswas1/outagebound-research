@@ -134,6 +134,8 @@ SEEDS = {
     "matched_7": 2026123004,        # matched control: twin windows whose truth and bank share the pilot's parameters
     "calibration2_7": 2026123006,   # fresh calibration windows for the graded menu (amendment 5)
     "calibration3_7": 2026123007,   # fresh calibration windows for the scheduler-aware twin (amendment 7)
+    "calibration4_7": 2026123008,   # fresh calibration windows for the twin from phones' reports (amendment 10)
+    "reports_7": 2026123009,        # measurement errors of the phones' reports (amendment 10)
     "development_19": 2026123011,
     "tuning_19": 2026123012,
     "test_19": 2026123013,

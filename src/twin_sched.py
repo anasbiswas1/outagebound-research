@@ -47,9 +47,10 @@ class TableLink:
         self.gen.manual_seed(0)
 
     @classmethod
-    def from_file(cls, path, device="cpu"):
+    def from_file(cls, path, device="cpu", offset_db: float = 0.0):
+        """offset_db > 0 makes the twin read its tables that many dB better (amendment 10 fits 0.2 dB)."""
         z = np.load(path)
-        return cls(z["grid_db"], z["se"], z["qr"], z["fail"], device)
+        return cls(np.asarray(z["grid_db"]) - float(offset_db), z["se"], z["qr"], z["fail"], device)
 
     def reseed(self, seed: int):
         self.gen.manual_seed(int(seed) % (2 ** 63 - 1))
@@ -300,6 +301,171 @@ def bank(n_in, n_out, seed_seq, library: ChannelLibrary, link: TableLink, device
         G = library.draw(rng, link_distance(pos, height), indoor, height)
         out.append(placement(G, link, int(rng.integers(0, 2 ** 31 - 1)), device))
     return out
+
+
+# ----------------------------------------------------------------------------- the burst for a whole bank at once (amendment 11)
+def burst_many(gains: torch.Tensor, levels: np.ndarray, link: TableLink, slots: int = None, max_elems: float = None):
+    """The same scheduling rule as burst(), for P placements of one window together: gains [P, U, 7, R] (same users
+    in every placement), levels [S, 7]. Every step is a dense tensor operation, with no copy back to the host inside
+    the burst, so the cost is one pass for the whole bank instead of one per placement. Decoding draws are made for
+    every user and setting in each slot and used where a user was scheduled; with block errors of zero the result is
+    identical to burst() placement by placement. Placements are processed in chunks of at most max_elems
+    user-setting-group entries (by default 2.5e8 on a GPU and 3e7 on the CPU). Returns served [P, S, U] bool and use
+    [P, S, 7]."""
+    if max_elems is None:
+        max_elems = 2.5e8 if gains.is_cuda else 3e7
+    P = gains.shape[0]
+    S, U, R = len(levels), gains.shape[1], gains.shape[3]
+    per = max(1, int(max_elems // max(1, S * U * R)))
+    out_s, out_u = [], []
+    for p0 in range(0, P, per):
+        s_, u_ = _burst_chunk(gains[p0:p0 + per], levels, link, slots)
+        out_s.append(s_); out_u.append(u_)
+    return torch.cat(out_s), torch.cat(out_u)
+
+
+def _burst_chunk(gains, levels, link, slots):
+    dev = gains.device
+    P, U, J, R = gains.shape
+    S = len(levels)
+    lv = torch.as_tensor(np.asarray(levels), device=dev)
+    on = lv != wt.OFF                                                           # [S, J]
+    bias = torch.where(lv == wt.SHED, 10 ** (REF["cio_shed_db"] / 10),
+                       torch.where(lv == cf.SHED_LIGHT, 10 ** (REF["cio_shed_db"] / 20), 1.0)).to(torch.float32)
+    Pw = 10 ** ((REF["tx_dbm"] + REF["bs_gain_db"] - 30.0) / 10.0) / R
+    N0 = torch.as_tensor(_noise_w(R), dtype=torch.float32, device=dev)
+    re = torch.as_tensor(_rbg_re(R), dtype=torch.float32, device=dev)
+    rsrp = gains.mean(-1) * Pw                                                  # [P, U, J]
+    score = torch.where(on[None, :, None, :], rsrp[:, None] * bias[None, :, None, :], torch.full((), -1.0, device=dev))
+    best, serv = score.max(-1)                                                  # [P, S, U]
+    serv = torch.where(best > 0, serv, torch.full_like(serv, -1))
+    has = serv >= 0
+    sidx = serv.clamp_min(0)
+    g_serv = torch.gather(gains[:, None].expand(P, S, U, J, R), 3,
+                          sidx[..., None, None].expand(P, S, U, 1, R)).squeeze(3)   # [P, S, U, R]
+    sig = Pw * g_serv
+    act = on[None, :, :, None].expand(P, S, J, R).to(torch.float32).contiguous()
+    n_slots = REF["slots"] if slots is None else int(slots)
+    buffer = torch.where(has, torch.tensor(cf.SERVICE_FLOOR_BPS * REF["slots"] * REF["slot_s"], device=dev),
+                         torch.zeros((), device=dev)).clone()
+    avg = torch.ones((P, S, U), device=dev)
+    used = torch.zeros((P, S, J), device=dev)
+    cellmask = serv[:, :, None, :] == torch.arange(J, device=dev).view(1, 1, J, 1)    # [P, S, J, U]
+    gT = gains.permute(0, 3, 2, 1).contiguous()                                 # [P, R, J, U]
+    onP = on[None].expand(P, S, J)
+    neg = torch.full((), -1.0, device=dev)
+    for _ in range(n_slots):
+        # total received power from active cells, per user and group: [P, S, U, R]
+        total = torch.matmul((act * Pw).permute(0, 3, 1, 2), gT).permute(0, 2, 3, 1)
+        own = torch.gather(act, 2, sidx[..., None].expand(P, S, U, R)) * Pw * g_serv
+        sinr = sig / (N0 + (total - own).clamp_min(0))
+        rate = link.bits_per_re(sinr) * re
+        planned = torch.zeros((P, S, U), device=dev)
+        alloc = torch.zeros((P, S, U, R), dtype=torch.bool, device=dev)
+        new_act = torch.zeros((P, S, J, R), device=dev)
+        for r in range(R):
+            rr = rate[..., r]
+            elig = has & (buffer - planned > 0) & (rr > 0)
+            metric = torch.where(elig, rr / avg, neg)                           # [P, S, U]
+            # per cell, the eligible user of highest metric; max returns the first (lowest) index among ties
+            val, who = torch.where(cellmask, metric[:, :, None, :], neg).max(-1)   # [P, S, J]
+            ok = (val > 0) & onP
+            got = torch.zeros((P, S, U + 1), device=dev).scatter_reduce(
+                2, torch.where(ok, who, U), ok.to(torch.float32), "amax")[..., :U] > 0
+            alloc[..., r] = got
+            planned = planned + torch.where(got, rr, torch.zeros((), device=dev))
+            new_act[..., r] = ok.to(torch.float32)
+        n_rbg = alloc.sum(-1)
+        af = alloc.to(torch.float32)
+        n_re = (af * re).sum(-1).to(torch.int32)
+        cap = (af * torch.log2(1 + sinr)).sum(-1) / n_rbg.clamp_min(1)
+        sinr_eff = torch.where(n_rbg > 0, 2 ** cap - 1, torch.ones((), device=dev))
+        bits = torch.where(n_rbg > 0, link.transmit(sinr_eff, n_re), torch.zeros((), device=dev))
+        delivered = torch.minimum(bits, buffer)
+        buffer = buffer - delivered
+        avg = REF["pf_beta"] * avg + (1 - REF["pf_beta"]) * delivered
+        used += new_act.sum(-1)
+        act = new_act
+    return has & (buffer <= 0), used / (n_slots * R)
+
+
+def placements_many(Gs, link: TableLink, seed: int, device) -> list:
+    """K sampled placements of one window in one burst call: who is served under every setting, homes, baseline use.
+    Gs: list of [U, 7, R] gains (same users)."""
+    gains = torch.as_tensor(np.stack(Gs), dtype=torch.float32, device=device)
+    U = gains.shape[1]
+    W = (U + 63) // 64
+    link.reseed(seed)
+    served, use = burst_many(gains, wt.LEVELS, link)
+    s_np = served.cpu().numpy()
+    u_np = use[:, wt.BASE].cpu().numpy()
+    out = []
+    for k, G in enumerate(Gs):
+        b = np.packbits(s_np[k], axis=1, bitorder="little")
+        b = np.concatenate([b, np.zeros((b.shape[0], W * 8 - b.shape[1]), dtype=np.uint8)], axis=1)
+        bits = np.ascontiguousarray(b).view("<u8").astype(np.uint64)
+        home = wt.OWNER[np.argmax(np.asarray(G).mean(-1), axis=1)]
+        out.append(wt.Placement(bits=bits, home=home, rho=u_np[k]))
+    return out
+
+
+# ----------------------------------------------------------------------------- phones' signal reports (amendment 10)
+REPORT_SIGMA_DB = 2.0          # measurement error of a reported level
+REPORT_LINK_OFFSET_DB = 0.2    # the twin's link tables read this much better (fitted on development windows)
+
+
+def phone_reports(loss_db: np.ndarray, rng, sigma: float = REPORT_SIGMA_DB) -> np.ndarray:
+    """[U, 7] reported loss of every cell, dB in 1 dB steps: the true mean link loss plus a measurement error.
+    Every cell is reported (a phone reports its serving cell and up to eight neighbours)."""
+    return np.round(np.asarray(loss_db, float) + rng.normal(0.0, sigma, np.shape(loss_db))).astype(np.int16)
+
+
+def report_gains(rng, reports: np.ndarray, library: ChannelLibrary) -> np.ndarray:
+    """[U, 7, R] link gains consistent with the reports: each link's mean level is the reported level (within its
+    1 dB step); the per-group fading comes from the measured library for a position drawn in the serving cell."""
+    rep = np.asarray(reports, float)
+    U = rep.shape[0]
+    serv = np.argmin(rep, axis=1)
+    pos = np.empty((U, 2))
+    for c in range(wt.J):
+        m = serv == c
+        if m.any():
+            p = np.empty((0, 2))
+            while p.shape[0] < m.sum():
+                q = np.stack([(rng.random(4 * m.sum() + 16) - 0.5) * cf.ISD_M,
+                              (rng.random(4 * m.sum() + 16) - 0.5) * 2 * wt.R_HEX], 1)
+                p = np.vstack([p, q[wt._in_hex(q)]])
+            pos[m] = wt.CELLS[c] + p[:m.sum()]
+    indoor = rng.random(U) < REF["indoor_share"]
+    n_floors = rng.integers(4, 9, size=U)
+    floor = rng.integers(1, n_floors + 1)
+    height = np.where(indoor, 3.0 * (floor - 1) + REF["ut_height"], REF["ut_height"])
+    G = library.draw(rng, link_distance(pos, height), indoor, height)
+    fade = G / G.mean(-1, keepdims=True)
+    loss = rep + rng.uniform(-0.5, 0.5, rep.shape)
+    return ((10 ** (-loss / 10))[..., None] * fade).astype(np.float32)
+
+
+def report_bank(reports, seed_seq, library: ChannelLibrary, link: TableLink, device, K: int) -> list:
+    """The gate's bank for one window from its phones' reports: K placements that differ in fading, position within
+    the serving cell (which sets the fading statistics only) and decoding draws."""
+    rng = np.random.default_rng(seed_seq)
+    out = []
+    for _ in range(K):
+        G = report_gains(rng, reports, library)
+        out.append(placement(G, link, int(rng.integers(0, 2 ** 31 - 1)), device))
+    return out
+
+
+def report_bank_many(reports, seed_seq, library: ChannelLibrary, link: TableLink, device, K: int) -> list:
+    """report_bank() with the K placements in one burst call (amendment 11). The gains are drawn exactly as in
+    report_bank(); the decoding draws come from one stream for the whole bank."""
+    rng = np.random.default_rng(seed_seq)
+    Gs = []
+    for _ in range(K):
+        Gs.append(report_gains(rng, reports, library))
+        rng.integers(0, 2 ** 31 - 1)                       # keeps the gain draws identical to report_bank()
+    return placements_many(Gs, link, int(rng.integers(0, 2 ** 31 - 1)), device)
 
 
 # ----------------------------------------------------------------------------- compact counts for the store

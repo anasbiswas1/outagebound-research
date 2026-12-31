@@ -1,0 +1,79 @@
+{
+ "notebook": "03g_report_twin",
+ "smoke": false,
+ "env": {
+  "python": "3.13.18",
+  "sionna": "2.2.1",
+  "torch": "2.14.1+cu130",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "cpus": 12
+ },
+ "bank_K": 16,
+ "timing": {
+  "reference_calibration4_built_this_session": 0,
+  "reference_calibration4_seconds_this_session": 0.1,
+  "bank_seconds_per_window_mean": 10.63182491307356
+ },
+ "report_error_db": 2.0,
+ "link_offset_db": 0.2,
+ "twin_error_calibration4": {
+  "loss_abs": 0.004759602915123192,
+  "loss_bias": -0.00011008151733062321,
+  "harm_abs": 0.0029006282362767765,
+  "harm_bias": -7.528437706361656e-07,
+  "loss_sd_bank": 0.004509115589637528
+ },
+ "twin_error_calibration4_p90": {
+  "loss_abs": 0.006163700780796332,
+  "loss_bias": 0.0021118803716474407,
+  "harm_abs": 0.0037902877453742136,
+  "harm_bias": 0.0007176610297895058,
+  "loss_sd_bank": 0.005787060864986886
+ },
+ "development_two_fold": [
+  {
+   "fold": "first half -> second",
+   "step_two": 24,
+   "readings": {
+    "windows": 50,
+    "menu_breach_windows": 0,
+    "reached_breach_windows": 0,
+    "sleep_kept": 0.65625,
+    "cells_asleep": 42,
+    "best_cells_asleep": 64,
+    "shed_kept": 0.5031847133757962,
+    "users_gained": 553,
+    "best_users_gained": 1099,
+    "windows_without_shed_benefit": 44,
+    "attacker_inside_budget_windows": 50,
+    "honest_harm_inside_budget_windows": 50,
+    "baseline_only_windows": 0,
+    "one_account_shed_kept": 0.5031847133757962,
+    "one_account_sleep_kept": 0.671875,
+    "one_account_menu_breach_windows": 1
+   }
+  },
+  {
+   "fold": "second half -> first",
+   "step_two": 11,
+   "readings": {
+    "windows": 50,
+    "menu_breach_windows": 3,
+    "reached_breach_windows": 0,
+    "sleep_kept": 0.8301886792452831,
+    "cells_asleep": 44,
+    "best_cells_asleep": 53,
+    "shed_kept": 0.9979550102249489,
+    "users_gained": 488,
+    "best_users_gained": 489,
+    "windows_without_shed_benefit": 46,
+    "attacker_inside_budget_windows": 47,
+    "honest_harm_inside_budget_windows": 50,
+    "baseline_only_windows": 0,
+    "one_account_shed_kept": 0.9979550102249489,
+    "one_account_sleep_kept": 0.7358490566037735,
+    "one_account_menu_breach_windows": 2
+   }
+  }
+ ]
+}

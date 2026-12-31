@@ -94,3 +94,82 @@ def test_compact_counts_round_trip_gives_the_same_reduction():
     assert a.score_two == b.score_two and a.score_one == b.score_one
     assert np.array_equal(a.reached_two, b.reached_two) and np.array_equal(a.reached_one, b.reached_one)
     assert np.allclose(a.attacker_two, b.attacker_two)
+
+
+def test_phone_reports_and_report_gains():
+    rng = np.random.default_rng(12)
+    loss = rng.uniform(80, 140, size=(50, wt.J))
+    rep = ts.phone_reports(loss, rng)
+    assert rep.dtype == np.int16 and rep.shape == loss.shape
+    assert abs(float(np.mean(rep - loss))) < 0.4 and 1.6 < float(np.std(rep - loss)) < 2.4
+    records = []
+    for _ in range(2):
+        pos, indoor, height = ts.draw_users(rng, np.full(wt.J, 40), np.full(wt.J, 40))
+        d = ts.link_distance(pos, height)
+        l = 15 + 40.0 * np.log10(d) + 18.0 * indoor[:, None] + rng.normal(0, 3, d.shape)
+        fade = rng.gamma(2.5, 1 / 2.5, size=d.shape + (wr.R,))
+        fade /= fade.mean(-1, keepdims=True)
+        drop = type("D", (), {"pos": pos, "height": height, "indoor": indoor})()
+        records.append(ts.measured_links(drop, (10 ** (-l / 10))[..., None] * fade))
+    lib = ts.ChannelLibrary.fit(records)
+    G = ts.report_gains(rng, rep, lib)
+    assert G.shape == (50, wt.J, wr.R)
+    got = -10 * np.log10(G.mean(-1))
+    assert np.all(np.abs(got - rep) <= 0.5 + 1e-3)
+
+
+def test_link_offset_reads_the_tables_better():
+    z = _tables(0.0)
+    a = ts.TableLink(*z)
+    import tempfile, os
+    f = os.path.join(tempfile.mkdtemp(), "t.npz")
+    np.savez(f, grid_db=z[0], se=z[1], qr=z[2], fail=z[3])
+    b = ts.TableLink.from_file(f, offset_db=1.0)
+    s = torch.tensor([10 ** (5.0 / 10)])
+    assert float(b.bits_per_re(s)) >= float(a.bits_per_re(s))
+    assert float(b.bits_per_re(s)) == float(a.bits_per_re(torch.tensor([10 ** (6.0 / 10)])))
+
+
+def test_burst_many_equals_burst_placement_by_placement_without_block_errors():
+    """Amendment 11: with block errors of zero the batched burst gives exactly the per-placement burst."""
+    rng = np.random.default_rng(21)
+    Gs = [_gains(rng, 70) for _ in range(3)]
+    idx = np.r_[wt.BASE, rng.choice(wt.C, 23, replace=False)]
+    link = ts.TableLink(*_tables(0.0))
+    sm, um = ts.burst_many(torch.as_tensor(np.stack(Gs)), wt.LEVELS[idx], link)
+    for k, G in enumerate(Gs):
+        s1, u1 = ts.burst(torch.as_tensor(G), wt.LEVELS[idx], link)
+        assert torch.equal(sm[k], s1)
+        assert torch.allclose(um[k], u1)
+    # chunking over placements gives the same answer
+    sc, uc = ts.burst_many(torch.as_tensor(np.stack(Gs)), wt.LEVELS[idx], link, max_elems=1)
+    assert torch.equal(sc, sm) and torch.allclose(uc, um)
+
+
+def test_burst_many_with_block_errors_matches_burst_in_distribution():
+    rng = np.random.default_rng(22)
+    G = _gains(rng, 80)
+    idx = np.r_[wt.BASE, rng.choice(wt.C, 15, replace=False)]
+    link = ts.TableLink(*_tables(0.2))
+    reps = 12
+    link.reseed(5)
+    many = ts.burst_many(torch.as_tensor(np.stack([G] * reps)), wt.LEVELS[idx], link)[0].float().mean(0)
+    one = []
+    for r in range(reps):
+        link.reseed(100 + r)
+        one.append(ts.burst(torch.as_tensor(G), wt.LEVELS[idx], link)[0].float())
+    one = torch.stack(one).mean(0)
+    # served share per setting agrees within sampling noise (12 runs of 80 users)
+    assert float((many.mean(1) - one.mean(1)).abs().max()) < 0.06
+
+
+def test_placements_many_matches_placement_without_block_errors():
+    rng = np.random.default_rng(23)
+    Gs = [_gains(rng, 66) for _ in range(2)]
+    link = ts.TableLink(*_tables(0.0))
+    many = ts.placements_many(Gs, link, 7, "cpu")
+    for k, G in enumerate(Gs):
+        one = ts.placement(G, link, 7, "cpu")
+        assert np.array_equal(many[k].bits, one.bits)
+        assert np.array_equal(many[k].home, one.home)
+        assert np.allclose(many[k].rho, one.rho)

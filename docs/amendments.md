@@ -352,3 +352,35 @@ Written after notebook 03e and before notebook 03f is run. In 03e every G3 readi
    reported beside, and 20 redraws of the halves, each at the step its own half A sets. These windows were read once
    in notebook 03e with the gate alone; the locked test windows of notebook 10, untouched, give the final verdict.
 6. **Outcome.** G3 passes by route 3 when the six readings hold on half B.
+
+## Amendment 10 (notebook 03g, 31 December 2026): the twin from phones' signal reports, and fresh calibration windows
+
+Written after notebook 03f and before notebook 03g is run. Route 3 lifted sleep kept to 86 in 100 in 03f but let limit-
+breaking settings through after their probes in 25 windows of half B (mark 15) and left the taken-over tenant over
+budget in 24 (mark at most 10). Exploratory runs in the same runtime (recorded in the design log) found the same with a
+calibrated allowance (16 and 16) and with probes kept to requests the twin finds fairly safe (15 and 15): a probe is a
+second run of the burst, and near a neighbour's capacity it misses the tipping the window shows. Route 3 is dropped.
+
+1. **What decides.** In the windows that set the margin, and in the safe sleeps the gate refuses, the twin is unsure
+   whether moved users tip a neighbouring cell over capacity. Where the users actually stand decides it. On the
+   development windows, a bank built from phones' reports of every cell raised sleep kept from 67 to 77 in 100 (step
+   set on all 100 windows and read on them) and lowered the bank's spread of lost users from 0.61 to 0.46 in 100. It
+   also over-counted losses by 0.41 in 100, which cost shedding (84 down to 75). That over-count belongs to the twin's
+   link tables: given the reference world's own channels the twin over-counts by 0.39 in 100 at no shift, -0.10 with
+   its tables read 0.25 dB better and -0.58 at 0.5 dB (20 development windows). With the tables read 0.2 dB better,
+   the bank from reports on the development windows gave loss error 0.46 in 100 (bias 0.03), sleep kept 82 and
+   shedding 91 in 100, menu breaches in 4 and the taken-over tenant inside budget in 96 of 100 windows, read on the
+   windows that set the step. Split in two halves of 50 the readings swing widely (sleep 66 and 83, shedding 50 and
+   100), because the step from 50 windows rests on their second-largest score.
+2. **The twin.** Each phone reports the level of every cell, in 1 dB steps with a 2 dB measurement error (phones in 5G
+   report their serving cell and up to eight neighbours). Each link's mean level is the reported level within its
+   step; the per-group fading comes from the measured library for a position drawn in the serving cell, and who is
+   served from the network's scheduling rule, as in amendment 7, with the link tables read 0.2 dB better
+   (`twin_sched.report_bank`). The cell counts are no longer needed. Banks of 16; everything else unchanged.
+3. **Data.** The library comes from all 100 development windows. The reports are drawn from each window's own channels
+   with the seed stream `reports_7`. G3 is read on 400 fresh calibration windows (seed `calibration4_7`); the windows
+   of 03e and 03f are retired. The test windows stay untouched until notebook 10.
+4. **Reading.** Notebook 03e's procedure: step on half A, every mark of amendment 3 on half B, one and two accounts,
+   exact information, 20 redraws, delta = 0.10 beside. If G3 fails, route 2 is read on the same halves. The same twin on
+   the development windows (other half's library) is reported beside, for diagnosis only.
+5. **Later notebooks.** If G3 passes, this twin is the twin of every later notebook.
