@@ -342,3 +342,8 @@ def class_readings(wins, cws, j_busy: int, j_other: int) -> dict:
                 best_cells_asleep=int(best_off), shed_kept=gain / best_gain if best_gain else None, users_gained=int(gain),
                 best_users_gained=int(best_gain), attacker_inside_budget_windows=int(harm_ok),
                 honest_harm_inside_budget_windows=int(honest_ok))
+
+def rule_steps(cws, delta=cf.DELTA) -> tuple:
+    """Amendment 12: busy sleeps are refused by rule (the step at the end of the grid, set in advance), and every other
+    setting takes one step set by Algorithm 2 at delta on its windows' scores."""
+    return len(cf.MARGIN_GRID), mg.chosen_step([c.score_other for c in cws], delta)

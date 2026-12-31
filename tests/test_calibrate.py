@@ -81,3 +81,11 @@ def test_class_steps_and_readings_on_toy_windows():
                              ratio=np.zeros((wt.C, wt.NT), np.float32)) for sb, so in zip(range(40), [3] * 40)]
     jb, jo = cb.class_steps(scores)
     assert jo == 3 and jb == mg.chosen_step(list(range(40)), cf.DELTA / 2)
+
+
+def test_rule_steps_refuse_busy_sleeps_and_set_the_other_step_at_delta():
+    from types import SimpleNamespace
+    cws = [SimpleNamespace(score_busy=49, score_other=s) for s in range(40)]
+    jb, jo = cb.rule_steps(cws, 0.05)
+    assert jb == len(cf.MARGIN_GRID)
+    assert jo == mg.chosen_step(list(range(40)), 0.05)

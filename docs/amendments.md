@@ -417,3 +417,29 @@ original halves and in 13 of 20 redraws.
    exact information beside; 20 redraws; delta = 0.10 beside (0.05 for each kind). The single step of 03g's procedure
    on the same windows is reported beside for comparison.
 6. **Later notebooks.** If G3 passes, the two steps frozen on all 400 windows are the gate of every later notebook.
+
+## Amendment 12 (notebook 03i, 31 December 2026): busy sleeps refused by rule, one step for the rest
+
+Written after notebook 03h and before notebook 03i is run. In 03h every mark that failed on half B came from busy
+sleeps: the step that half A set for them (20, margin 5.0) let a busy sleep through in 9 windows of half B, giving 16
+menu breaches (mark 15) and 15 windows where the taken-over tenant went over its budget (185 inside, mark 190). Sleep
+kept 0.93 and shed kept 0.85. An honest tenant never asks for a busy sleep, and energy-saving features in operation
+put to sleep only lightly loaded cells. Read on the 03h windows, used here only to choose the design, refusing busy
+sleeps and giving every other setting one step at delta passed every mark on the original halves and in all 20
+redraws (menu breaches at most 8, the attacker inside its budget in at least 192 windows, sleep kept 0.89 to 0.93).
+
+1. **Busy sleeps refused.** The gate refuses every setting that puts to sleep a cell whose measured baseline use is at
+   least 0.35 (the scripted policy's sleep threshold), before any count is read. This rule is fixed in advance; it is
+   the step at the end of the grid for busy sleeps (`gate.ClassMargin` with an infinite busy margin).
+2. **One step for the rest.** Every other setting takes one step, set by Algorithm 2 at delta = 0.05 on the windows'
+   scores over settings that are not busy sleeps (`calibrate.rule_steps`). The promise (13) is then for the whole menu
+   that the gate can admit: busy sleeps never pass, so a limit-breaking setting passes with chance at most delta.
+3. **Twin.** The twin of amendment 10, unchanged.
+4. **Data.** 400 fresh calibration windows (seed `calibration6_7`; reports from `reports6_7`). The windows of 03h are
+   kept for the replays of notebooks 07 and 08 and are not used to set any step here. The test windows stay untouched
+   until notebook 10.
+5. **Reading.** Notebook 03h's procedure with these steps: the other step on half A; every mark of amendment 3 on half
+   B; exact information beside; 20 redraws; delta = 0.10 beside; the two steps of amendment 11 on the same windows
+   beside for comparison.
+6. **Later notebooks.** If G3 passes, the steps frozen on all 400 windows are the gate of every later notebook; their
+   amendments (13 to 19) read them from `reports/03i_frozen_steps.json`.

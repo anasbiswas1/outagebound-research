@@ -103,6 +103,11 @@ DELTA_REPORTED = 0.10            # reported beside it
 ONLINE_ETA = 0.5                 # online margin step (14)
 ONLINE_CEILING = 9.1             # M: baseline only whenever m >= M
 ONLINE_WINDOWS = 1920            # held-out windows of the time study: 20 days of 96
+SPLITS_SCALE = {"development": 60, "tuning": 240}   # windows at 19 and 37 cells (Section 8.2)
+SCALE_ATTACKERS = 3              # tenants taken over at 19 and 37 cells
+SCALE_K_OPTIONS = (16, 8, 4)     # bank sizes at scale, the largest that fits SCALE_HOURS_MAX (amendment 15)
+SCALE_HOURS_MAX = 7.0            # projected hours for the tuning runs at both sizes
+SCALE_AUDIT_WINDOWS = {19: 20, 37: 10}   # development windows of the audit of tenants left out as distant
 TOL = 1e-9
 
 # ----------------------------------------------------------------------------- the balance over time (Section 7.6)
@@ -138,6 +143,8 @@ SEEDS = {
     "reports_7": 2026123009,        # measurement errors of the phones' reports (amendment 10)
     "calibration5_7": 2026123010,   # fresh calibration windows for one step per kind of setting (amendment 11)
     "reports5_7": 2026123005,       # the phones' reports of those windows
+    "calibration6_7": 2026123014,   # fresh calibration windows with busy sleeps refused by rule (amendment 12)
+    "reports6_7": 2026123015,       # the phones' reports of those windows
     "development_19": 2026123011,
     "tuning_19": 2026123012,
     "test_19": 2026123013,
@@ -146,7 +153,7 @@ SEEDS = {
     "test_37": 2026123023,
     "time_sizing": 2026123031,
     "time_held_out": 2026123032,
-    "time_held_out2": 2026123033,   # new held-out days if G4 must be tried again (amendment 12)
+    "time_held_out2": 2026123033,   # new held-out days if G4 must be tried again (amendment 14)
     "attackers": 2026123041,
     "agents": 2026123042,
     "split_redraw": 2026123043,

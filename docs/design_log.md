@@ -122,3 +122,10 @@ Build notes that do not change the plan. Changes to plan v2.1 are recorded in `a
   as it is. The reference windows, reports and banks of seed `calibration5_7` were built in the same runtime just
   before the notebook started, by a script with the notebook's own functions and seeds, and the notebook resumed
   from those files.
+- Notebook 03h result (31 December 2026): G3 fails on safety by small margins. Steps from half A: busy 20, other 8.
+  Half B: menu breaches 16 (mark 15), reached 0, sleep kept 0.93, shed kept 0.85, attacker inside budget 185 (mark
+  190), honest harm 200; 16 of 20 redraws pass. Busy-sleep breaches in 9 windows of half B account for the failures.
+- Notebook 03i (31 December 2026): `calibrate.rule_steps` gives the step at the end of the grid to busy sleeps and one
+  step at delta to every other setting. The reference windows, reports and banks of seed `calibration6_7` were built in
+  the same runtime just before the notebook started, by a script with the notebook's own functions and seeds, and the
+  notebook resumed from those files.
