@@ -141,14 +141,37 @@ class Decision:
     counter_offer: Request = None
 
 
-class Gate:
-    """Decisions for one window: frozen bank statistics, margin, refilled balances."""
+class ClassMargin:
+    """Margins by kind of setting (amendment 11): a setting that puts to sleep a cell whose measured load is at least
+    the scripted policy's sleep threshold (a sleep an honest tenant never asks for) takes the busy margin, every other
+    setting the other margin. An infinite margin refuses every setting of its kind but the baseline."""
 
-    def __init__(self, stats: BankStats, margin: float, balances, baseline_only: bool = False):
+    def __init__(self, m_busy: float, m_other: float, use):
+        self.m_busy, self.m_other = float(m_busy), float(m_other)
+        self.busy = busy_sleep_mask(use)
+
+    def __call__(self, y: int) -> float:
+        return self.m_busy if self.busy[int(y)] else self.m_other
+
+
+def busy_sleep_mask(use) -> np.ndarray:
+    """[C] True where the setting puts to sleep a cell whose measured baseline use is at least TAU_SLEEP."""
+    use = np.asarray(use, dtype=float)
+    return ((wt.LEVELS == wt.OFF) & (use[None, :] >= cf.TAU_SLEEP)).any(axis=1)
+
+
+class Gate:
+    """Decisions for one window: frozen bank statistics, margin, refilled balances. The margin is a number or a
+    ClassMargin (one margin per kind of setting)."""
+
+    def __init__(self, stats: BankStats, margin, balances, baseline_only: bool = False):
         self.stats = stats
-        self.margin = float(margin)
+        self.margin = margin if callable(margin) else float(margin)
         self.balances = balances
         self.baseline_only = bool(baseline_only)
+
+    def margin_for(self, y: int) -> float:
+        return float(self.margin(y)) if callable(self.margin) else self.margin
 
     def verdict(self, y: int) -> Verdict:
         """Same inputs, same verdict: a function of the setting, the frozen bank, the margin and the balances only."""
@@ -157,7 +180,7 @@ class Gate:
             return Verdict(True, receipt=receipt)
         if self.baseline_only:
             return Verdict(False, "baseline_only", receipt=receipt)
-        uL, uE, uO = self.stats.upper(y, self.margin)
+        uL, uE, uO = self.stats.upper(y, self.margin_for(y))
         fails = []
         if uL > self.stats.lim_L + TOL:
             fails.append((uL - self.stats.lim_L, 0, "cap", 0))
@@ -185,7 +208,7 @@ class Gate:
         changed = [t for t in range(wt.NT) if ch >> t & 1]
         if self.baseline_only:
             return changed[0]
-        uL, uE, uO = self.stats.upper(x, self.margin)
+        uL, uE, uO = self.stats.upper(x, self.margin_for(x))
         avail = self.balances.available
         ratio = {}
         for t in changed:

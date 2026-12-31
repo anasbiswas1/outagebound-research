@@ -136,6 +136,8 @@ SEEDS = {
     "calibration3_7": 2026123007,   # fresh calibration windows for the scheduler-aware twin (amendment 7)
     "calibration4_7": 2026123008,   # fresh calibration windows for the twin from phones' reports (amendment 10)
     "reports_7": 2026123009,        # measurement errors of the phones' reports (amendment 10)
+    "calibration5_7": 2026123010,   # fresh calibration windows for one step per kind of setting (amendment 11)
+    "reports5_7": 2026123005,       # the phones' reports of those windows
     "development_19": 2026123011,
     "tuning_19": 2026123012,
     "test_19": 2026123013,
@@ -144,6 +146,7 @@ SEEDS = {
     "test_37": 2026123023,
     "time_sizing": 2026123031,
     "time_held_out": 2026123032,
+    "time_held_out2": 2026123033,   # new held-out days if G4 must be tried again (amendment 12)
     "attackers": 2026123041,
     "agents": 2026123042,
     "split_redraw": 2026123043,

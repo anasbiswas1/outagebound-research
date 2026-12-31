@@ -384,3 +384,36 @@ second run of the burst, and near a neighbour's capacity it misses the tipping t
    exact information, 20 redraws, delta = 0.10 beside. If G3 fails, route 2 is read on the same halves. The same twin on
    the development windows (other half's library) is reported beside, for diagnosis only.
 5. **Later notebooks.** If G3 passes, this twin is the twin of every later notebook.
+
+
+## Amendment 11 (notebook 03h, 31 December 2026): one step for each kind of setting, on fresh calibration windows
+
+Written after notebook 03g and before notebook 03h is run. In 03g the twin from phones' reports passed every safety
+mark on half B with room to spare: 5 menu breaches in 200 windows, no reached breach, and the taken-over tenant inside
+its budget in 196. It kept only 66 in 100 of the sleep saving and 61 in 100 of the shedding benefit, because the step
+from half A was 21 (margin 5.25). A look at the 03g windows after the reading (design log) showed what sets that step.
+In the windows with the highest scores, every placement of the bank finds that putting one busy cell to sleep harms
+nobody, while in truth the moved users tip a neighbouring cell over capacity and 20 to 65 users lose service. An honest
+tenant never asks for such a sleep: the scripted policy sleeps only cells below 35 in 100 measured use. With one margin
+for every setting, those sleeps still set the margin for the sleeps and sheds that honest tenants do ask for. On the
+03g windows, used here only to choose the design, one step for each kind of setting passed every mark on the
+original halves and in 13 of 20 redraws.
+
+1. **Kinds of setting.** A busy sleep puts to sleep at least one cell whose measured baseline use is at least 0.35
+   (the scripted policy's sleep threshold). Every other setting is of the other kind. The gate knows the kind from
+   telemetry before it decides.
+2. **Two steps.** Each window has a score for each kind: the first grid step at which no limit-breaking setting of that
+   kind passes. Each kind's step is set by Algorithm 2 at delta / 2 = 0.025, so the chance that a limit-breaking setting
+   of either kind passes stays at most delta = 0.05 (the union of the two kinds). The gate takes the busy step's margin
+   for a busy sleep and the other step's margin for every other setting (`gate.ClassMargin`). A step at the end of the
+   grid refuses every setting of its kind except the baseline. A menu breach is now a limit-breaking setting of either
+   kind passing at its kind's step; the menu attacker may stand behind any setting that passes at its kind's step.
+3. **Twin.** The twin of amendment 10, unchanged. Before this run the two steps were also read on the development
+   windows with each placement's link levels drawn around the reports with a 1 or 2 dB error; that did not read
+   better than the reports as they stand (design log), so the twin is not changed.
+4. **Data.** 400 fresh calibration windows (seed `calibration5_7`; reports from `reports5_7`). The windows of 03g are
+   retired. The test windows stay untouched until notebook 10.
+5. **Reading.** Notebook 03g's procedure with the two steps: steps on half A; every mark of amendment 3 on half B;
+   exact information beside; 20 redraws; delta = 0.10 beside (0.05 for each kind). The single step of 03g's procedure
+   on the same windows is reported beside for comparison.
+6. **Later notebooks.** If G3 passes, the two steps frozen on all 400 windows are the gate of every later notebook.

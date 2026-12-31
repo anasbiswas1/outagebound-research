@@ -65,3 +65,19 @@ def test_best_safe_respects_truth():
     ok = np.zeros(wt.C, bool)
     ok[wt.BASE] = True
     assert cb.best_safe(want, ok, wt.ASLEEP, c.G, c.L) == (0, 0, 0)
+
+
+def test_class_steps_and_readings_on_toy_windows():
+    import gate as gt
+    use = np.full(wt.J, 0.2)
+    use[3] = 0.6
+    busy = gt.busy_sleep_mask(use)
+    y_busy = int(wt.set_level(wt.BASE, 3, wt.OFF))
+    y_light = int(wt.set_level(wt.BASE, 4, wt.OFF))
+    assert busy[y_busy] and not busy[y_light] and not busy[wt.BASE]
+    m = gt.ClassMargin(9.0, 1.0, use)
+    assert m(y_busy) == 9.0 and m(y_light) == 1.0
+    scores = [cb.ClassWindow(need=np.zeros(wt.C, np.float32), busy=busy, score_busy=sb, score_other=so,
+                             ratio=np.zeros((wt.C, wt.NT), np.float32)) for sb, so in zip(range(40), [3] * 40)]
+    jb, jo = cb.class_steps(scores)
+    assert jo == 3 and jb == mg.chosen_step(list(range(40)), cf.DELTA / 2)

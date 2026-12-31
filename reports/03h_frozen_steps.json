@@ -1,0 +1,11 @@
+{
+ "step_busy": 24,
+ "step_other": 9,
+ "margin_busy": 6.0,
+ "margin_other": 2.25,
+ "windows": 400,
+ "delta": 0.05,
+ "kind": "busy sleep: a cell with measured use >= TAU_SLEEP put to sleep",
+ "tau_sleep": 0.35,
+ "level_sigma": 0.0
+}

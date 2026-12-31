@@ -173,3 +173,20 @@ def test_placements_many_matches_placement_without_block_errors():
         assert np.array_equal(many[k].bits, one.bits)
         assert np.array_equal(many[k].home, one.home)
         assert np.allclose(many[k].rho, one.rho)
+
+
+def test_level_noise_changes_levels_only_when_asked():
+    rng = np.random.default_rng(12)
+    pos, indoor, height = ts.draw_users(rng, np.full(wt.J, 20), np.full(wt.J, 20))
+    d = ts.link_distance(pos, height)
+    loss = 30 + 35 * np.log10(d)
+    rep = ts.phone_reports(loss, np.random.default_rng(1))
+    lib = ts.ChannelLibrary.fit([ts.measured_links(type("D", (), {"pos": pos, "height": height, "indoor": indoor})(),
+                                                   (10 ** (-loss / 10))[..., None] * np.ones((1, 1, wr.R)))])
+    a = ts.report_gains(np.random.default_rng(3), rep, lib)
+    b = ts.report_gains(np.random.default_rng(3), rep, lib, level_sigma=0.0)
+    assert np.array_equal(a, b)
+    c = ts.report_gains(np.random.default_rng(3), rep, lib, level_sigma=2.0)
+    lv = lambda g: -10 * np.log10(g.mean(-1))
+    diff = lv(c) - lv(a)
+    assert 1.0 < float(np.std(diff)) < 3.5

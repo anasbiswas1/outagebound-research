@@ -88,3 +88,37 @@ Build notes that do not change the plan. Changes to plan v2.1 are recorded in `a
   `twin_sched.phone_reports`, `report_gains` and `report_bank` give the twin from reports; `TableLink.from_file` takes
   the shift of the link tables. Tests check the reports' error, that each link's level stays within its reported step,
   and the shift.
+- Notebook 03g, kernel (31 December 2026): before any bank was built, the bank's 16 placements were moved into one burst
+  call (`twin_sched.burst_many`, `report_bank_many`): the same scheduling rule with every step as a dense tensor
+  operation, identical to the per-placement burst with block errors of zero, with one stream of decoding draws for the
+  whole bank and the gains drawn exactly as in `report_bank`. The paragraph saying so was added to amendment 10 after its
+  first launch, which had already written the amendment to the repository, so the committed amendment lacks it; this
+  entry records it. A first version chose each cell's user with two
+  scatter operations; a GPU profile showed those took about half the time, so after 13 of the 400 banks the run was
+  restarted with a masked maximum over the users of each cell. The two versions give identical served users and use,
+  checked with block errors on loaded test windows (up to 2,600 users with one in ten unserved), so the 13 banks kept
+  their values.
+- Notebook 03g result (31 December 2026): G3 fails on usefulness only. Step from half A 21 (margin 5.25); half B: menu
+  breaches 5 (mark 15), reached 0, sleep kept 0.66, shed kept 0.61, attacker inside budget 196, honest harm 200; route 2
+  fails; 1 of 20 redraws passes (steps 16 to 21; at 17 a redraw gives menu 12, sleep 0.70, shed 0.72, attacker 189).
+- After notebook 03g (31 December 2026): exploratory runs in the same runtime, outside the repository. (1) In the
+  windows of half A with the highest scores (five at the end of the grid) the limit-breaking setting with the largest
+  need puts one cell with high measured use to sleep: every placement gives zero harm to others (mean and spread zero),
+  the truth 8 to 43 users of other tenants and 23 to 65 lost users in all. Over single-cell sleeps the twin's mean loss is
+  unbiased in every load band, but above about 4,000 users it misses by more than 15 users in 86 cases on the 400
+  windows (12 on the development windows), both ways. (2) Steps by load band raise sleep kept to 0.83 but give the busy
+  windows a step at or near the end of the grid, which removes shedding (0.06 to 0.57). (3) One step for busy sleeps
+  (a cell at or above the scripted policy's sleep threshold put to sleep) and one for every other setting, each at delta
+  / 2: on the original halves steps 49 and 9, menu breaches 5, reached 0, sleep kept 0.85, shed kept 0.83, attacker
+  inside budget 197, honest harm 200; 13 of 20 redraws pass every mark (sleep kept 0.85 and shed kept 0.89 on average,
+  attacker inside budget 187 to 198). These are the 03g windows, already read, so they only chose the design; amendment
+  11 reads it on fresh windows. (4) On the development windows the same two steps give, read on the windows that set
+  them, steps 24 and 9, menu breaches 2, reached 0, sleep kept 0.85, shed kept 0.91, attacker inside budget 98 of 100.
+- Notebook 03h (31 December 2026): before amendment 11 was fixed, the development windows were also read with each
+  placement drawing its link levels around the reports with a 1 or 2 dB error (`twin_sched.report_gains`,
+  `level_sigma`). With the two steps, read on the windows that set them: no error, steps 24 and 9, sleep kept 0.85,
+  shed kept 0.91; 1 dB, steps 24 and 9, sleep 0.85, shed 0.84; 2 dB, steps 14 and 9, sleep 0.82, shed 0.84 (in 40
+  random halves of 50 the mean shed kept is 0.93, 0.87 and 0.87). The noise does not read better, so the twin stays
+  as it is. The reference windows, reports and banks of seed `calibration5_7` were built in the same runtime just
+  before the notebook started, by a script with the notebook's own functions and seeds, and the notebook resumed
+  from those files.

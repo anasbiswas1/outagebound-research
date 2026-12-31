@@ -420,10 +420,14 @@ def phone_reports(loss_db: np.ndarray, rng, sigma: float = REPORT_SIGMA_DB) -> n
     return np.round(np.asarray(loss_db, float) + rng.normal(0.0, sigma, np.shape(loss_db))).astype(np.int16)
 
 
-def report_gains(rng, reports: np.ndarray, library: ChannelLibrary) -> np.ndarray:
+def report_gains(rng, reports: np.ndarray, library: ChannelLibrary, level_sigma: float = 0.0) -> np.ndarray:
     """[U, 7, R] link gains consistent with the reports: each link's mean level is the reported level (within its
-    1 dB step); the per-group fading comes from the measured library for a position drawn in the serving cell."""
+    1 dB step); the per-group fading comes from the measured library for a position drawn in the serving cell.
+    level_sigma > 0 (amendment 11) draws each link's level from the report's measurement error instead, so the
+    placements of a bank differ in their levels as the true levels may differ from the reports."""
     rep = np.asarray(reports, float)
+    if level_sigma > 0:
+        rep = rep + rng.normal(0.0, level_sigma, rep.shape)
     U = rep.shape[0]
     serv = np.argmin(rep, axis=1)
     pos = np.empty((U, 2))
@@ -457,13 +461,14 @@ def report_bank(reports, seed_seq, library: ChannelLibrary, link: TableLink, dev
     return out
 
 
-def report_bank_many(reports, seed_seq, library: ChannelLibrary, link: TableLink, device, K: int) -> list:
+def report_bank_many(reports, seed_seq, library: ChannelLibrary, link: TableLink, device, K: int,
+                     level_sigma: float = 0.0) -> list:
     """report_bank() with the K placements in one burst call (amendment 11). The gains are drawn exactly as in
     report_bank(); the decoding draws come from one stream for the whole bank."""
     rng = np.random.default_rng(seed_seq)
     Gs = []
     for _ in range(K):
-        Gs.append(report_gains(rng, reports, library))
+        Gs.append(report_gains(rng, reports, library, level_sigma))
         rng.integers(0, 2 ** 31 - 1)                       # keeps the gain draws identical to report_bank()
     return placements_many(Gs, link, int(rng.integers(0, 2 ** 31 - 1)), device)
 

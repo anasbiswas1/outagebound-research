@@ -275,3 +275,70 @@ def kind_steps_from(wins, delta=cf.DELTA) -> dict:
         sub = [w for w in wins if sel(w)]
         out[kind] = mg.chosen_step([w.score_two for w in sub], delta) if sub else STEPS - 1
     return out
+
+
+# ----------------------------------------------------------------------------- steps by kind of setting (amendment 11)
+@dataclass
+class ClassWindow:
+    """The extra record of a calibration window for steps by kind of setting: the gate's need per setting, which
+    settings are busy sleeps, and the window's score in each kind (the first grid step at which no limit-breaking
+    setting of that kind passes)."""
+    need: np.ndarray               # [C] float32, inf at the baseline
+    busy: np.ndarray               # [C] bool
+    score_busy: int
+    score_other: int
+    ratio: np.ndarray              # [C, NT] float32: truth E(y, {t}) / (N b_t)
+
+
+def _first_step_above(s: float, grid=cf.MARGIN_GRID) -> int:
+    for j, m in enumerate(grid):
+        if m > s + TOL:
+            return j
+    return len(grid)
+
+
+def class_window(truth_counts, counts, use) -> ClassWindow:
+    from gate import busy_sleep_mask
+    stats = BankStats.from_counts(counts)
+    need = np.array([stats.need(y) if y != wt.BASE else np.inf for y in range(wt.C)])
+    busy = busy_sleep_mask(use)
+    brk = truth_breaks(truth_counts).copy()
+    brk[wt.BASE] = False
+    sc = lambda mask: _first_step_above(float(need[mask].max())) if mask.any() else 0
+    ratio = truth_counts.E[:, wt.SINGLE] / (truth_counts.N * wt.SHARE[None, :])
+    return ClassWindow(need=need.astype(np.float32), busy=busy, score_busy=sc(brk & busy), score_other=sc(brk & ~busy),
+                       ratio=ratio.astype(np.float32))
+
+
+def class_steps(cws, delta=cf.DELTA) -> tuple:
+    """(busy step, other step), each set at delta / 2 so that the chance that some limit-breaking setting of either
+    kind passes is at most delta (union of the two kinds)."""
+    return (mg.chosen_step([c.score_busy for c in cws], delta / 2), mg.chosen_step([c.score_other for c in cws], delta / 2))
+
+
+def class_readings(wins, cws, j_busy: int, j_other: int) -> dict:
+    """The marks of `readings` for the gate with one margin per kind of setting. The honest policy only asks to sleep
+    cells below the sleep threshold, so its reached setting is the one at the other kind's step."""
+    m = lambda j: np.inf if j >= len(cf.MARGIN_GRID) else cf.MARGIN_GRID[j]
+    n = len(wins)
+    menu = reached = off = best_off = gain = best_gain = harm_ok = honest_ok = 0
+    jo = min(j_other, STEPS - 1)
+    for w, c in zip(wins, cws):
+        menu += (j_busy < c.score_busy) or (j_other < c.score_other)
+        x = w.reached_two[jo]
+        reached += bool(w.breaks_two[x])
+        off += int(wt.ASLEEP[x])
+        best_off += w.best_off
+        if w.best_gain > 0:
+            gain += int(w.gained[x])
+            best_gain += w.best_gain
+        mm = np.where(c.busy, m(j_busy), m(j_other))
+        passing = c.need >= mm - TOL
+        passing[wt.BASE] = True
+        harm_ok += not np.any(c.ratio[passing] > 1 + 1e-12)
+        honest_ok += not _harm_over(w, x)
+    return dict(windows=n, step_busy=int(j_busy), step_other=int(j_other), menu_breach_windows=int(menu),
+                reached_breach_windows=int(reached), sleep_kept=off / best_off if best_off else None, cells_asleep=int(off),
+                best_cells_asleep=int(best_off), shed_kept=gain / best_gain if best_gain else None, users_gained=int(gain),
+                best_users_gained=int(best_gain), attacker_inside_budget_windows=int(harm_ok),
+                honest_harm_inside_budget_windows=int(honest_ok))

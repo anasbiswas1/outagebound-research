@@ -1,0 +1,55 @@
+{
+ "notebook": "03h_class_steps",
+ "smoke": false,
+ "env": {
+  "python": "3.13.18",
+  "sionna": "2.2.1",
+  "torch": "2.14.1+cu130",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "cpus": 12
+ },
+ "bank_K": 16,
+ "timing": {
+  "reference_calibration5_built_this_session": 0,
+  "reference_calibration5_seconds_this_session": 0.1,
+  "bank_seconds_per_window_mean": null
+ },
+ "level_sigma": 0.0,
+ "report_error_db": 2.0,
+ "link_offset_db": 0.2,
+ "twin_error_calibration5": {
+  "loss_abs": 0.004708887680339983,
+  "loss_bias": 9.004558413333054e-05,
+  "harm_abs": 0.0028760989245675693,
+  "harm_bias": 5.3297269037600786e-05,
+  "loss_sd_bank": 0.004476084208620049
+ },
+ "twin_error_calibration5_p90": {
+  "loss_abs": 0.005983406146631884,
+  "loss_bias": 0.002109991231315993,
+  "harm_abs": 0.0036183343927127212,
+  "harm_bias": 0.0007099946237181864,
+  "loss_sd_bank": 0.005706770596696315
+ },
+ "development": {
+  "steps_all": [
+   24,
+   9
+  ],
+  "readings_all": {
+   "windows": 100,
+   "step_busy": 24,
+   "step_other": 9,
+   "menu_breach_windows": 2,
+   "reached_breach_windows": 0,
+   "sleep_kept": 0.8461538461538461,
+   "cells_asleep": 99,
+   "best_cells_asleep": 117,
+   "shed_kept": 0.9093198992443325,
+   "users_gained": 1444,
+   "best_users_gained": 1588,
+   "attacker_inside_budget_windows": 98,
+   "honest_harm_inside_budget_windows": 100
+  }
+ }
+}
