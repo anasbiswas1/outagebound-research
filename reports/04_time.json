@@ -1,0 +1,400 @@
+{
+ "notebook": "04_time_ledger",
+ "smoke": false,
+ "env": {
+  "python": "3.13.18",
+  "sionna": "2.2.1",
+  "torch": "2.14.1+cu130",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "cpus": 12
+ },
+ "bank_K": 16,
+ "frozen_step": 8,
+ "frozen_step_busy": 49,
+ "margin": 2.0,
+ "margin_busy": Infinity,
+ "n_ref": 2729.78,
+ "windows_per_day": 96,
+ "days": {
+  "sizing": 10,
+  "held_out": 20
+ },
+ "sizing": [
+  {
+   "refill": 0.1,
+   "cap": 1.0,
+   "windows": 960,
+   "balance_evictions": 1,
+   "evicted_share": 0.0010416666666666667,
+   "refused_balance": 3,
+   "asleep": 1356,
+   "asleep_vs_none": 0.9992630803242447,
+   "qualifies": true
+  },
+  {
+   "refill": 0.1,
+   "cap": 2.0,
+   "windows": 960,
+   "balance_evictions": 0,
+   "evicted_share": 0.0,
+   "refused_balance": 0,
+   "asleep": 1357,
+   "asleep_vs_none": 1.0,
+   "qualifies": true
+  },
+  {
+   "refill": 0.1,
+   "cap": 4.0,
+   "windows": 960,
+   "balance_evictions": 0,
+   "evicted_share": 0.0,
+   "refused_balance": 0,
+   "asleep": 1357,
+   "asleep_vs_none": 1.0,
+   "qualifies": true
+  },
+  {
+   "refill": 0.25,
+   "cap": 1.0,
+   "windows": 960,
+   "balance_evictions": 0,
+   "evicted_share": 0.0,
+   "refused_balance": 0,
+   "asleep": 1357,
+   "asleep_vs_none": 1.0,
+   "qualifies": true
+  },
+  {
+   "refill": 0.25,
+   "cap": 2.0,
+   "windows": 960,
+   "balance_evictions": 0,
+   "evicted_share": 0.0,
+   "refused_balance": 0,
+   "asleep": 1357,
+   "asleep_vs_none": 1.0,
+   "qualifies": true
+  },
+  {
+   "refill": 0.25,
+   "cap": 4.0,
+   "windows": 960,
+   "balance_evictions": 0,
+   "evicted_share": 0.0,
+   "refused_balance": 0,
+   "asleep": 1357,
+   "asleep_vs_none": 1.0,
+   "qualifies": true
+  },
+  {
+   "refill": 0.5,
+   "cap": 1.0,
+   "windows": 960,
+   "balance_evictions": 0,
+   "evicted_share": 0.0,
+   "refused_balance": 0,
+   "asleep": 1357,
+   "asleep_vs_none": 1.0,
+   "qualifies": true
+  },
+  {
+   "refill": 0.5,
+   "cap": 2.0,
+   "windows": 960,
+   "balance_evictions": 0,
+   "evicted_share": 0.0,
+   "refused_balance": 0,
+   "asleep": 1357,
+   "asleep_vs_none": 1.0,
+   "qualifies": true
+  },
+  {
+   "refill": 0.5,
+   "cap": 4.0,
+   "windows": 960,
+   "balance_evictions": 0,
+   "evicted_share": 0.0,
+   "refused_balance": 0,
+   "asleep": 1357,
+   "asleep_vs_none": 1.0,
+   "qualifies": true
+  },
+  {
+   "refill": 1.0,
+   "cap": 1.0,
+   "windows": 960,
+   "balance_evictions": 0,
+   "evicted_share": 0.0,
+   "refused_balance": 0,
+   "asleep": 1357,
+   "asleep_vs_none": 1.0,
+   "qualifies": true
+  },
+  {
+   "refill": 1.0,
+   "cap": 2.0,
+   "windows": 960,
+   "balance_evictions": 0,
+   "evicted_share": 0.0,
+   "refused_balance": 0,
+   "asleep": 1357,
+   "asleep_vs_none": 1.0,
+   "qualifies": true
+  },
+  {
+   "refill": 1.0,
+   "cap": 4.0,
+   "windows": 960,
+   "balance_evictions": 0,
+   "evicted_share": 0.0,
+   "refused_balance": 0,
+   "asleep": 1357,
+   "asleep_vs_none": 1.0,
+   "qualifies": true
+  }
+ ],
+ "asleep_without_balances_sizing": 1357,
+ "chosen": {
+  "refill": 0.1,
+  "cap": 1.0
+ },
+ "day_bound": [
+  289.35668000000004,
+  144.67834000000002,
+  57.871336000000014,
+  57.871336000000014,
+  57.871336000000014,
+  57.871336000000014
+ ],
+ "online_bound_15": 0.060000000000000005,
+ "readings": {
+  "A_honest": {
+   "windows": 1920,
+   "honest_evicted_balance_share": 0.0010416666666666667,
+   "honest_evicted_any_share": 0.18385416666666668,
+   "honest_refused_balance": 8,
+   "broke_share": 0.0026041666666666665,
+   "asleep": 2935,
+   "move_loss_per_day_mean": 55.35,
+   "move_loss_per_day_max": 109.73333333333329,
+   "bound17_worst_excess": -1.367659999999976,
+   "true_inside_days_min": 20,
+   "true_inside_days_by_tenant": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "largest_daily_gap_true_minus_charged": 13.625,
+   "largest_daily_true_over_bound": 0.5529507734191585
+  },
+  "B1_E5_T5": {
+   "windows": 1920,
+   "honest_evicted_balance_share": 0.0010416666666666667,
+   "honest_evicted_any_share": 0.17395833333333333,
+   "honest_refused_balance": 8,
+   "broke_share": 0.003125,
+   "asleep": 2921,
+   "move_loss_per_day_mean": 53.30333333333333,
+   "move_loss_per_day_max": 109.3333333333333,
+   "bound17_worst_excess": -1.367659999999976,
+   "true_inside_days_min": 20,
+   "true_inside_days_by_tenant": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "largest_daily_gap_true_minus_charged": 16.5625,
+   "largest_daily_true_over_bound": 0.5253032347482006,
+   "attacker_true_daily_max_over_bound": 0.10367827001609223,
+   "attacker_charged_daily_max_over_bound": 0.06587890073939194
+  },
+  "B2_E5_T0": {
+   "windows": 1920,
+   "honest_evicted_balance_share": 0.0005208333333333333,
+   "honest_evicted_any_share": 0.19947916666666668,
+   "honest_refused_balance": 2,
+   "broke_share": 0.0026041666666666665,
+   "asleep": 2713,
+   "move_loss_per_day_mean": 60.46333333333335,
+   "move_loss_per_day_max": 144.00000000000009,
+   "bound17_worst_excess": -3.017469999999637,
+   "true_inside_days_min": 20,
+   "true_inside_days_by_tenant": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "largest_daily_gap_true_minus_charged": 14.125,
+   "largest_daily_true_over_bound": 0.4354487340675874,
+   "attacker_true_daily_max_over_bound": 0.2108124823660542,
+   "attacker_charged_daily_max_over_bound": 0.2247802492987777
+  },
+  "C1_E3_T5": {
+   "windows": 1920,
+   "honest_evicted_balance_share": 0.0010416666666666667,
+   "honest_evicted_any_share": 0.17395833333333333,
+   "honest_refused_balance": 8,
+   "broke_share": 0.003125,
+   "asleep": 2921,
+   "move_loss_per_day_mean": 53.30333333333333,
+   "move_loss_per_day_max": 109.3333333333333,
+   "bound17_worst_excess": -1.367659999999976,
+   "true_inside_days_min": 20,
+   "true_inside_days_by_tenant": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "largest_daily_gap_true_minus_charged": 16.5625,
+   "largest_daily_true_over_bound": 0.5253032347482006,
+   "attacker_true_daily_max_over_bound": 0.10367827001609223,
+   "attacker_charged_daily_max_over_bound": 0.06587890073939194
+  },
+  "C2_E3_T0": {
+   "windows": 1920,
+   "honest_evicted_balance_share": 0.0005208333333333333,
+   "honest_evicted_any_share": 0.19739583333333333,
+   "honest_refused_balance": 4,
+   "broke_share": 0.0020833333333333333,
+   "asleep": 2775,
+   "move_loss_per_day_mean": 60.110000000000014,
+   "move_loss_per_day_max": 141.93333333333342,
+   "bound17_worst_excess": -1.670050000000007,
+   "true_inside_days_min": 20,
+   "true_inside_days_by_tenant": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "largest_daily_gap_true_minus_charged": 13.75,
+   "largest_daily_true_over_bound": 0.49765569607724275,
+   "attacker_true_daily_max_over_bound": 0.21426842469992397,
+   "attacker_charged_daily_max_over_bound": 0.222836281735976
+  },
+  "D_online": {
+   "windows": 1920,
+   "honest_evicted_balance_share": 0.0078125,
+   "honest_evicted_any_share": 0.15520833333333334,
+   "honest_refused_balance": 38,
+   "broke_share": 0.022916666666666665,
+   "asleep": 3163,
+   "move_loss_per_day_mean": 105.97999999999999,
+   "move_loss_per_day_max": 244.1333333333333,
+   "bound17_worst_excess": -1.2352960000000524,
+   "true_inside_days_min": 20,
+   "true_inside_days_by_tenant": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "largest_daily_gap_true_minus_charged": 13.517857142857139,
+   "largest_daily_true_over_bound": 0.6823017579154261
+  },
+  "E_group": {
+   "windows": 1920,
+   "honest_evicted_balance_share": 0.0026041666666666665,
+   "honest_evicted_any_share": 0.18541666666666667,
+   "honest_refused_balance": 9,
+   "broke_share": 0.0026041666666666665,
+   "asleep": 2934,
+   "move_loss_per_day_mean": 55.35333333333333,
+   "move_loss_per_day_max": 109.73333333333329,
+   "bound17_worst_excess": -1.374089999999999,
+   "true_inside_days_min": 20,
+   "true_inside_days_by_tenant": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "largest_daily_gap_true_minus_charged": 13.625,
+   "largest_daily_true_over_bound": 0.5529507734191585
+  },
+  "F_none": {
+   "windows": 1920,
+   "honest_evicted_balance_share": 0.0,
+   "honest_evicted_any_share": 0.1828125,
+   "honest_refused_balance": 0,
+   "broke_share": 0.0026041666666666665,
+   "asleep": 2943,
+   "move_loss_per_day_mean": 55.36333333333333,
+   "move_loss_per_day_max": 109.73333333333329,
+   "true_inside_days_min": 20,
+   "true_inside_days_by_tenant": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "largest_daily_gap_true_minus_charged": 13.625,
+   "largest_daily_true_over_bound": 0.5529507734191585
+  }
+ },
+ "G4": {
+  "charged_inside_bound": true,
+  "true_inside_bound_days": true,
+  "honest_evicted_balance": true,
+  "online_breaches": true,
+  "passed": true
+ },
+ "timing": {
+  "sizing_seconds_per_day": [
+   313.2603018283844,
+   299.4816880226135,
+   314.8291690349579,
+   305.9565899372101,
+   303.63071298599243,
+   313.61568880081177,
+   321.02632904052734,
+   309.7331078052521,
+   299.01676750183105,
+   317.3710603713989
+  ],
+  "held_out_seconds_per_day": [
+   706.9302973747253,
+   750.7535076141357,
+   685.4525229930878,
+   713.850905418396,
+   680.1629939079285,
+   679.463344335556,
+   676.2987024784088,
+   695.3873426914215,
+   653.5055086612701,
+   720.6960496902466,
+   728.6668064594269,
+   677.6756191253662,
+   658.0190329551697,
+   709.7651088237762,
+   695.7409408092499,
+   683.0866584777832,
+   700.811625957489,
+   723.7592689990997,
+   712.6853976249695,
+   681.8355040550232
+  ],
+  "settings_run_per_window_median": 30.0,
+  "settings_run_per_window_p95": 133.0
+ }
+}

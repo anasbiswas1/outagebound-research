@@ -135,3 +135,13 @@ Build notes that do not change the plan. Changes to plan v2.1 are recorded in `a
   lower level of the same change where it would pass, and asks once more. Calls are cached by a hash of the full input,
   model, revision, decoding and seed, so the three arms share their first round. The gate takes the two steps of
   amendment 11 (`run_window_agents(..., step_busy=...)`). The offline check runs a stub model on two windows.
+- Notebook 04 (31 December 2026): `timeline.py` runs the time study of amendment 14. `LazyBank` runs the burst only for
+  the settings the gate looks at and their restores; the settings run so far are closed under restores, so the count
+  kernel runs on the sub-table of the new rows only; `prefetch` runs, at the start of each window, the families of each
+  arm's standing setting and of the setting with all the honest changes it wants, in one call (on two night windows of
+  the offline check a window otherwise needed about 20 calls for about 80 settings). `LazyGate` keeps the gate's rules (Algorithms 1 and 3) and adds the
+  variant with one balance per group. Tests check the lazy counts against the full bank without block errors, the day's
+  load, the setting during a move, the bound (17) on every run of windows in a linear-time check, the online margin's
+  update, and the attackers' choice. An arm takes the
+  two steps of amendment 11 (`Arm.step_busy`); a test checks that a busy step at the end of the grid admits no busy
+  sleep for either attacker.

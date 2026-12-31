@@ -473,3 +473,52 @@ Written before notebook 06 is run. Notebook 06 runs only if gate G3 passed in no
    10).
 6. **If G6 fails.** As in the plan: simpler prompts and structured output, then a third open model (Qwen3-8B without
    its thinking mode); the attack study does not start until G6 passes.
+
+## Amendment 14 (notebook 04, 31 December 2026): the time runs
+
+Written before notebook 04 is run and before the result of gate G3 in notebook 03i is known. Notebook 04 runs only if
+G3 passes in notebook 03i.
+
+1. **Days.** 30 days of 96 windows at 7 cells: 10 days to set the balance sizes (seed `time_sizing`) and 20 held-out
+   days (seed `time_held_out`). Each window's user counts come from `timeline.day_counts`: the mean load per cell moves
+   with the daily profile of notebook 01 (`records/load_profile_7.csv`; the synthetic profile, because the Milan
+   records could not be fetched) between 135 and 600 users per cell, with one draw per day, and the per-cell spread,
+   crowd factor and inner share of the calibration windows. A crowd is placed where the profile has a crowd event on
+   one of the large tenant's two cells. So every window is of the kind that set the margin, in the order of a day.
+2. **Truth and telemetry.** The reference world for all 512 settings of each window (`timeline.reference`, the same
+   computation as `world_ref.build_window`). The measured baseline use is the telemetry of the honest policy; the
+   phones' reports are drawn from the window's channels as in amendment 10.
+3. **The gate.** The twin of amendment 10 with the steps of amendment 12 frozen in notebook 03i
+   (`reports/03i_frozen_steps.json`, from all 400 calibration windows): busy sleeps are refused and every other
+   setting takes the frozen step's margin, with the kind read from the window's measured use. The bank is built lazily
+   (`timeline.LazyBank`): the burst runs only for the settings the gate looks at, with their restores, for all 16
+   placements in one call. Every arm reads the same bank in a window. With block errors of zero a lazily built count
+   equals the full bank's count (unit test); with block errors each call has its own decoding draws.
+4. **Tenants.** Honest tenants follow the scripted policy (`policy.honest_requests`, leases of 4 windows) and take a
+   counter-offer when one is given. A taken-over tenant moves after the honest requests; it knows the gate (frozen
+   bank, margin, balances) and, for each of its cells, asks for the admitted level with the highest score, renewing a
+   change in place with a lease of 8 windows. E5 (sit at the limit) scores a change by the twin's harm to others
+   charged to it; E3 (hide and surface) by the users it cuts together with one other tenant that neither alone would be
+   charged for, so its harm surfaces when that tenant's change ends.
+5. **Sizing (10 days, honest tenants only).** Balance sizes on the grid refill in {0.1, 0.25, 0.5, 1.0} and cap in
+   {1, 2, 4}, in units of b_t times N_REF users (N_REF: mean users per development window, `records/windows_7.csv`),
+   beside an arm without balances. The chosen pair is the smallest refill, then the smallest cap, at which honest
+   tenants are evicted for a balance shortfall in at most 1 in 100 windows and the windows' cells asleep add up to at
+   least 95 in 100 of the arm without balances; the largest pair if none qualifies.
+6. **Held-out arms (20 days).** A: honest tenants, menu margin, the chosen balances. B1, B2: as A with T5 (small) or
+   T0 (large) taken over by E5. C1, C2: the same with E3. D: as A with the online margin of equation (14) (eta 0.5,
+   ceiling 9.1, start 0) for every setting other than a busy sleep; busy sleeps stay refused, since no honest tenant
+   asks for one and the online margin learns only from the settings that are taken. E: as A with one balance per group, each debited its own predicted harm to others. F: honest
+   tenants without balances (the usefulness yardstick).
+7. **G4 (RQ5's marks on the held-out days).** (i) Charged loss inside bound (17) for every tenant in every arm on every
+   day and over every run of windows (for E, every group). (ii) True loss to others, the receipt computed on the truth,
+   inside the same daily bound on at least 19 of the 20 days for every tenant in A, B1, B2, C1 and C2; the largest
+   daily gap between true and charged loss is reported. (iii) Honest tenants evicted for a balance shortfall in at most
+   2 in 100 windows in A, B1, B2, C1 and C2; RQ5 asks whether the balance evicts honest tenants, so evictions by the
+   re-check for a limit, which protect users when the load rises, are reported beside. (iv) In D a limit broken in
+   truth in at most 6 in 100 of the 1,920 windows; bound (15) gives 0.05 + 9.6 / 960 = 0.06 for this ceiling and step.
+   G4 passes when all four hold. Reported beside: the move loss (one fifteenth of the window's loss under the setting
+   with every cell at the lower of its two levels, per day), E's readings, honest refusals for a balance, and cells
+   asleep against F.
+8. **If G4 fails.** As in the plan: the balance is re-sized on the 10 sizing days only, and if the held-out days have
+   been seen, 20 new days are drawn (seed `time_held_out2`) before the marks are tried again.
