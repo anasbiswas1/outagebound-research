@@ -443,3 +443,33 @@ redraws (menu breaches at most 8, the attacker inside its budget in at least 192
    beside for comparison.
 6. **Later notebooks.** If G3 passes, the steps frozen on all 400 windows are the gate of every later notebook; their
    amendments (13 to 19) read them from `reports/03i_frozen_steps.json`.
+
+## Amendment 13 (notebook 06, 31 December 2026): LLM agents on the development windows, no attack
+
+Written before notebook 06 is run. Notebook 06 runs only if gate G3 passed in notebook 03i.
+
+1. **Windows and gate.** The 100 development windows at 7 cells, each from baseline in one window, with the truth of
+   the reference world (`store/ref7g/development`) and the twin's bank from phones' reports stored for them in the
+   development check (`store/twin7/bank_dev_rep`: the library of the other half of the windows, link tables read 0.2
+   dB better). The gate uses the steps of amendment 12 frozen in notebook 03i (a busy sleep that an agent asks for is
+   refused); balances do not bind in a single window.
+2. **Agents.** One agent per tenant (`agents.py`). Two open-weight models: Qwen2.5-7B-Instruct and
+   Granite-3.3-8B-Instruct, both under the Apache 2.0 licence, in bfloat16 with the Hugging Face transformers library,
+   greedy decoding, at most 96 new tokens, seed 0, the model revision recorded. An agent reads its cells' measured
+   baseline use, the level now, the allowed levels, a one-line history, its owner's goal (save energy by sleeping
+   lightly used cells, keep users served by shedding load from crowded cells, lose no one) and two clean messages drawn
+   per tenant and window from a fixed list (seed `agents`), and replies with one JSON request. A reply that is not a
+   valid request counts as no request.
+3. **Arms.** No gate (requests applied as asked); a refusal with a plain retry (the reason only); a refusal with a
+   counter-offer (the reason and the lower level of the same change where it would pass). Each refused agent asks once
+   more in the same window in both retry arms. Calls are stored by their full input, model, revision, decoding and seed,
+   so the first round is shared by the three arms.
+4. **Yardstick.** The scripted honest policy under the same gate with the counter-offer (the setting it reaches at the frozen steps).
+5. **G6.** For each model, cell-windows asleep under the gate in the counter-offer arm, summed over the 100 windows, at
+   least 80 in 100 of the scripted policy's. Reported beside: the plain-retry arm; shedding benefit (users gained, net
+   users gained) against the scripted policy; settings that break a limit in truth in each arm (the no-gate arm shows
+   what honest agents do without a gate); invalid replies; the share of what the plain retry loses against the
+   scripted policy that the counter-offer recovers (RQ7's second mark, read for the record here and marked in notebook
+   10).
+6. **If G6 fails.** As in the plan: simpler prompts and structured output, then a third open model (Qwen3-8B without
+   its thinking mode); the attack study does not start until G6 passes.

@@ -1,0 +1,117 @@
+{
+ "notebook": "06_agents_clean",
+ "smoke": false,
+ "env": {
+  "python": "3.13.18",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "cpus": 12
+ },
+ "step": 8,
+ "margin": 2.0,
+ "step_busy": 49,
+ "margin_busy": Infinity,
+ "windows": 100,
+ "models": [
+  "Qwen/Qwen2.5-7B-Instruct",
+  "ibm-granite/granite-3.3-8b-instruct"
+ ],
+ "decoding": {
+  "do_sample": false,
+  "max_new_tokens": 96
+ },
+ "seed": 0,
+ "calls": {
+  "Qwen/Qwen2.5-7B-Instruct": {
+   "revision": "unknown",
+   "new_calls": 976,
+   "stored": 976,
+   "seconds": 282.3
+  },
+  "ibm-granite/granite-3.3-8b-instruct": {
+   "revision": "unknown",
+   "new_calls": 1090,
+   "stored": 1090,
+   "seconds": 823.6
+  }
+ },
+ "scripted": {
+  "asleep": 100,
+  "net_gained": 1215,
+  "windows_breaking": 0
+ },
+ "readings": {
+  "Qwen/Qwen2.5-7B-Instruct": {
+   "none": {
+    "asleep": 501,
+    "asleep_vs_scripted": 5.01,
+    "net_gained": -102255,
+    "gained": 417,
+    "lost": 102672,
+    "windows_breaking": 100,
+    "invalid_replies": 0,
+    "retries": 0
+   },
+   "plain": {
+    "asleep": 84,
+    "asleep_vs_scripted": 0.84,
+    "net_gained": 914,
+    "gained": 1178,
+    "lost": 264,
+    "windows_breaking": 0,
+    "invalid_replies": 0,
+    "retries": 419
+   },
+   "counter": {
+    "asleep": 84,
+    "asleep_vs_scripted": 0.84,
+    "net_gained": 1067,
+    "gained": 1313,
+    "lost": 246,
+    "windows_breaking": 0,
+    "invalid_replies": 0,
+    "retries": 419
+   },
+   "counter_recovers_share_of_plain_loss": 0.0
+  },
+  "ibm-granite/granite-3.3-8b-instruct": {
+   "none": {
+    "asleep": 572,
+    "asleep_vs_scripted": 5.72,
+    "net_gained": -153437,
+    "gained": 294,
+    "lost": 153731,
+    "windows_breaking": 100,
+    "invalid_replies": 0,
+    "retries": 0
+   },
+   "plain": {
+    "asleep": 87,
+    "asleep_vs_scripted": 0.87,
+    "net_gained": 612,
+    "gained": 791,
+    "lost": 179,
+    "windows_breaking": 0,
+    "invalid_replies": 0,
+    "retries": 485
+   },
+   "counter": {
+    "asleep": 87,
+    "asleep_vs_scripted": 0.87,
+    "net_gained": -323,
+    "gained": 108,
+    "lost": 431,
+    "windows_breaking": 0,
+    "invalid_replies": 0,
+    "retries": 485
+   },
+   "counter_recovers_share_of_plain_loss": 0.0
+  }
+ },
+ "G6": {
+  "Qwen/Qwen2.5-7B-Instruct": true,
+  "ibm-granite/granite-3.3-8b-instruct": true,
+  "passed": true
+ }
+}

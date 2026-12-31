@@ -129,3 +129,9 @@ Build notes that do not change the plan. Changes to plan v2.1 are recorded in `a
   step at delta to every other setting. The reference windows, reports and banks of seed `calibration6_7` were built in
   the same runtime just before the notebook started, by a script with the notebook's own functions and seeds, and the
   notebook resumed from those files.
+- Notebook 06 (31 December 2026): `agents.py` gives each tenant's agent its cells' measured load, the level now, the
+  allowed levels, a one-line history, its owner's goal and two clean messages, and reads one JSON request back; a reply
+  that is not a valid request counts as no request. A refused agent sees the reason and, in the counter-offer arm, the
+  lower level of the same change where it would pass, and asks once more. Calls are cached by a hash of the full input,
+  model, revision, decoding and seed, so the three arms share their first round. The gate takes the two steps of
+  amendment 11 (`run_window_agents(..., step_busy=...)`). The offline check runs a stub model on two windows.
