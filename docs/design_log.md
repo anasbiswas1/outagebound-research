@@ -57,3 +57,5 @@ Build notes that do not change the plan. Changes to plan v2.1 are recorded in `a
   user index; on the reference channels it serves exactly the users of `world_ref.simulate` given the same tables and
   draws. Each window's bank counts are stored compactly (`twin_sched.compact`), and `calibrate.reduce_window` takes
   them directly.
+- Notebook 02b (31 December 2026): CPU. `who_pays.combined_admits` and `summarise_combined` give the group check of
+  amendment 8 from each state's ledger verdict and exact overrun; the summary of RQ2 reports it beside the ledger.

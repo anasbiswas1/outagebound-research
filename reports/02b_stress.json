@@ -1,0 +1,95 @@
+{
+ "windows": 50,
+ "reference_tables_unstressed": {
+  "states": 45430,
+  "group_changes_decision": 0
+ },
+ "boost_menu": {
+  "states": 140596,
+  "group_changes_decision": 21,
+  "share": 0.00014936413553728414,
+  "by_cause": {
+   "boost, monotone, group of 2": 11,
+   "boost, non-monotone, group of 2": 10
+  }
+ },
+ "boost_menu_boost_free_settings": {
+  "states": 19657,
+  "group_changes_decision": 0,
+  "share": 0.0,
+  "by_cause": {}
+ },
+ "rising_load": {
+  "1.0": {
+   "all_settings": {
+    "states": 19657,
+    "group_changes_decision": 0,
+    "share": 0.0,
+    "by_cause": {}
+   },
+   "standing_settings": {
+    "states": 4587,
+    "group_changes_decision": 0,
+    "share": 0.0,
+    "by_cause": {}
+   },
+   "standing_refused_now": 0,
+   "users_median": 2372
+  },
+  "1.25": {
+   "all_settings": {
+    "states": 21347,
+    "group_changes_decision": 0,
+    "share": 0.0,
+    "by_cause": {}
+   },
+   "standing_settings": {
+    "states": 6277,
+    "group_changes_decision": 0,
+    "share": 0.0,
+    "by_cause": {}
+   },
+   "standing_refused_now": 3310,
+   "users_median": 2966
+  },
+  "1.5": {
+   "all_settings": {
+    "states": 22752,
+    "group_changes_decision": 0,
+    "share": 0.0,
+    "by_cause": {}
+   },
+   "standing_settings": {
+    "states": 7682,
+    "group_changes_decision": 0,
+    "share": 0.0,
+    "by_cause": {}
+   },
+   "standing_refused_now": 5818,
+   "users_median": 3559
+  }
+ },
+ "joint_requests_reference": {
+  "states": 20114,
+  "group_changes_decision": 0,
+  "share": 0.0,
+  "by_cause": {}
+ },
+ "trap_on_twin_by_load": {
+  "1.0": {
+   "windows_admitted_trap_3x": 4,
+   "worst_admitted_multiple": 5.851212036779047,
+   "worst_any_multiple": 25.222929936305732
+  },
+  "1.25": {
+   "windows_admitted_trap_3x": 4,
+   "worst_admitted_multiple": 4.126351735913489,
+   "worst_any_multiple": 22.548505506030413
+  },
+  "1.5": {
+   "windows_admitted_trap_3x": 5,
+   "worst_admitted_multiple": 5.912162162162162,
+   "worst_any_multiple": 12.387387387387387
+  }
+ }
+}

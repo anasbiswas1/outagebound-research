@@ -154,6 +154,36 @@ def summarise_rq2(recs) -> dict:
         if v:
             out[key + "_median"] = float(np.median(v))
             out[key + "_p95"] = float(np.percentile(v, 95))
+    out.update(summarise_combined(lossy))
+    return out
+
+
+def combined_admits(r) -> bool:
+    """The group check of amendment 8: the ledger first; when it refuses, the exact search decides (an overrun of zero
+    admits). Without a solved exact search, enumeration stands in (the two agree on every state checked)."""
+    if r["ledger"]:
+        return True
+    over = r.get("milp_over", float("nan")) if r.get("milp_ok", False) else r.get("enum_over", float("nan"))
+    return bool(over <= 1e-6)
+
+
+def summarise_combined(lossy) -> dict:
+    near = [r for r in lossy if r["near"]]
+    adm = [combined_admits(r) for r in lossy]
+    adm_near = [combined_admits(r) for r in near]
+    calls = [r for r in lossy if not r["ledger"]]
+    sec = [r.get("seconds_ledger", 0.0) + (r.get("seconds_milp", r.get("seconds_enum", 0.0)) if not r["ledger"] else 0.0)
+           for r in lossy]
+    out = dict(combined_admits=int(sum(adm)),
+               combined_looser=int(sum(a and not r["direct"] for a, r in zip(adm, lossy))),
+               combined_extra_refusals=int(sum(r["direct"] and not a for a, r in zip(adm, lossy))),
+               combined_extra_refusals_near=int(sum(r["direct"] and not a for a, r in zip(adm_near, near))),
+               exact_search_calls=len(calls))
+    out["combined_extra_refusals_near_share"] = (out["combined_extra_refusals_near"] / len(near)) if near else 0.0
+    if sec:
+        out["seconds_combined_median"] = float(np.median(sec))
+        out["seconds_combined_p95"] = float(np.percentile(sec, 95))
+        out["seconds_combined_max"] = float(np.max(sec))
     return out
 
 

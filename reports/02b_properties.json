@@ -1,0 +1,25 @@
+{
+ "states": 45430,
+ "p3_holds": 30843,
+ "near": 6845,
+ "near_p3_holds": 6843,
+ "od_users": 1260129,
+ "lost_users": 20210866,
+ "p5_added": 73207106,
+ "p5_not_rescuable": 3742302,
+ "p5_not_rescuable_monotone": 0,
+ "p5_states_with_break": 19949,
+ "capacity_only_od_states": 14587,
+ "p3_share_of_states": 0.6789126128109179,
+ "p3_share_near": 0.9997078159240321,
+ "od_share_of_lost_users": 0.062349084893245046,
+ "p5_holds_without_non_monotone_rescue": true,
+ "p2_random_cases": {
+  "single_rescue_group_agree": 300,
+  "single_cases": 300,
+  "harder_ledger_looser": 0,
+  "harder_ledger_stricter": 1,
+  "harder_cases": 300
+ },
+ "p2_holds": true
+}

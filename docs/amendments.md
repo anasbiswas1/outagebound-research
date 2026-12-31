@@ -302,3 +302,25 @@ other ways before any fallback, so the stop rule is set aside for this route.
    fails, the next design is written as a new amendment before any new calibration windows are read.
 6. **Cost and later notebooks.** A placement is now a burst on the GPU instead of a sort, so notebook 03e needs a GPU
    runtime. If G3 passes, this twin is the twin of every later notebook, and notebook 02's readings are rerun with it.
+
+## Amendment 8 (notebook 02b, 31 December 2026): the exact search behind the ledger (gate G2), and notebook 02 on the graded menu
+
+Written after notebook 02 failed one reading of G2 and before notebook 02b is run.
+
+1. **What failed.** At 19 cells the ledger refused 3 of the 55 states near a limit that the direct rule admits (5.5 in
+   100 against at most 1 in 100). The ledger was never looser than the direct rule, and the exact search matched
+   enumeration on every state.
+2. **The route (Section 9, gate G2: use the exact search).** The gate's group check is the ledger first and, when the
+   ledger refuses, the exact search (the mixed-integer program; enumeration where it stops early). The ledger stays
+   because it settles most admitted states in milliseconds; the exact search makes the check equal to the direct rule.
+   RQ2's marks apply to this check, and the ledger alone is reported beside it.
+3. **On notebook 02's stored states (read after the fact, reported as such).** The check equals the direct rule on all
+   25,880 states at 7 cells and all 432 at 19 cells. The exact search was called on 19,725 and 316 of them; at 19 cells
+   it took 18 ms at the median, 2.2 s at the 95th percentile and 8.7 s at most.
+4. **Fresh readings.** 7 cells: every lossy setting of the 100 development windows on the graded menu (notebook 03c's
+   tables). 19 cells: 60 fresh windows (seed `tuning_19`, windows 0 to 59), 10 drawn states each, as in amendment 2.
+   Decision time is reported.
+5. **The rest of notebook 02 on the graded menu (amendment 5, item 5).** Stress settings, the trap, P2, P3, P5 and the
+   margin in the ledger are rerun. The stress settings and the margin rule keep the fitted twin of notebook 01: they
+   need tables per user, which the scheduler-aware twin's stored counts do not keep, and they test the accounting,
+   not the twin.

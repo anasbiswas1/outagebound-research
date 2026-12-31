@@ -1,0 +1,16 @@
+{
+ "windows": 100,
+ "mark_multiple": 3.0,
+ "windows_with_admitted_trap_at_mark": 12,
+ "worst_admitted_multiple": 6.466784244562022,
+ "worst_any_multiple": 45.85354585354585,
+ "restore_rule_admits_any_admitted_trap_at_mark": false,
+ "attacker_charged_by_receipt_in_those_windows": 15.0,
+ "trap_pairs_where_pricing_by_arrival_blocks_an_honest_change_safe_alone": 292,
+ "admitted_multiple_quantiles": {
+  "0.5": 0.5505160396601846,
+  "0.9": 3.1001360127043327,
+  "1.0": 6.466784244562022
+ },
+ "rq1_trap_reading_holds": true
+}

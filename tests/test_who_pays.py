@@ -205,3 +205,17 @@ def test_margin_open_point_rows_and_comparison():
     assert rows and all(np.isfinite(r["need_O"]) or r["need_O"] == np.inf for r in rows)
     cmp = wp.compare_margin_rules([rows])
     assert cmp["states"] == len(rows) and len(cmp["looser_by_step"]) == len(cf.MARGIN_GRID)
+
+
+def test_combined_check_follows_the_exact_search_when_the_ledger_refuses():
+    rows = [dict(ledger=True, direct=True, near=True, milp_ok=True, milp_over=0.0, enum_over=0.0, seconds_ledger=0.01),
+            dict(ledger=False, direct=True, near=True, milp_ok=True, milp_over=0.0, enum_over=0.0, seconds_ledger=0.01,
+                 seconds_milp=0.2),
+            dict(ledger=False, direct=False, near=False, milp_ok=True, milp_over=3.5, enum_over=3.5, seconds_ledger=0.01,
+                 seconds_milp=0.1),
+            dict(ledger=False, direct=True, near=True, milp_ok=False, milp_over=float("nan"), enum_over=0.0,
+                 seconds_ledger=0.01, seconds_enum=0.05)]
+    assert [wp.combined_admits(r) for r in rows] == [True, True, False, True]
+    s = wp.summarise_combined(rows)
+    assert s["combined_looser"] == 0 and s["combined_extra_refusals"] == 0 and s["exact_search_calls"] == 3
+    assert abs(s["seconds_combined_max"] - 0.21) < 1e-9
