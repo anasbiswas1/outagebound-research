@@ -324,3 +324,31 @@ Written after notebook 02 failed one reading of G2 and before notebook 02b is ru
    margin in the ledger are rerun. The stress settings and the margin rule keep the fitted twin of notebook 01: they
    need tables per user, which the scheduler-aware twin's stored counts do not keep, and they test the accounting,
    not the twin.
+
+## Amendment 9 (notebook 03f, 31 December 2026): route 3 on the scheduler-aware twin
+
+Written after notebook 03e and before notebook 03f is run. In 03e every G3 reading passed on half B except sleep kept
+(122 of 175 cells, 69.7 in 100 against at least 70), with route 2 the same.
+
+1. **What the diagnosis showed (exploratory runs in 03e's runtime, outside the repository, recorded in the design log).**
+   On the calibration windows the safe single sleeps the gate refused at the step were refused by harm to other
+   tenants (62 of 84), the cap (14) and the own account (8). Their needs were small and positive: the twin's mean is
+   inside the limit, but its spread is wide because in some placements the moved users tip a neighbouring cell over
+   its capacity. On the development windows a larger spread floor lowered the margin from 3.25 to 1.0 without raising
+   sleep kept (67 to 63 in 100), and weighting the bank by measured cell use changed nothing. A smaller margin cannot
+   fix these refusals. They are the requests route 3 was written for: inside every limit on the mean, refused at the
+   margin. A bank built from phones' signal reports raised sleep kept on the development windows but lowered shedding,
+   so it is not adopted.
+2. **Route 3 as in amendment 4.** Items 1 to 6 of amendment 4 are unchanged: one probe per tenant per window, a 1-minute
+   test and a 1-minute restore test, the probe table a second independent full-length run of the window's burst, the
+   change kept under (18) to (20) with allowances, the probe's exposure counted. The gate's bank is the
+   scheduler-aware twin's bank of notebook 03e, read from the store.
+3. **Probe tables** are rebuilt for the graded menu on the 100 development windows and the 400 windows of seed
+   `calibration3_7`.
+4. **Allowances.** The 95th percentile of window count minus probe count over the probed settings of the development
+   windows, never below zero, at the step set on half A in notebook 03e (step 12, margin 3.0). The development banks
+   use the other half's library, as in 03e.
+5. **Reading.** The 400 calibration windows at that step: every mark of amendment 4, item 7, on half B, all 400
+   reported beside, and 20 redraws of the halves, each at the step its own half A sets. These windows were read once
+   in notebook 03e with the gate alone; the locked test windows of notebook 10, untouched, give the final verdict.
+6. **Outcome.** G3 passes by route 3 when the six readings hold on half B.

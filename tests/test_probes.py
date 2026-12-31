@@ -63,3 +63,17 @@ def test_reduce_window_with_exact_probes():
     out = pr.readings([r])
     assert out["windows"] == 1 and out["probes"] == len(r["probes"])
     assert set(pr.holds(out, cb.marks(1))) >= {"menu", "reached", "sleep", "shed", "honest_harm", "attacker", "all"}
+
+
+def test_reduce_window_from_stored_counts_matches_the_bank():
+    import twin_sched as ts
+    w = _window(3)
+    c = placement_counts(w.truth)
+    S = wt.unpack(w.truth.bits, w.truth.N)
+    allow = {"L": 2.0, "E": 1.0, "O": 1.0}
+    a = pr.reduce_window(0, c, S, S, w.truth.home, w.bank, w.truth.rho, w.hot, 3.0, allow)
+    cns = ts.expand(ts.compact([placement_counts(p) for p in w.bank], [p.rho for p in w.bank]))
+    b = pr.reduce_window(0, c, S, S, w.truth.home, None, w.truth.rho, w.hot, 3.0, allow, counts=cns)
+    for key in ("reached", "reached_breaks", "asleep", "gained", "menu_breach", "menu_breach_direct", "zone_settings"):
+        assert a[key] == b[key], key
+    assert np.allclose(a["attacker_worst"], b["attacker_worst"]) and a["probes"] == b["probes"]

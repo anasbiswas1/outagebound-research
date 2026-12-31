@@ -134,9 +134,10 @@ def run_with_probes(stats, need, S_probe, home, requests, m: float, allow: dict,
     return x, probes
 
 
-def reduce_window(index, truth_counts, S_true, S_probe, home, bank, use, hot, m: float, allow: dict) -> dict:
-    """Route-3 readings of one calibration window at margin m, plus the diagnostic of amendment 4, Section 1."""
-    stats = BankStats.from_counts([placement_counts(p) for p in bank])
+def reduce_window(index, truth_counts, S_true, S_probe, home, bank, use, hot, m: float, allow: dict, counts=None) -> dict:
+    """Route-3 readings of one calibration window at margin m, plus the diagnostic of amendment 4, Section 1.
+    counts: the bank's stored counts (amendment 9); bank is then ignored."""
+    stats = BankStats.from_counts(counts if counts is not None else [placement_counts(p) for p in bank])
     need = needs(stats)
     N = int(truth_counts.N)
     breaks = truth_breaks(truth_counts)

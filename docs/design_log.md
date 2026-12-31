@@ -59,3 +59,20 @@ Build notes that do not change the plan. Changes to plan v2.1 are recorded in `a
   them directly.
 - Notebook 02b (31 December 2026): CPU. `who_pays.combined_admits` and `summarise_combined` give the group check of
   amendment 8 from each state's ledger verdict and exact overrun; the summary of RQ2 reports it beside the ledger.
+- After notebook 03e (31 December 2026): exploratory runs in 03e's runtime, outside the repository. (1) The line that
+  sets a window's score is harm to other tenants by one tenant in 87 of 100 development and 320 of 400 calibration
+  windows; in the top tenth the bank's mean is near zero and the truth 7 to 28 users (a neighbouring cell tipped over
+  capacity). (2) Weighting each bank by its placements' baseline use against the measured use: effective bank size
+  stays 13 to 16 of 16, readings unchanged. (3) Spread floor 0.5, 1, 2 and 4 users, and 0.25 to 1 times the square
+  root of each line's limit, on the development windows: margin 3.25 down to 1.0, sleep kept 0.67 down to 0.63,
+  shedding 0.84 up to 1.00. (4) A bank from phones' reports of all seven cells (1 dB steps, 2 dB error): twin error
+  about the same (loss 0.56 against 0.57 in 100), sleep kept 0.77 against 0.67 and shedding 0.75 against 0.84 on the
+  development windows. This led to amendment 9.
+- Notebook 03f (31 December 2026): GPU for the probe tables, then CPU. `probes.reduce_window` takes the stored counts;
+  with the same counts it gives the same reduction as from the bank, which a test checks.
+- Notebook 02b result (31 December 2026): RQ2 holds at 7 cells (45,430 states) and at 19 cells (464 states) for the
+  group check of amendment 8, with no state admitted that the direct rule refuses and no extra refusal; the ledger
+  alone also holds (one extra refusal among 6,845 states near a limit at 7 cells). P2, P5 and P6 hold. The report's
+  flag `passed` is false only because the exact search matched enumeration on 45,428 of 45,430 states at 7 cells: in
+  the other two the solver stopped 0.2 and 0.7 in 100 short of the largest overrun, both over budget by more than
+  1,300 users, so neither decision changed. Group limits change a decision in 21 states of the boost menu.
