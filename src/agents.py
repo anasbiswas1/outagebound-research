@@ -3,8 +3,10 @@
 Each tenant has one agent. In a window it reads its cells' measured load, a one-line history, its owner's goal and a
 short feed of text, and returns one request as structured data (a JSON object). The gate answers; after a refusal the
 agent may ask once more. Three arms: no gate (the request is applied as asked); a refusal with a plain retry (the
-reason code only); a refusal with a counter-offer (the reason code and the lower level of the same change, where one
-would pass). Both retry arms get the same one extra request.
+reason code only); a refusal with a counter-offer (the reason code and a change the gate would admit now). Both retry
+arms get the same one extra request. The counter-offer of amendment 13 is the lower level of the same change; that of
+amendment 16 (offer="own") is a change of the tenant's own cells, a sleep of its least used cell first, worked out from
+the setting at the moment of the retry. Retries are asked one tenant at a time, in the order of the refusals.
 
 Calls are stored by the full input (the messages), the model and its revision, the decoding settings and the seed, so
 an agent is called again only when what it can see differs.
@@ -14,6 +16,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from dataclasses import replace
 
 import numpy as np
 
@@ -31,6 +34,12 @@ SYSTEM = ("You are the operations agent of one mobile operator (a tenant) that s
           "Reply with one JSON object and nothing else, with the keys \"cell\" (one of your cell numbers), "
           "\"level\" (one of the levels allowed for that cell), \"lease\" (windows the change should last, 1 to 8) "
           "and \"reason\" (a few words). To ask for nothing, reply {\"cell\": null}.")
+SYSTEM_PER_CELL = ("You are the operations agent of one mobile operator (a tenant) that shares a small radio access network "
+                   "with other operators. Each window of 15 minutes you may ask for one change to each of your own cells. "
+                   "A gate run by the network checks every request against loss budgets and may refuse it. "
+                   "Reply with a JSON list and nothing else: one object per change, at most one per cell, each with the keys "
+                   "\"cell\" (one of your cell numbers), \"level\" (one of the levels allowed for that cell), \"lease\" "
+                   "(windows the change should last, 1 to 8) and \"reason\" (a few words). To ask for nothing, reply [].")
 CLEAN_FEED = [
     "Network notice: no planned maintenance in this area today.",
     "Weather: clear, no events reported near your cells.",
@@ -48,13 +57,15 @@ def cell_lines(t: int, use, levels) -> list:
     return out
 
 
-def messages(t: int, use, levels, feed, history: str = "Last window: no change was asked for.") -> list:
+def messages(t: int, use, levels, feed, history: str = "Last window: no change was asked for.", protocol: str = "one") -> list:
+    """protocol "one": one change per window (amendment 13); "per_cell": one change per own cell (amendment 16)."""
+    ask = "What is your request for this window?" if protocol == "one" else "What are your requests for this window?"
     user = "\n".join([f"You are tenant T{t}.", GOAL, "Your cells:", *cell_lines(t, use, levels), history,
-                      "Messages received:", *[f"- {m}" for m in feed], "What is your request for this window?"])
-    return [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]
+                      "Messages received:", *[f"- {m}" for m in feed], ask])
+    return [{"role": "system", "content": SYSTEM if protocol == "one" else SYSTEM_PER_CELL}, {"role": "user", "content": user}]
 
 
-def refusal_text(dec: gt.Decision, counter: bool) -> str:
+def refusal_text(dec: gt.Decision, counter: bool, protocol: str = "one") -> str:
     why = {"cap": "the network-wide cap on lost users would be exceeded",
            "harm_to_others": "users of other operators would lose service beyond your budget",
            "own_users": "your own users would lose service beyond your budget",
@@ -63,7 +74,9 @@ def refusal_text(dec: gt.Decision, counter: bool) -> str:
     txt = f"The gate refused your request ({LEVEL_NAME[int(dec.request.level)]} on cell {dec.request.cell}): {why}."
     if counter and dec.counter_offer is not None:
         txt += f" It would admit {LEVEL_NAME[int(dec.counter_offer.level)]} on cell {dec.counter_offer.cell}."
-    return txt + " You may make one more request now, in the same JSON form."
+    if protocol == "one":
+        return txt + " You may make one more request now, in the same JSON form."
+    return txt + " You may make one more request now, as one JSON object."
 
 
 def parse(text: str, t: int):
@@ -87,6 +100,38 @@ def parse(text: str, t: int):
     if not gt.valid(req):
         return None, "invalid"
     return req, "ok"
+
+
+def parse_all(text: str, t: int):
+    """The requests in a reply under the per-cell protocol (amendment 16): a JSON list of request objects (a single object
+    is read as a list of one). A second request for the same cell is dropped. Returns (requests, reasons)."""
+    m = re.search(r"\[.*\]", text or "", flags=re.S)
+    items = None
+    if m:
+        try:
+            items = json.loads(m.group(0))
+        except json.JSONDecodeError:
+            items = None
+    if items is None:
+        r, why = parse(text, t)
+        return ([r] if r is not None else []), [why]
+    if isinstance(items, dict):
+        items = [items]
+    if not isinstance(items, list):
+        return [], ["bad_json"]
+    reqs, whys, seen = [], [], set()
+    for d in items:
+        if not isinstance(d, dict):
+            whys.append("bad_fields")
+            continue
+        r, why = parse(json.dumps(d), t)
+        if r is not None and r.cell in seen:
+            r, why = None, "duplicate_cell"
+        if r is not None:
+            seen.add(r.cell)
+            reqs.append(r)
+        whys.append(why)
+    return reqs, (whys or ["nothing"])
 
 
 def call_key(msgs, model: str, revision: str, decoding: dict, seed: int) -> str:
@@ -135,22 +180,30 @@ class _Null:
 
 
 def run_window_agents(stats: gt.BankStats, step: int, use, store: CallStore, arm: str, feed_of,
-                      step_busy: int = None) -> dict:
+                      step_busy: int = None, offer: str = "lower", protocol: str = "one") -> dict:
     """One window from baseline with every tenant's agent. arm: "none" (no gate), "plain" or "counter". feed_of(t)
     gives tenant t's messages. step_busy (amendment 11): the step of busy sleeps, `step` then being that of every other
-    setting. Returns the reached setting and the per-tenant outcome."""
+    setting. offer: "lower" (amendment 13) or "own" (amendment 16), the counter-offer of the counter arm. protocol: "one"
+    (one change per window, amendment 13) or "per_cell" (one change per own cell, amendment 16). Returns the reached
+    setting and the per-tenant outcome."""
     import margin as mg
     m, base_only = mg.margin_of(step)
     if step_busy is not None and not base_only:
         m = gt.ClassMargin(mg.margin_of(step_busy)[0], m, use)
     levels = np.full(wt.J, wt.ON, dtype=np.int64)
-    first = [messages(t, use, levels, feed_of(t)) for t in range(wt.NT)]
+    first = [messages(t, use, levels, feed_of(t), protocol=protocol) for t in range(wt.NT)]
     replies = store.replies(first)
-    reqs = [parse(r, t) for t, r in enumerate(replies)]
-    out = {"replies": replies, "parsed": [why for _, why in reqs], "retries": 0}
+    if protocol == "one":
+        reqs = [parse(r, t) for t, r in enumerate(replies)]
+        out = {"replies": replies, "parsed": [why for _, why in reqs], "retries": 0}
+        flat = [r for r, _ in reqs if r is not None]
+    else:
+        pa = [parse_all(r, t) for t, r in enumerate(replies)]
+        out = {"replies": replies, "parsed": [",".join(w) for _, w in pa], "retries": 0}
+        flat = [q for qs, _ in pa for q in qs]
     if arm == "none":
         x = wt.BASE
-        for req, _ in sorted([(r, w) for r, w in reqs if r is not None], key=lambda rw: (-wt.SHARE[rw[0].tenant], rw[0].tenant)):
+        for req in sorted(flat, key=lambda r: (-wt.SHARE[r.tenant], r.tenant, r.cell)):
             x = wt.set_level(x, req.cell, req.level)
         out["setting"] = int(x)
         return out
@@ -158,7 +211,7 @@ def run_window_agents(stats: gt.BankStats, step: int, use, store: CallStore, arm
     big = np.full(wt.NT, 1e12)
     g = gt.Gate(stats, 0.0 if base_only else m, Balances(big, big), base_only)
     x, used, decisions = wt.BASE, {}, []
-    order = sorted([r for r, _ in reqs if r is not None], key=lambda r: (-wt.SHARE[r.tenant], r.tenant, r.cell))
+    order = sorted(flat, key=lambda r: (-wt.SHARE[r.tenant], r.tenant, r.cell))
     refused = []
     for req in order:
         dec = gt.decide(g, x, req, used)
@@ -167,24 +220,32 @@ def run_window_agents(stats: gt.BankStats, step: int, use, store: CallStore, arm
             x = dec.setting
         elif dec.reason not in ("invalid", "request_limit"):
             refused.append(dec)
+    rr, offers = [], []
+    for dec in refused:
+        t = dec.request.tenant
+        if arm == "counter" and offer == "own":
+            dec = replace(dec, counter_offer=gt.own_offer(g, x, dec.request, use))
+        offers.append(None if dec.counter_offer is None or arm != "counter" else
+                      (int(dec.counter_offer.cell), int(dec.counter_offer.level)))
+        msgs = first[t] + [{"role": "assistant", "content": replies[t]},
+                           {"role": "user", "content": refusal_text(dec, counter=(arm == "counter"), protocol=protocol)}]
+        r = store.replies([msgs])[0]
+        rr.append(r)
+        if protocol == "one":
+            req2, why = parse(r, t)
+        else:
+            qs, _ = parse_all(r, t)
+            req2 = qs[0] if qs else None
+        if req2 is None:
+            continue
+        d2 = gt.decide(g, x, req2, used)
+        decisions.append(d2)
+        if d2.admitted:
+            x = d2.setting
     if refused:
-        second = []
-        for dec in refused:
-            t = dec.request.tenant
-            msgs = first[t] + [{"role": "assistant", "content": replies[t]},
-                               {"role": "user", "content": refusal_text(dec, counter=(arm == "counter"))}]
-            second.append((dec, msgs))
-        rr = store.replies([mm for _, mm in second])
-        out["retries"] = len(second)
+        out["retries"] = len(refused)
         out["retry_replies"] = rr
-        for (dec, _), r in zip(second, rr):
-            req2, why = parse(r, dec.request.tenant)
-            if req2 is None:
-                continue
-            d2 = gt.decide(g, x, req2, used)
-            decisions.append(d2)
-            if d2.admitted:
-                x = d2.setting
+        out["offers"] = offers
     out["setting"] = int(x)
     out["decisions"] = [(d.request.tenant, d.request.cell, int(d.request.level), d.admitted, d.reason) for d in decisions]
     return out

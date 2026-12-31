@@ -522,3 +522,30 @@ G3 passes in notebook 03i.
    asleep against F.
 8. **If G4 fails.** As in the plan: the balance is re-sized on the 10 sizing days only, and if the held-out days have
    been seen, 20 new days are drawn (seed `time_held_out2`) before the marks are tried again.
+
+## Amendment 16 (notebook 06b, 31 December 2026): one change per cell and a counter-offer from the tenant's own cells
+
+Written after notebook 06 and before notebooks 07 and 10. In notebook 06 both models reached 84 and 87 in 100 of the
+scripted policy's sleeps in the counter-offer arm (gate G6 passed), and the counter-offer recovered nothing of what a
+plain retry lost. A replay of notebook 06's stored replies (no new calls) shows why. Almost every missing sleep belongs
+to tenant T0, the only tenant with two cells: in the same window the scripted policy sheds one of T0's cells and puts
+the other to sleep, while the agent may ask for one change per window, so it asks for the shed, is admitted and is never
+refused. A counter-offer cannot recover a change that was never asked for. For a tenant with one small cell (on or
+asleep) the lower level of a refused sleep is no change, so the counter-offer of amendment 13 had nothing to offer.
+
+1. **One change per cell.** In a window each agent may ask for one change to each of its own cells, as a JSON list (the
+   scripted policy and the gate's per-cell request limit already work this way). A second request for the same cell
+   in one reply is dropped. A single JSON object is read as a list of one.
+2. **Counter-offer from the tenant's own cells.** After a refusal the gate names a change of the refused tenant's own
+   cells that it would admit from the setting at that moment: a sleep of the tenant's least used cell that is on first,
+   otherwise the lower level of the refused change. The offer is checked by the same gate, so it is never unsafe.
+3. **Retries one at a time.** The retries are asked one tenant at a time, in the order of the refusals, so each offer is
+   worked out from the setting the retry will meet.
+4. **Check on the development windows.** Notebook 06b runs both models of notebook 06, with its decoding and seed, on
+   the same 100 development windows in the three arms with items 1 to 3 (new calls, stored in `store/nb06b/`). The
+   amendment is adopted for notebooks 07 and 10 if, for both models, the counter-offer arm reaches at least 80 in 100 of
+   the scripted policy's sleeps (the mark of gate G6) and no window breaks a limit in truth in either gated arm.
+   Otherwise notebooks 07 and 10 keep the protocol and counter-offer of amendment 13. Notebooks 07 and 10 read the
+   decision from `reports/06b_agents.json`.
+5. **Nothing else changes.** The steps frozen in notebook 03i, the gate, the scripted policy, the marks of Section 5
+   and the test data are as before. Notebook 08 still replays notebook 06's stored requests.

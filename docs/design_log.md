@@ -145,3 +145,9 @@ Build notes that do not change the plan. Changes to plan v2.1 are recorded in `a
   update, and the attackers' choice. An arm takes the
   two steps of amendment 11 (`Arm.step_busy`); a test checks that a busy step at the end of the grid admits no busy
   sleep for either attacker.
+- Notebook 06 result (31 December 2026): gate G6 passed for both models. In the counter-offer arm Qwen2.5-7B-Instruct
+  reached 84 and Granite-3.3-8B-Instruct 87 in 100 of the scripted policy's sleeps, with no window breaking a limit in
+  truth in either gated arm; without the gate every window broke a limit. The counter-offer recovered nothing of the
+  plain retry's loss: the missing sleeps were changes the agents never asked for (tenant T0 asked for a shed instead).
+- Notebook 06b (31 December 2026): amendment 16, one change per cell and a counter-offer from the tenant's own cells,
+  checked on the development windows before notebooks 07 and 10.

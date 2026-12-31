@@ -264,6 +264,23 @@ def valid(req: Request) -> bool:
             and 1 <= req.lease <= cf.LEASE_MAX)
 
 
+def own_offer(gate: Gate, x: int, req: Request, use) -> Request:
+    """The counter-offer of amendment 16 (notebook 06b): a change of the refused tenant's own cells that the gate would
+    admit from the current setting x. A sleep of its least used cell that is on comes first (lightest cell first); failing
+    that, the lower level of the refused change (the offer of amendment 13). None when the gate would admit none of them."""
+    cands = [(c, wt.OFF) for c in sorted(wt.CELLS_OF[req.tenant], key=lambda c: (float(use[c]), c))
+             if wt.LEVELS[x, c] == wt.ON and wt.OFF in cf.CELL_LEVELS[c]]
+    low = wt.lower_level(req.cell, req.level)
+    if low is not None and low != wt.LEVELS[x, req.cell]:
+        cands.append((req.cell, low))
+    for c, lev in cands:
+        if (c, lev) == (req.cell, req.level):
+            continue
+        if gate.verdict(wt.set_level(x, c, lev)).ok:
+            return Request(req.tenant, c, lev, req.lease)
+    return None
+
+
 def decide(gate: Gate, x: int, req: Request, used: dict) -> Decision:
     """One request against the current setting x. used: per cell, [requests so far, last refused] in this window."""
     if not valid(req):
