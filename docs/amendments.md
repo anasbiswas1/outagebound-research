@@ -264,3 +264,41 @@ quiet windows it was optimistic and set the margin. One margin cannot cover erro
    final verdict on whatever design passes here.
 3. **Outcome.** If G3 passes, the corrected twin and the light shed level are the method from here on. If it fails,
    route 2 is read on the same halves; if it still fails, the work stops for a decision.
+
+## Amendment 7 (notebook 03e, 30 December 2026): a scheduler-aware twin, and fresh calibration windows
+
+Written after notebook 03d and before notebook 03e is run. Route 1 with slopes (amendment 6) failed G3 in the reference
+world (sleep 69.0, shedding 35.5, taken-over tenant inside budget in 188 windows). Anas asked for the work to go on with
+other ways before any fallback, so the stop rule is set aside for this route.
+
+1. **What the diagnosis showed (exploratory CPU runs on the three stored development windows, outside the repository,
+   recorded in the design log).** Given the reference world's own channels, the twin's sharing rule still missed lost
+   users by 2.6 in 100 users per setting, as much as with sampled positions, and a learned version of the rule did not
+   help (118 against 111 users per setting). The fault is the rule for who is served, not the unknown positions.
+   Running the network's scheduling rule with the operator's link tables on the reference channels missed by 0.55 in
+   100 (harm to others 0.40), close to the reference world's own difference between two runs (0.43 and 0.32). Without
+   per-group fading the loss doubled; synthetic fading with the measured spread gave 0.75 in 100. A bank of 8
+   placements drawn from the window's counts, with channels from a library measured on the other development
+   windows, missed by 0.7 to 1.1 in 100 (harm 0.4 to 0.5), against 2.6 (harm 1.2) for the current twin.
+2. **The twin.** (a) Channels: a path-loss trend in log distance, indoor flag and user height, fitted by least squares on
+   development links; each sampled link takes a (residual, per-group fading) pair drawn from measured development
+   links in the same distance bin (0-100, 100-200, 200-300, 300-400, 400-600 and beyond 600 m) with the same indoor
+   flag. Users are drawn from the per-cell inner and outer counts as before; the indoor share and floors follow the
+   scenario. (b) Who is served: the network's own scheduling rule run over the 80-slot burst, the same rule as the
+   reference world (attach by strongest received power with the shedding offsets, proportional fairness per group,
+   a buffer of the service floor's worth, interference from the previous slot), with rate and block-error tables
+   taken once from the link abstraction (`src/twin_sched.py`). A test checks that it serves the same users as the
+   reference world's code on the same channels and draws. The operator knows its scheduler; positions and channels
+   stay unknown and sampled. The slopes of amendment 6 and the parameters of notebook 01 are not used.
+3. **Unchanged.** Banks of 16 placements per window; the upper value (9), the margin grid, the two accounts, the
+   counter-offer, the graded menu, Algorithm 2 and the marks of amendment 3.
+4. **Data.** The library comes from the 100 development windows, whose channels are regenerated from their seeds. On
+   the development windows each bank uses the library of the other half (even and odd windows), for diagnostics only;
+   nothing is tuned on them. G3 is read on 400 fresh calibration windows (seed `calibration3_7`), with the library of
+   all 100 development windows. The 400 windows of notebook 03c, read in 03c and 03d, are retired. The test windows
+   stay untouched until notebook 10.
+5. **Reading.** Notebook 03c's procedure: step on half A, every mark of amendment 3 on half B, one and two accounts,
+   exact information, 20 redraws, delta = 0.10 beside. If G3 fails, route 2 is read on the same halves. If it still
+   fails, the next design is written as a new amendment before any new calibration windows are read.
+6. **Cost and later notebooks.** A placement is now a burst on the GPU instead of a sort, so notebook 03e needs a GPU
+   runtime. If G3 passes, this twin is the twin of every later notebook, and notebook 02's readings are rerun with it.

@@ -1,0 +1,96 @@
+"""The scheduler-aware twin of amendment 7: the burst kernel against the reference world's code, the link tables'
+draws, the channel library and the stored counts."""
+import numpy as np
+import pytest
+import torch
+
+import calibrate as cb
+import config as cf
+import gate
+import twin_sched as ts
+import world_ref as wr
+import world_twin as wt
+from attribution import placement_counts
+
+
+def _tables(fail_level=0.0):
+    grid = np.round(np.arange(-15.0, 40.01, 0.1), 1)
+    qr = np.clip(0.5 + 0.18 * (grid + 5), 0.5, 5.5)
+    se = np.where(grid > -6, qr * (1 - 0.1), 0.0)
+    fail = np.full((3, grid.size), fail_level)
+    fail[:, grid < -6] = 1.0
+    return grid, se, qr, fail
+
+
+def _gains(rng, U):
+    d = rng.uniform(40, 700, size=(U, wt.J))
+    g = 10 ** (-(128.1 + 37.6 * np.log10(d / 1000) + rng.normal(0, 8, size=d.shape)) / 10)
+    fade = rng.gamma(2.5, 1 / 2.5, size=(U, wt.J, wr.R))
+    return (g[..., None] * fade / fade.mean(-1, keepdims=True)).astype(np.float32)
+
+
+@pytest.mark.parametrize("fail_level", [0.0, 0.2])
+def test_burst_serves_the_same_users_as_the_reference_code(fail_level):
+    rng = np.random.default_rng(3)
+    gain = torch.as_tensor(_gains(rng, 90))
+    idx = np.r_[wt.BASE, rng.choice(wt.C, 9, replace=False)]
+    link = ts.TableLink(*_tables(fail_level))
+    link.reseed(11)
+    a, ua = wr.simulate(gain, wt.LEVELS[idx], link, 1)[:2]
+    link.reseed(11)
+    b, ub = ts.burst(gain, wt.LEVELS[idx], link)
+    assert torch.equal(a, b)
+    assert torch.allclose(ua, ub)
+
+
+def test_table_link_draws():
+    grid, se, qr, fail = _tables(0.25)
+    link = ts.TableLink(grid, se, qr, fail)
+    link.reseed(4)
+    n = 20000
+    sinr = torch.full((n,), 10 ** (10 / 10))
+    n_re = torch.full((n,), 4 * 576, dtype=torch.int32)
+    bits = link.transmit(sinr, n_re).numpy()
+    k = int(np.floor((10 - grid[0]) / 0.1 + 1e-9))
+    vals = np.unique(bits)
+    assert vals.size == 2 and vals[0] == 0.0 and np.isclose(vals[1], qr[k] * 4 * 576, rtol=1e-5)
+    assert abs((bits == 0).mean() - 0.25) < 0.02
+    dead = link.transmit(torch.full((10,), 10 ** (-10 / 10)), torch.full((10,), 576, dtype=torch.int32))
+    assert float(dead.sum()) == 0.0
+
+
+def test_channel_library_fit_and_draw():
+    rng = np.random.default_rng(8)
+    records = []
+    for _ in range(3):
+        pos, indoor, height = ts.draw_users(rng, np.full(wt.J, 60), np.full(wt.J, 60))
+        d = ts.link_distance(pos, height)
+        loss = 15 + 40.0 * np.log10(d) + 18.0 * indoor[:, None] - 0.5 * height[:, None] + rng.normal(0, 3, d.shape)
+        fade = rng.gamma(2.5, 1 / 2.5, size=d.shape + (wr.R,))
+        fade /= fade.mean(-1, keepdims=True)
+        drop = type("D", (), {"pos": pos, "height": height, "indoor": indoor})()
+        records.append(ts.measured_links(drop, (10 ** (-loss / 10))[..., None] * fade))
+    lib = ts.ChannelLibrary.fit(records)
+    assert abs(lib.coef[0] - 40.0) < 1.0 and abs(lib.coef[1] - 18.0) < 1.0 and abs(lib.coef[2] + 0.5) < 0.1
+    pos, indoor, height = ts.draw_users(rng, np.full(wt.J, 30), np.full(wt.J, 30))
+    G = lib.draw(rng, ts.link_distance(pos, height), indoor, height)
+    assert G.shape == (pos.shape[0], wt.J, wr.R) and np.all(G > 0)
+    assert abs(float(np.mean(G / G.mean(-1, keepdims=True))) - 1.0) < 1e-3
+    s = lib.summary()
+    assert s["links"] == sum(r["d"].size for r in records)
+
+
+def test_compact_counts_round_trip_gives_the_same_reduction():
+    w = wt.draw_window(np.random.SeedSequence(5), K=4)
+    cns = [placement_counts(p) for p in w.bank]
+    z = ts.compact(cns, [p.rho for p in w.bank])
+    back = ts.expand(z)
+    s1, s2 = gate.BankStats.from_counts(cns), gate.BankStats.from_counts(back)
+    for f in ("mL", "sL", "mE", "sE", "mO", "sO", "mD", "mX1", "Nt_hat"):
+        assert np.allclose(getattr(s1, f), getattr(s2, f)), f
+    truth = placement_counts(w.truth)
+    a = cb.reduce_window(0, truth, w.bank, w.truth.rho, w.hot)
+    b = cb.reduce_window(0, truth, None, w.truth.rho, w.hot, counts=back)
+    assert a.score_two == b.score_two and a.score_one == b.score_one
+    assert np.array_equal(a.reached_two, b.reached_two) and np.array_equal(a.reached_one, b.reached_one)
+    assert np.allclose(a.attacker_two, b.attacker_two)

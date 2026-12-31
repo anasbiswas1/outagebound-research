@@ -42,3 +42,18 @@ Build notes that do not change the plan. Changes to plan v2.1 are recorded in `a
 - Notebook 03d (30 December 2026): CPU. `src/twin_correct.py` fits and applies the slopes; `calibrate.reduce_window`
   takes an optional correction hook, which also scales the one-account comparison. With every slope 1 the reduction is
   unchanged, which a test checks.
+- After notebook 03d (30 December 2026): exploratory runs outside the repository, on CPU, on the three development
+  windows stored for offline checks. (1) The fitted twin given the reference world's real received powers: loss error
+  2.6 in 100 users per setting, the same as its bank from counts; refitting its offset did not help. (2) A logistic
+  rule for who is served, on the twin's own per-user quantities: 111 against 118 users per setting. (3) The network's
+  scheduling rule with link tables on the reference channels: 1.1 in 100 with expected decoded bits (biased low by
+  0.9), 0.55 in 100 with block errors drawn, against 0.43 between two runs of the reference world. (4) The same with
+  flat channels: 6 to 9 in 100; with gamma fading of shape 2.47 (the measured spread, little correlation between
+  groups): 0.75. (5) A bank of 8 from counts with a measured library: 0.7 to 1.1 in 100, harm 0.4 to 0.5. This led to
+  amendment 7.
+- Notebook 03e (30 December 2026): GPU. `src/twin_sched.py` holds the link tables (`TableLink`, read from the link
+  abstraction once), the channel library and the burst kernel. The kernel picks, per group and cell, the eligible
+  user of highest rate over average rate with two scatter operations instead of a mask over cells, ties to the lower
+  user index; on the reference channels it serves exactly the users of `world_ref.simulate` given the same tables and
+  draws. Each window's bank counts are stored compactly (`twin_sched.compact`), and `calibrate.reduce_window` takes
+  them directly.

@@ -144,10 +144,11 @@ class CalWindow:
         return bool((self.breaks_two if account == "two" else self.breaks_one)[x])
 
 
-def reduce_window(index, truth_counts, bank, use, hot, correct=None) -> CalWindow:
+def reduce_window(index, truth_counts, bank, use, hot, correct=None, counts=None) -> CalWindow:
     """correct: optional (stats, hot) -> stats applied to the bank statistics (amendment 6); its slopes also scale the
-    one-account comparison, through `correct.scale(hot)` when the hook provides it."""
-    cns = [placement_counts(p) for p in bank]
+    one-account comparison, through `correct.scale(hot)` when the hook provides it. counts: the bank's counts when
+    they were computed already (amendment 7 stores them); bank is then ignored."""
+    cns = counts if counts is not None else [placement_counts(p) for p in bank]
     stats = BankStats.from_counts(cns)
     if correct is not None:
         stats = correct(stats, hot)

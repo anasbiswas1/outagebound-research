@@ -133,6 +133,7 @@ SEEDS = {
     "test_7": 2026123003,           # used in notebook 10 only
     "matched_7": 2026123004,        # matched control: twin windows whose truth and bank share the pilot's parameters
     "calibration2_7": 2026123006,   # fresh calibration windows for the graded menu (amendment 5)
+    "calibration3_7": 2026123007,   # fresh calibration windows for the scheduler-aware twin (amendment 7)
     "development_19": 2026123011,
     "tuning_19": 2026123012,
     "test_19": 2026123013,
