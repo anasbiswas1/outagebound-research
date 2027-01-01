@@ -235,3 +235,6 @@ Build notes that do not change the plan. Changes to plan v2.1 are recorded in `a
 - Notebook 10 (1 January 2027): Part C runs `scale_runs.py` in two processes that wait for notebook 05b's report (G5
   passed, or a go file written by hand), with 300 test windows at 19 cells and 150 at 37 cells (amendment 27); the
   amendments and design-log entries of notebook 10 are appended just before its commit.
+- Notebook 12 (1 January 2027): the paper's figures and numbers, drawn only from the committed reports and records
+  (`src/paper_figures.py`, `src/paper_numbers.py`): the explanatory figures, the result figures at 600 dpi or more with
+  no overlapping labels, and exact 95 % intervals for every share of windows the paper cites; no experiment is rerun.

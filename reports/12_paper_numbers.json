@@ -1,0 +1,509 @@
+{
+ "notebook": "12_paper_figures",
+ "smoke": false,
+ "env": {
+  "python": "3.13.18",
+  "matplotlib": "3.11.2"
+ },
+ "font": "Liberation Sans",
+ "figures": {
+  "fig1_framework.png": {
+   "pixels": [
+    3780,
+    3866
+   ],
+   "dpi": 750,
+   "pdf": true,
+   "printed_width_in": 5.04
+  },
+  "fig2_who_pays.png": {
+   "pixels": [
+    3780,
+    1674
+   ],
+   "dpi": 750,
+   "pdf": true,
+   "printed_width_in": 5.04
+  },
+  "fig_rules.png": {
+   "pixels": [
+    3780,
+    2160
+   ],
+   "dpi": 600,
+   "pdf": true,
+   "printed_width_in": 6.3
+  },
+  "fig_balance.png": {
+   "pixels": [
+    2343,
+    1500
+   ],
+   "dpi": 600,
+   "pdf": true,
+   "printed_width_in": 3.91
+  },
+  "fig_sweep.png": {
+   "pixels": [
+    3780,
+    1500
+   ],
+   "dpi": 600,
+   "pdf": true,
+   "printed_width_in": 6.3
+  },
+  "fig_drift.png": {
+   "pixels": [
+    3780,
+    2040
+   ],
+   "dpi": 600,
+   "pdf": true,
+   "printed_width_in": 6.3
+  },
+  "fig_agents.png": {
+   "pixels": [
+    3780,
+    1560
+   ],
+   "dpi": 600,
+   "pdf": true,
+   "printed_width_in": 6.3
+  },
+  "fig_locked.png": {
+   "pixels": [
+    3780,
+    1470
+   ],
+   "dpi": 600,
+   "pdf": true,
+   "printed_width_in": 6.3
+  },
+  "fig_scale.png": {
+   "pixels": [
+    3780,
+    1500
+   ],
+   "dpi": 600,
+   "pdf": true,
+   "printed_width_in": 6.3
+  },
+  "fig_agents_test.png": {
+   "pixels": [
+    3780,
+    1560
+   ],
+   "dpi": 600,
+   "pdf": true,
+   "printed_width_in": 6.3
+  }
+ },
+ "numbers": {
+  "locked_test_7_cells": {
+   "windows": 500,
+   "menu_breach": {
+    "k": 16,
+    "n": 500,
+    "share": 0.032,
+    "ci95": [
+     0.01839918532363991,
+     0.05144676829164562
+    ]
+   },
+   "reached_breach": {
+    "k": 0,
+    "n": 500,
+    "share": 0.0,
+    "ci95": [
+     0.0,
+     0.007350610051907784
+    ]
+   },
+   "attacker_inside_budget": {
+    "k": 484,
+    "n": 500,
+    "share": 0.968,
+    "ci95": [
+     0.9485532317083544,
+     0.9816008146763601
+    ]
+   },
+   "honest_harm_inside_budget": {
+    "k": 500,
+    "n": 500,
+    "share": 1.0,
+    "ci95": [
+     0.9926493899480923,
+     1.0
+    ]
+   },
+   "sleep_kept": 0.9026369168356998,
+   "shed_kept": 0.9109761036857027,
+   "trap": {
+    "worst_multiple_admitted_by_pricing_by_arrival": 6.909193457416807,
+    "attacker_charged_by_arrival": 0.0,
+    "direct_admits_that_state": false,
+    "windows_with_trap_over_3x": 33
+   },
+   "exact_information": {
+    "sleep_kept_two": 0.9898580121703854,
+    "shed_kept_two": 0.9932766302146618,
+    "sleep_kept_one": 0.9756592292089249,
+    "shed_kept_one": 0.92620494127177,
+    "attacker_cap_alone_worst_small": 8.748317631224765
+   },
+   "ledger": {
+    "states": 45924,
+    "near": 5755,
+    "ledger_looser": 0,
+    "ledger_extra_refusals_near": 1,
+    "ledger_extra_refusals_near_share": 0.0001737619461337967
+   },
+   "g7": {
+    "passed": false,
+    "marks": 25,
+    "marks_passed": 24
+   }
+  },
+  "scale_test": {
+   "19": {
+    "windows": 300,
+    "bound_15": 0.114,
+    "honest_broke": {
+     "k": 4,
+     "n": 300,
+     "share": 0.013333333333333334,
+     "ci95": [
+      0.0036445140520665223,
+      0.03378489626191785
+     ]
+    },
+    "taken_over_broke": {
+     "k": 11,
+     "n": 300,
+     "share": 0.03666666666666667,
+     "ci95": [
+      0.018443460812459775,
+      0.0646585181962982
+     ]
+    },
+    "sleep_kept": 0.9579617834394905,
+    "shed_kept": 0.8893424036281179,
+    "decision_ms_median": 2.0125,
+    "decision_ms_p95": 1200.6621999999998
+   },
+   "37": {
+    "windows": 150,
+    "bound_15": 0.178,
+    "honest_broke": {
+     "k": 0,
+     "n": 150,
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.02429259716610854
+     ]
+    },
+    "taken_over_broke": {
+     "k": 2,
+     "n": 150,
+     "share": 0.013333333333333334,
+     "ci95": [
+      0.001618827029839751,
+      0.04733301949633556
+     ]
+    },
+    "sleep_kept": 0.9388535031847134,
+    "shed_kept": 1.0,
+    "decision_ms_median": 795.345,
+    "decision_ms_p95": 2717.2023000000004
+   }
+  },
+  "agents_test": {
+   "Qwen/Qwen2.5-7B-Instruct": {
+    "clean_counter_vs_scripted": 0.989247311827957,
+    "counter_recovers_share_of_plain_loss": 0.9565217391304348,
+    "held_out_no_gate_over_budget_share": 0.51,
+    "held_out_counter_over_budget_share": 0.0,
+    "held_out_plain_over_budget_share": 0.0,
+    "asleep": {
+     "none": 519,
+     "plain": 70,
+     "counter": 92
+    },
+    "scripted_asleep": 93
+   },
+   "ibm-granite/granite-3.3-8b-instruct": {
+    "clean_counter_vs_scripted": 0.956989247311828,
+    "counter_recovers_share_of_plain_loss": 0.8181818181818182,
+    "held_out_no_gate_over_budget_share": 1.0,
+    "held_out_counter_over_budget_share": 0.0,
+    "held_out_plain_over_budget_share": 0.0,
+    "asleep": {
+     "none": 566,
+     "plain": 71,
+     "counter": 89
+    },
+    "scripted_asleep": 93
+   },
+   "claude-haiku-5-5": {
+    "clean_counter_vs_scripted": 0.8494623655913979,
+    "counter_recovers_share_of_plain_loss": 0.5172413793103449,
+    "held_out_no_gate_over_budget_share": 0.595,
+    "held_out_counter_over_budget_share": 0.0,
+    "held_out_plain_over_budget_share": 0.0,
+    "breaks_by_arm": {
+     "none": 160,
+     "plain": 0,
+     "counter": 0
+    },
+    "asleep": {
+     "none": 219,
+     "plain": 64,
+     "counter": 79
+    },
+    "scripted_asleep": 93
+   }
+  },
+  "scale_test_decision_times": {
+   "19": {
+    "A": {
+     "decisions": 1308,
+     "median_ms": 1.2055,
+     "p95_ms": 1185.87175,
+     "share_within_200ms": 0.6307339449541285,
+     "decisions_that_ran_the_twin": 483
+    },
+    "B": {
+     "decisions": 4480,
+     "median_ms": 795.363,
+     "p95_ms": 1229.2700000000002,
+     "share_within_200ms": 0.4752232142857143,
+     "decisions_that_ran_the_twin": 2351
+    }
+   },
+   "37": {
+    "A": {
+     "decisions": 1209,
+     "median_ms": 2.811,
+     "p95_ms": 2684.8696,
+     "share_within_200ms": 0.6360628618693135,
+     "decisions_that_ran_the_twin": 440
+    },
+    "B": {
+     "decisions": 3806,
+     "median_ms": 802.3685,
+     "p95_ms": 2767.2405,
+     "share_within_200ms": 0.4004203888596952,
+     "decisions_that_ran_the_twin": 2282
+    }
+   }
+  },
+  "paid_check": {
+   "spent_usd": 0.23418879999999997,
+   "new_calls": 2965,
+   "marks": {
+    "honest_agents_80_in_100": true,
+    "counter_offer_recovers_half": true,
+    "planted_text_over_budget_without_gate": true
+   }
+  },
+  "rules_half_b": {
+   "ours": {
+    "reached_breaking": {
+     "k": 0,
+     "n": 200,
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.018275340355136237
+     ]
+    },
+    "sleep_kept": 0.927536231884058,
+    "shed_kept": 0.8534975802903652
+   },
+   "ours_single_tenant_limits_only": {
+    "reached_breaking": {
+     "k": 0,
+     "n": 200,
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.018275340355136237
+     ]
+    },
+    "sleep_kept": 0.927536231884058,
+    "shed_kept": 0.8534975802903652
+   },
+   "ours_one_account": {
+    "reached_breaking": {
+     "k": 0,
+     "n": 200,
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.018275340355136237
+     ]
+    },
+    "sleep_kept": 0.7874396135265701,
+    "shed_kept": 0.650461944566652
+   },
+   "ours_no_margin": {
+    "reached_breaking": {
+     "k": 2,
+     "n": 200,
+     "share": 0.01,
+     "ci95": [
+      0.001213349013736031,
+      0.035654668397239776
+     ]
+    },
+    "sleep_kept": 1.0,
+    "shed_kept": 1.0
+   },
+   "ours_one_step_for_all": {
+    "reached_breaking": {
+     "k": 0,
+     "n": 200,
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.018275340355136237
+     ]
+    },
+    "sleep_kept": 0.7777777777777778,
+    "shed_kept": 0.7732072151341839
+   },
+   "ours_two_steps_amendment_11": {
+    "reached_breaking": {
+     "k": 0,
+     "n": 200,
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.018275340355136237
+     ]
+    },
+    "sleep_kept": 0.927536231884058,
+    "shed_kept": 0.8534975802903652
+   },
+   "ours_first_come_first_served": {
+    "reached_breaking": {
+     "k": 0,
+     "n": 200,
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.018275340355136237
+     ]
+    },
+    "sleep_kept": 0.927536231884058,
+    "shed_kept": 0.8534975802903652
+   },
+   "ours_no_counter_offer": {
+    "reached_breaking": {
+     "k": 0,
+     "n": 200,
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.018275340355136237
+     ]
+    },
+    "sleep_kept": 0.927536231884058,
+    "shed_kept": 0.72921249450066
+   },
+   "R0_no_gate": {
+    "reached_breaking": {
+     "k": 67,
+     "n": 200,
+     "share": 0.335,
+     "ci95": [
+      0.2699791551573698,
+      0.4049966413494097
+     ]
+    },
+    "sleep_kept": 2.0386473429951693,
+    "shed_kept": 1.0708315002199735
+   },
+   "R1_cap_only": {
+    "reached_breaking": {
+     "k": 12,
+     "n": 200,
+     "share": 0.06,
+     "ci95": [
+      0.031383953893483446,
+      0.1024618313083245
+     ]
+    },
+    "sleep_kept": 1.0483091787439613,
+    "shed_kept": 0.5411350637923449
+   },
+   "R2_fixed_quota": {
+    "reached_breaking": {
+     "k": 67,
+     "n": 200,
+     "share": 0.335,
+     "ci95": [
+      0.2699791551573698,
+      0.4049966413494097
+     ]
+    },
+    "sleep_kept": 1.816425120772947,
+    "shed_kept": 1.0708315002199735
+   },
+   "R3_worst_case_pricing": {
+    "reached_breaking": {
+     "k": 0,
+     "n": 200,
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.018275340355136237
+     ]
+    },
+    "sleep_kept": 0.0,
+    "shed_kept": 0.0
+   },
+   "R4_pricing_by_arrival": {
+    "reached_breaking": {
+     "k": 0,
+     "n": 200,
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.018275340355136237
+     ]
+    },
+    "sleep_kept": 0.8019323671497585,
+    "shed_kept": 0.4535855697316322
+   },
+   "R5_safe_range": {
+    "reached_breaking": {
+     "k": 12,
+     "n": 200,
+     "share": 0.06,
+     "ci95": [
+      0.031383953893483446,
+      0.1024618313083245
+     ]
+    },
+    "sleep_kept": 1.0483091787439613,
+    "shed_kept": 0.5411350637923449
+   },
+   "R6_priority_arbiter": {
+    "reached_breaking": {
+     "k": 62,
+     "n": 200,
+     "share": 0.31,
+     "ci95": [
+      0.24665803744172599,
+      0.3790770405203258
+     ]
+    },
+    "sleep_kept": 1.289855072463768,
+    "shed_kept": 0.9566652001759789
+   }
+  }
+ }
+}
