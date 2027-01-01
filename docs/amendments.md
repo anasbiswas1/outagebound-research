@@ -763,3 +763,75 @@ shows what each delta costs in saving.
    sleep saving and the shedding benefit kept against exact information; the step chosen.
 4. **Mark.** The check passes if, for every delta, the mean share of windows in which some limit-breaking setting
    passes is at most delta. Everything else is reported whatever it is.
+## Amendment 26 (notebook 05b, 1 January 2027): links the phones did not report, and the two sizes side by side
+
+Written after notebook 05 was stopped and before notebook 05b is run; no test window at 19 or 37 cells has been read.
+
+1. **What notebook 05 showed.** At 19 cells, on its 240 tuning windows, the reached setting broke a limit in truth in
+   28 windows in arm A and 29 in arm B (11.7 and 12.1 in 100, inside bound (15) of 13 in 100). Cells asleep were 547
+   against 601 under exact information (91 in 100), but users gained by shedding were 336 against 1,027 (33 in 100,
+   mark 70). The online margin rose to 9 within the first 100 windows and stayed near it, and at that margin almost no
+   shed passes. Every broken window in arm A had 9 to 13 of the 19 cells asleep; the windows that did not break had
+   1.1 on average. Gate G5 therefore fails at 19 cells whatever the 37-cell run shows, so notebook 05 was stopped at
+   05:40 on 1 January 2027, before it had stored any 37-cell window. Its 19-cell records stay in the store and
+   notebook 05b reports them as the first reading.
+2. **The cause.** A phone reports only its nine strongest cells. For every other cell the twin took the measured
+   library's level at a drawn position, and that level was often stronger than the weakest cell the phone did report.
+   When most neighbouring cells sleep, the twin then serves the moved users through these invented strong links. A
+   replay of arm A on seven of the broken tuning windows (outside the repository, recorded in the design log) found
+   the twin's worst harm to others at 0.08 to 0.34 of a budget where the truth was 1.05 to 4.4 times it. Almost every
+   user lost in truth still had a reported cell switched on (none or one per window, of 23 to 117 lost users), so
+   counting users with no reported cell left on as lost does not help.
+3. **The change.** A link that a phone did not report is given at most the level of the weakest link it did report
+   (`scale.UNREPORTED_WEAKER`). This follows from how the reports are made: a phone reports its strongest cells, so
+   every cell it leaves out was measured weaker. Nothing is tuned. In the same replay the gate then reached 9 or 10
+   cells asleep where exact information reached 10 or 11, and none of the seven windows broke a limit.
+4. **Data.** 240 fresh tuning windows per size (seeds `tuning2_19`, `tuning2_37`); notebook 05's tuning windows are
+   retired. The bank size is set by notebook 05's rule (amendment 15, item 6) on 2 development windows per size. The
+   test windows stay untouched until notebook 10.
+5. **Reading.** Gate G5 as in amendment 15, item 8, with the audit of item 7.
+6. **The two sizes side by side.** The procedure of notebook 05 is moved unchanged into `src/scale_runs.py`, so that
+   each size runs in its own process and the two run side by side on the GPU. Notebook 10 starts its Part C the same
+   way, in two processes that wait until `reports/05b_scale.json` shows gate G5 passed, and takes the bank size and
+   the start margins from that report. Notebook 10 appends its amendment and design-log entry just before its commit,
+   so that none of its files is in the repository when notebook 05b commits.
+7. **If G5 fails again.** The route of Section 9 (gates per cluster) is written as a new amendment before the test.
+8. **Bank size at 19 and 37 cells.** Notebook 05's rule chose 16 placements for a GPU that runs one size at a time. Here
+   the two sizes run side by side, and then the three parts of the locked test and the paid check share the same GPU
+   within one runtime of 24 hours. In the first 10 windows of notebook 05b at 16 placements a 19-cell window took 72 s
+   (21 s in notebook 05, alone on the GPU), and the tuning runs and Part C would not fit. The bank at 19 and 37 cells
+   therefore has 8 placements, the middle option of amendment 15, item 6, in notebook 05b and in Part C of notebook 10;
+   the timing on development windows is still reported. The run with 16 placements was stopped and its records deleted
+   before its first reading.
+
+## Amendment 29 (notebook 10, 1 January 2027): Part C starts on marks (i) and (ii) of gate G5
+
+Written while notebook 05b runs, after its 240 tuning windows at 19 cells and 110 of the 240 at 37 cells, and before
+any test window at 19 or 37 cells exists.
+
+1. **What the runs showed.** A decision that the stored bank already answers takes a few milliseconds; a decision that
+   needs new runs of the twin takes about a second on the GPU that notebook 05b shares with Parts A and D of notebook
+   10. At 37 cells more than half of the decisions, most of them requests of the taken-over tenants in arm B, need new
+   runs, so the median decision time there (about 800 ms after 110 windows) is above the 200 ms of mark (iii), while
+   marks (i) and (ii) are met so far at both sizes.
+2. **The change.** Part C of notebook 10 starts when marks (i) and (ii) of gate G5 hold at both sizes, whatever mark
+   (iii) says: a small process started in the runtime writes `store/nb10/PART_C_GO` (amendment 26, item 6) once
+   `reports/05b_scale.json` shows them. Mark (iii) is still read in notebook 05b and reported as part of G5, and it is
+   read again on the test windows as one of RQ6's marks in gate G7. If mark (i) or (ii) fails, Part C does not start
+   and the route of amendment 26, item 7 applies.
+3. **Why.** Marks (i) and (ii) say whether the gate keeps its limits and savings at these sizes, which is what the test
+   is for; mark (iii) is a cost on this hardware, and the test measures it again. The decision time is also reported
+   separately for the honest arm and for the arm with taken-over tenants.
+
+## Amendment 30 (notebook 10, 1 January 2027): a time limit for Part C
+
+Written while notebook 05b runs (120 of its 240 tuning windows at 37 cells done) and before any test window at 19 or
+37 cells exists.
+
+1. **Why.** At the pace of notebook 05b on the shared GPU, Part C at 37 cells may not finish its 150 windows before the
+   runtime's 24 hours end, and then neither notebook 10 nor the notebook that draws the paper's figures could commit.
+2. **The rule.** A size of Part C that has not finished by 22:45 on the runtime's clock (UTC) is stopped at its last
+   stored multiple of 10 windows, provided that is at least 100, and its records end there; bound (15) is read for the
+   number of windows actually run. A size with fewer than 100 stored windows is not stopped. Notebook 10 then stops at
+   its Stage 8 and is run again; it resumes every part from the store.
+3. **Reporting.** The number of windows run at each size is reported with every reading of Part C.

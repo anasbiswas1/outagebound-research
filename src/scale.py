@@ -6,7 +6,7 @@ of them whose changed cells are within NEAR_RINGS of each other (Section 7.4). T
 7-cell study on a larger wrap-around layout (`world_scale.layout`): the reference world's channels and burst
 (`world_ref`, Sionna TR 38.901 urban macro) give the truth, and the twin of amendment 10 builds the gate's bank from the
 phones' reports. At scale a phone reports its N_REPORT strongest cells; a link it does not report takes the measured
-library's level at a position drawn in the reported serving cell.
+library's level at a position drawn in the reported serving cell, capped at the weakest reported level (amendment 26).
 
 Settings are level vectors. Banks are built lazily: the burst runs only for the settings the gate looks at, for every
 placement of the bank in one call, and results are kept for the window.
@@ -29,6 +29,7 @@ import world_twin as wt
 
 NEAR_RINGS = 1                 # tenants are near when some changed cells of theirs are at most this many rings apart
 N_REPORT = 9                   # cells a phone reports: its serving cell and up to eight neighbours
+UNREPORTED_WEAKER = True       # amendment 26: a link a phone did not report is no stronger than the weakest it reported
 GROUP_MAX = 3                  # rescue groups of up to three tenants
 TOL = 1e-9
 
@@ -148,7 +149,9 @@ def build_window(i: int, seeds, n: Net, link: wr.LinkLayer, device: str, load_sc
 
 def report_gains(rng, reports: np.ndarray, library: ts.ChannelLibrary, n: Net) -> np.ndarray:
     """[U, J, R] the twin's link gains from the reports: a reported link keeps its reported level within the 1 dB
-    step; a link that is not reported takes the library's level at the drawn position; fading from the library."""
+    step; a link that is not reported takes the library's level at the drawn position, and with UNREPORTED_WEAKER
+    (amendment 26) no more than the weakest level the phone reported, since a phone reports its strongest cells;
+    fading from the library."""
     rep = np.asarray(reports, float)
     U = rep.shape[0]
     serv = np.nanargmin(rep, axis=1)
@@ -170,6 +173,8 @@ def report_gains(rng, reports: np.ndarray, library: ts.ChannelLibrary, n: Net) -
     m = G.mean(-1)
     fade = G / m[..., None]
     lib_loss = -10 * np.log10(np.maximum(m, 1e-30))
+    if UNREPORTED_WEAKER:
+        lib_loss = np.maximum(lib_loss, np.nanmax(rep, axis=1, keepdims=True))
     loss = np.where(np.isnan(rep), lib_loss, rep + rng.uniform(-0.5, 0.5, rep.shape))
     return ((10 ** (-loss / 10))[..., None] * fade).astype(np.float32)
 

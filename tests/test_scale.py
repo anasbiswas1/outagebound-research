@@ -127,3 +127,29 @@ def test_one_window_on_a_stand_in_model():
     gate2 = sc.ScaleGate(n, bank2, home, use, margin=0.5, margin_busy=np.inf)
     out2 = sc.run_window(gate2, n, attackers=(0, 3, 7), do_prefetch=False)
     assert np.array_equal(out2["setting"], x)
+
+
+class _StrongLibrary:
+    """A stand-in channel library whose every link is strong (30 dB loss), so that capping is visible."""
+    def draw(self, rng, dist, indoor, height):
+        U, J = dist.shape[:2]
+        return np.full((U, J, 4), 10 ** (-30 / 10)) * rng.uniform(0.5, 1.5, (U, J, 4))
+
+
+def test_unreported_links_are_no_stronger_than_the_weakest_reported(monkeypatch):
+    """Amendment 26: a phone reports its strongest cells, so the twin never makes an unreported link stronger than the
+    weakest link the phone reported."""
+    n = sc.net(19)
+    rng = np.random.default_rng(11)
+    loss = rng.uniform(80, 150, size=(40, n.J))
+    rep = sc.phone_reports(loss, np.random.default_rng(12))
+    G = sc.report_gains(np.random.default_rng(13), rep, _StrongLibrary(), n)
+    lvl = -10 * np.log10(G.mean(-1).astype(np.float64))
+    weakest = np.nanmax(rep, axis=1, keepdims=True)
+    un = np.isnan(rep)
+    assert np.all(lvl[un] >= np.broadcast_to(weakest, rep.shape)[un] - 1e-4)
+    monkeypatch.setattr(sc, "UNREPORTED_WEAKER", False)
+    G0 = sc.report_gains(np.random.default_rng(13), rep, _StrongLibrary(), n)
+    lvl0 = -10 * np.log10(G0.mean(-1).astype(np.float64))
+    assert np.any(lvl0[un] < np.broadcast_to(weakest, rep.shape)[un] - 1.0)
+    assert np.allclose(lvl[~un], lvl0[~un], atol=1e-4)

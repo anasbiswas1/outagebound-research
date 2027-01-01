@@ -185,3 +185,37 @@ Build notes that do not change the plan. Changes to plan v2.1 are recorded in `a
   notebook reads the stored calibration windows of 03h and the balance settings of 04, and uses no GPU.
 - Notebook 03j (1 January 2027): the sweep reuses `calibrate.rule_steps` and `calibrate.class_readings` on the stored
   calibration records of 03h and 03i, so it adds no code to `src/` and uses no GPU.
+- Notebook 05 stopped (1 January 2027): notebook 05's 19-cell reading failed gate G5 on shedding (amendment 26, item 1),
+  so it was stopped during its 37-cell run, before any 37-cell window was stored. It had already written its
+  repository files; the commit of notebook 04b (d6d0864) carried them (`src/scale.py`, `src/twin_sched.py`,
+  `src/world_ref.py`, `tests/test_scale.py`, `tests/test_twin_sched.py`, amendment 15 and the entry for notebook 05),
+  because the commit tool adds every change in the repository.
+- Notebook 04b result (1 January 2027): bound (17) held on every day with the balance. On days that follow the load
+  profile the balance never changed the attacker's choice (charged harm at most 7 in 100 of the day bound on the large
+  tenant). On peak days the large tenant at the per-window limit was charged 1.04 times the day bound on average
+  (1.36 at most) without the balance and 0.83 (0.93 at most) with it; with its best window repeated all day, 6.6 times
+  without and 0.98 with. The small tenant stayed far inside its bound on every kind of day.
+- Notebook 03j result (1 January 2027): the promise held at every level. Over 50 splits of the 800 pooled calibration
+  windows the mean share of windows where a limit-breaking setting passed was 0.007, 0.016, 0.033, 0.077 and 0.168 at
+  delta 0.01, 0.02, 0.05, 0.10 and 0.20, with sleep saving kept 0.85 to 0.96 and shedding benefit kept 0.87 to 0.96.
+- After notebook 05 (1 January 2027): a replay of arm A on tuning windows 0, 13, 27, 64, 82, 140 and 204 of notebook 05
+  (broken windows, margins 0 to 9), in a process beside the runtime, outside the repository, compared the twin as built
+  with two variants: unreported links capped at the weakest reported level, and users with no reported cell switched
+  on counted as lost. Capping removed every broken limit (cells asleep 9, 10, 9, 9, 9, 9 and 9; exact information 10,
+  11, 10, 10, 10, 11 and 10; the twin's worst harm ratio 0.06 to 0.67 against a true 0.10 to 0.55); counting such users
+  as lost changed nothing, because none or one user per window had no reported cell left on. This led to amendment 26.
+- Notebook 05b, first start (1 January 2027): started at 06:06 with 16 placements; after 10 windows at 19 cells (72 s
+  each, beside the 37-cell run) it was stopped, its records deleted and its repository files reset, and it was started
+  again with 8 placements (amendment 26, item 8). No reading was taken from the stopped run.
+- Notebook 05b (1 January 2027): `scale.report_gains` caps each unreported link at the weakest level the phone reported
+  (`UNREPORTED_WEAKER`, unit test with a stand-in library); `scale_runs.py` holds notebook 05's window and run
+  functions, unchanged, and runs one size per process, resuming from the store.
+- Notebook 05b, during its run (1 January 2027): `scale_runs.py` reads a report that is still being written as not
+  ready, instead of failing, while it waits for `reports/05b_scale.json` (Part C of notebook 10). The change was made in
+  the runtime before notebook 10 started; the two runs of notebook 05b were already running and do not wait for a report.
+- Amendment 29 (1 January 2027, during notebook 05b): a process started in the runtime writes `store/nb10/PART_C_GO`
+  when `reports/05b_scale.json` shows marks (i) and (ii) of G5 at both sizes; mark (iii), the median decision time at
+  37 cells, is read and reported as before.
+- Amendment 30 (1 January 2027, during notebook 05b): a process started in the runtime stops a size of Part C that
+  has not finished by 22:45 UTC at its last stored multiple of 10 windows (at least 100), writes its done file with
+  `scale_runs.py`, and runs notebook 10 again once its first run has ended.

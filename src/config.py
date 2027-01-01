@@ -148,9 +148,11 @@ SEEDS = {
     "development_19": 2026123011,
     "tuning_19": 2026123012,
     "test_19": 2026123013,
+    "tuning2_19": 2026123016,       # fresh tuning windows for the twin with unreported links capped (amendment 26)
     "development_37": 2026123021,
     "tuning_37": 2026123022,
     "test_37": 2026123023,
+    "tuning2_37": 2026123024,       # fresh tuning windows for the twin with unreported links capped (amendment 26)
     "time_sizing": 2026123031,
     "time_held_out": 2026123032,
     "time_held_out2": 2026123033,   # new held-out days if G4 must be tried again (amendment 14)

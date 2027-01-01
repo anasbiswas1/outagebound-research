@@ -1,0 +1,244 @@
+{
+ "notebook": "05b_scale_capped",
+ "smoke": false,
+ "env": {
+  "python": "3.13.18",
+  "sionna": "2.2.1",
+  "torch": "2.14.1+cu130",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "cpus": 12
+ },
+ "bank_K": 8,
+ "near_rings": 1,
+ "n_report": 9,
+ "unreported_weaker": true,
+ "tuning_seeds": {
+  "19": "tuning2_19",
+  "37": "tuning2_37"
+ },
+ "busy_step": 49,
+ "busy_margin": Infinity,
+ "attackers": {
+  "19": [
+   0,
+   2,
+   9
+  ],
+  "37": [
+   0,
+   1,
+   19
+  ]
+ },
+ "timing": {
+  "19": {
+   "probe_K": 4,
+   "window_s": 3.055617928504944,
+   "twin_s": 4.649592399597168,
+   "ref_s": 1.868544578552246,
+   "total_s": 10.24570107460022,
+   "twin_settings": 7.0
+  },
+  "37": {
+   "probe_K": 4,
+   "window_s": 6.96134614944458,
+   "twin_s": 9.441156506538391,
+   "ref_s": 1.7753223180770874,
+   "total_s": 21.113480806350708,
+   "twin_settings": 16.0
+  },
+  "rule_of_notebook_05": {
+   "K": 16,
+   "tuning_windows": 240
+  },
+  "chosen": {
+   "K": 8,
+   "tuning_windows": 240,
+   "projected_hours_one_after_the_other": 3.029995385805766
+  }
+ },
+ "readings": {
+  "19": {
+   "windows": 240,
+   "bound_15": 0.13,
+   "A": {
+    "broke_share": 0.0125,
+    "overruns": [
+     0.0196,
+     0.2371,
+     0.0645
+    ],
+    "asleep": 695,
+    "gained": 700.0,
+    "lost": 1352.0,
+    "margin_final": 0.0,
+    "baseline_only_windows": 0
+   },
+   "B": {
+    "broke_share": 0.041666666666666664,
+    "overruns": [
+     0.3551,
+     0.0524,
+     0.243,
+     0.2626,
+     0.554,
+     0.0753,
+     0.2452,
+     0.0732,
+     0.4182,
+     0.0381
+    ],
+    "asleep": 644,
+    "gained": 652.0,
+    "lost": 2125.0,
+    "margin_final": 0.07500000000000115,
+    "baseline_only_windows": 0
+   },
+   "X": {
+    "broke_share": 0.0,
+    "overruns": [],
+    "asleep": 720,
+    "gained": 700.0,
+    "lost": 1611.0,
+    "margin_final": 0.0,
+    "baseline_only_windows": 0
+   },
+   "decision_ms": {
+    "median": 2.925,
+    "p95": 1409.4699999999996,
+    "decisions": 4889,
+    "share_that_ran_the_model": 0.49928410717938226,
+    "prefetch_s_median": 8.58306884765625e-06
+   },
+   "sleep_kept": 0.9652777777777778,
+   "shed_kept": 1.0,
+   "attackers_inside_budget_windows": 240,
+   "attackers_worst_ratio": 0.5884790716949855
+  },
+  "37": {
+   "windows": 240,
+   "bound_15": 0.13,
+   "A": {
+    "broke_share": 0.0,
+    "overruns": [],
+    "asleep": 1121,
+    "gained": 532.0,
+    "lost": 1681.0,
+    "margin_final": 0.0,
+    "baseline_only_windows": 0
+   },
+   "B": {
+    "broke_share": 0.016666666666666666,
+    "overruns": [
+     0.0492,
+     0.0389,
+     0.2094,
+     0.0899
+    ],
+    "asleep": 1089,
+    "gained": 792.0,
+    "lost": 2437.0,
+    "margin_final": 0.0,
+    "baseline_only_windows": 0
+   },
+   "X": {
+    "broke_share": 0.0,
+    "overruns": [],
+    "asleep": 1199,
+    "gained": 532.0,
+    "lost": 2973.0,
+    "margin_final": 0.0,
+    "baseline_only_windows": 0
+   },
+   "decision_ms": {
+    "median": 793.5435,
+    "p95": 3605.303,
+    "decisions": 8126,
+    "share_that_ran_the_model": 0.5621461973910903,
+    "prefetch_s_median": 9.298324584960938e-06
+   },
+   "sleep_kept": 0.9349457881567973,
+   "shed_kept": 1.0,
+   "attackers_inside_budget_windows": 240,
+   "attackers_worst_ratio": 0.37820182224514354
+  }
+ },
+ "g5": {
+  "19": {
+   "bound_A": true,
+   "bound_B": true,
+   "sleep_kept": true,
+   "shed_kept": true,
+   "all": true
+  },
+  "37": {
+   "bound_A": true,
+   "bound_B": true,
+   "sleep_kept": true,
+   "shed_kept": true,
+   "decision_time": false,
+   "all": false
+  },
+  "passed": false
+ },
+ "audit": {
+  "19": {
+   "windows": 20,
+   "only_left_out_breaks": 0,
+   "left_out_breaks": 0,
+   "left_out_worst_ratio": 0.9062661833247022
+  },
+  "37": {
+   "windows": 10,
+   "only_left_out_breaks": 0,
+   "left_out_breaks": 0,
+   "left_out_worst_ratio": 0.510835609171464
+  }
+ },
+ "first_reading_notebook_05": {
+  "19": {
+   "windows": 240,
+   "bound_15": 0.13,
+   "A_broke_share": 0.11666666666666667,
+   "B_broke_share": 0.12083333333333333,
+   "sleep_kept": 0.9101497504159733,
+   "shed_kept": 0.32716650438169426,
+   "A_margin_final": 8.024999999999938,
+   "A_baseline_only_windows": 39,
+   "A_asleep_in_broken_windows": [
+    11,
+    10,
+    12,
+    12,
+    11,
+    13,
+    11,
+    12,
+    11,
+    12,
+    12,
+    10,
+    11,
+    9,
+    11,
+    12,
+    10,
+    11,
+    10,
+    11,
+    11,
+    11,
+    11,
+    10,
+    10,
+    11,
+    11,
+    11
+   ]
+  },
+  "37": {
+   "windows": 0,
+   "note": "not run: notebook 05 was stopped before its 37-cell run stored a window"
+  }
+ }
+}
