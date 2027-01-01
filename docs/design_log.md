@@ -183,3 +183,5 @@ Build notes that do not change the plan. Changes to plan v2.1 are recorded in `a
   balance, and the honest tenants' side of the same days. Unit tests check bound (17), that a balance changes nothing
   while every debit is under the refill, and that honest changes are dropped only when a balance is short. The
   notebook reads the stored calibration windows of 03h and the balance settings of 04, and uses no GPU.
+- Notebook 03j (1 January 2027): the sweep reuses `calibrate.rule_steps` and `calibrate.class_readings` on the stored
+  calibration records of 03h and 03i, so it adds no code to `src/` and uses no GPU.

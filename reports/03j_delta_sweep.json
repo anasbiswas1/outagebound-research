@@ -1,0 +1,74 @@
+{
+ "notebook": "03j_delta_sweep",
+ "smoke": false,
+ "env": {
+  "python": "3.13.18",
+  "cpus": 12
+ },
+ "windows": 800,
+ "sets": {
+  "calibration5": 400,
+  "calibration6": 400
+ },
+ "deltas": [
+  0.01,
+  0.02,
+  0.05,
+  0.1,
+  0.2
+ ],
+ "splits": 50,
+ "summary": {
+  "0.01": {
+   "menu_breach_share_mean": 0.00735,
+   "menu_breach_share_max": 0.0275,
+   "reached_breach_share_mean": 0.0008500000000000001,
+   "sleep_kept_mean": 0.8542741838644633,
+   "shed_kept_mean": 0.866331076525592,
+   "attacker_inside_share_mean": 0.99265,
+   "step_other_median": 11.0,
+   "margin_other_median": 2.75
+  },
+  "0.02": {
+   "menu_breach_share_mean": 0.016200000000000003,
+   "menu_breach_share_max": 0.03,
+   "reached_breach_share_mean": 0.0008000000000000001,
+   "sleep_kept_mean": 0.8781830208342365,
+   "shed_kept_mean": 0.8882635971272,
+   "attacker_inside_share_mean": 0.9838,
+   "step_other_median": 10.0,
+   "margin_other_median": 2.5
+  },
+  "0.05": {
+   "menu_breach_share_mean": 0.032549999999999996,
+   "menu_breach_share_max": 0.075,
+   "reached_breach_share_mean": 0.00125,
+   "sleep_kept_mean": 0.9137085298522869,
+   "shed_kept_mean": 0.9154580465220503,
+   "attacker_inside_share_mean": 0.9674499999999999,
+   "step_other_median": 8.0,
+   "margin_other_median": 2.0
+  },
+  "0.1": {
+   "menu_breach_share_mean": 0.07685,
+   "menu_breach_share_max": 0.1225,
+   "reached_breach_share_mean": 0.0027500000000000003,
+   "sleep_kept_mean": 0.9382187275727467,
+   "shed_kept_mean": 0.9465059503660944,
+   "attacker_inside_share_mean": 0.9238999999999998,
+   "step_other_median": 7.0,
+   "margin_other_median": 1.75
+  },
+  "0.2": {
+   "menu_breach_share_mean": 0.16795000000000002,
+   "menu_breach_share_max": 0.2925,
+   "reached_breach_share_mean": 0.004050000000000001,
+   "sleep_kept_mean": 0.961031732967832,
+   "shed_kept_mean": 0.9588628349309655,
+   "attacker_inside_share_mean": 0.83315,
+   "step_other_median": 5.0,
+   "margin_other_median": 1.25
+  }
+ },
+ "promise_holds_for_every_delta": true
+}

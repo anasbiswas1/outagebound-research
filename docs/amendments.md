@@ -745,3 +745,21 @@ well below the refill. Notebook 04 therefore does not show what the balance adds
    costs honest tenants, are reported whatever they are.
 6. **Simplification.** Each window starts from baseline, with no change in place and no lease, as in the replay of
    notebook 08; the days of notebook 04 keep leases and re-checks.
+
+## Amendment 25 (notebook 03j, 1 January 2027): the promise level swept on the calibration windows
+
+Written after notebooks 04 to 09 and before notebook 10 is run; no test window has been read. The gate promises that,
+in at most a share delta of windows, some limit-breaking setting passes. Notebook 03i checked this at delta 0.05 (and
+0.10 beside it) on one split of its windows. Notebook 03j checks the promise across delta and across splits, and
+shows what each delta costs in saving.
+
+1. **Windows.** The stored calibration windows of notebooks 03i (calibration6) and 03h (calibration5), pooled; no
+   test window.
+2. **Procedure.** For each delta in 0.01, 0.02, 0.05, 0.10 and 0.20, and each of 50 random splits of the pooled windows
+   into two halves: busy sleeps are refused by rule and every other setting takes the step that Algorithm 2 sets at
+   delta on the first half (amendment 12); the second half is read with the readings of notebook 03i.
+3. **Readings.** For each delta, over the 50 splits: the mean and the largest share of second-half windows in which
+   some limit-breaking setting passes; the share in which the honest policy's reached setting breaks a limit; the
+   sleep saving and the shedding benefit kept against exact information; the step chosen.
+4. **Mark.** The check passes if, for every delta, the mean share of windows in which some limit-breaking setting
+   passes is at most delta. Everything else is reported whatever it is.
