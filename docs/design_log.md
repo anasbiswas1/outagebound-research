@@ -219,3 +219,13 @@ Build notes that do not change the plan. Changes to plan v2.1 are recorded in `a
 - Amendment 30 (1 January 2027, during notebook 05b): a process started in the runtime stops a size of Part C that
   has not finished by 22:45 UTC at its last stored multiple of 10 windows (at least 100), writes its done file with
   `scale_runs.py`, and runs notebook 10 again once its first run has ended.
+- Notebook 11 (31 December 2026): the paid check calls the API model from the notebook, as notebooks 06, 07 and 10
+  call the open models, through the same call store, so `agents.py` is unchanged. A cost ledger on Drive counts every
+  reply's tokens and stops before the next call at 4.50 US dollars; the key is read from the runtime's environment, the
+  Colab secret or the project's Drive secrets folder, and never written to the repository.
+- Notebook 11 (1 January 2027): notebook 11 starts once Part D of notebook 10 has written `store/nb10/part_d.json`
+  and notebook 05b has committed (amendment 28), so it runs on the API while Part C of notebook 10 runs on the GPU; it
+  commits before notebook 10.
+- Notebook 11, first start (1 January 2027): the API library installed at Stage 1 refused the temperature argument
+  with a TypeError, which the probe of amendment 21's settings did not catch, and the notebook stopped before any call
+  was made; the probe now treats that error like a refusal and tries the next setting. Notebook 11 was started again.
