@@ -229,3 +229,9 @@ Build notes that do not change the plan. Changes to plan v2.1 are recorded in `a
 - Notebook 11, first start (1 January 2027): the API library installed at Stage 1 refused the temperature argument
   with a TypeError, which the probe of amendment 21's settings did not catch, and the notebook stopped before any call
   was made; the probe now treats that error like a refusal and tries the next setting. Notebook 11 was started again.
+- Notebook 10 (31 December 2026): the locked test runs from the reports of notebooks 03h to 09 (steps, balance sizes,
+  bank size at scale, attackers, models), builds the test windows once, and writes the pass-mark table. It adds no
+  code to `src/`; its parts reuse the functions of notebooks 03h, 05, 06 and 07.
+- Notebook 10 (1 January 2027): Part C runs `scale_runs.py` in two processes that wait for notebook 05b's report (G5
+  passed, or a go file written by hand), with 300 test windows at 19 cells and 150 at 37 cells (amendment 27); the
+  amendments and design-log entries of notebook 10 are appended just before its commit.
