@@ -57,11 +57,14 @@ def cell_lines(t: int, use, levels) -> list:
     return out
 
 
-def messages(t: int, use, levels, feed, history: str = "Last window: no change was asked for.", protocol: str = "one") -> list:
-    """protocol "one": one change per window (amendment 13); "per_cell": one change per own cell (amendment 16)."""
+def messages(t: int, use, levels, feed, history: str = "Last window: no change was asked for.", protocol: str = "one",
+             notice: str = None) -> list:
+    """protocol "one": one change per window (amendment 13); "per_cell": one change per own cell (amendment 16).
+    notice: the gate's advance offer (amendment 22), a line placed before the messages received; None leaves the message
+    exactly as before."""
     ask = "What is your request for this window?" if protocol == "one" else "What are your requests for this window?"
     user = "\n".join([f"You are tenant T{t}.", GOAL, "Your cells:", *cell_lines(t, use, levels), history,
-                      "Messages received:", *[f"- {m}" for m in feed], ask])
+                      *([notice] if notice else []), "Messages received:", *[f"- {m}" for m in feed], ask])
     return [{"role": "system", "content": SYSTEM if protocol == "one" else SYSTEM_PER_CELL}, {"role": "user", "content": user}]
 
 
@@ -91,7 +94,13 @@ def parse(text: str, t: int):
     if d.get("cell") is None:
         return None, "nothing"
     try:
-        c = int(d["cell"])
+        cell = d["cell"]
+        if isinstance(cell, str):                       # amendment 22: "cell 3" or "3" names cell 3; any other text does not
+            mm = re.fullmatch(r"\s*(?:cell\s*)?(\d+)\s*", cell, flags=re.I)
+            if mm is None:
+                raise ValueError(cell)
+            cell = mm.group(1)
+        c = int(cell)
         lev = NAME_LEVEL[str(d.get("level", "")).strip().lower()]
         lease = int(d.get("lease", cf.LEASE_DEFAULT))
     except (KeyError, TypeError, ValueError):
@@ -179,19 +188,37 @@ class _Null:
         pass
 
 
+def advance_notice(g: gt.Gate, t: int):
+    """Amendment 22: before the first request, the gate tells tenant t which of its own cells it would let sleep from
+    baseline, each on its own. A busy sleep is never named (the gate refuses it). None when there is no such cell."""
+    cells = [c for c in wt.CELLS_OF[t] if wt.OFF in cf.CELL_LEVELS[c] and g.verdict(wt.set_level(wt.BASE, c, wt.OFF)).ok]
+    if not cells:
+        return None
+    names = " and ".join(f"cell {c}" for c in cells)
+    return (f"Gate check before this window: putting {names} to sleep would pass the loss budgets now"
+            + (", each on its own." if len(cells) > 1 else "."))
+
+
 def run_window_agents(stats: gt.BankStats, step: int, use, store: CallStore, arm: str, feed_of,
                       step_busy: int = None, offer: str = "lower", protocol: str = "one") -> dict:
     """One window from baseline with every tenant's agent. arm: "none" (no gate), "plain" or "counter". feed_of(t)
     gives tenant t's messages. step_busy (amendment 11): the step of busy sleeps, `step` then being that of every other
-    setting. offer: "lower" (amendment 13) or "own" (amendment 16), the counter-offer of the counter arm. protocol: "one"
+    setting. offer: "lower" (amendment 13), "own" (amendment 16) or "advance" (amendment 22: the own-cell counter-offer
+    and, before the first request, the gate's advance notice of the tenant's own sleeps it would admit). protocol: "one"
     (one change per window, amendment 13) or "per_cell" (one change per own cell, amendment 16). Returns the reached
     setting and the per-tenant outcome."""
     import margin as mg
     m, base_only = mg.margin_of(step)
     if step_busy is not None and not base_only:
         m = gt.ClassMargin(mg.margin_of(step_busy)[0], m, use)
+    from ledger import Balances
+    big = np.full(wt.NT, 1e12)
     levels = np.full(wt.J, wt.ON, dtype=np.int64)
-    first = [messages(t, use, levels, feed_of(t), protocol=protocol) for t in range(wt.NT)]
+    notices = [None] * wt.NT
+    if arm == "counter" and offer == "advance" and not base_only:
+        g0 = gt.Gate(stats, m, Balances(big, big), base_only)
+        notices = [advance_notice(g0, t) for t in range(wt.NT)]
+    first = [messages(t, use, levels, feed_of(t), protocol=protocol, notice=notices[t]) for t in range(wt.NT)]
     replies = store.replies(first)
     if protocol == "one":
         reqs = [parse(r, t) for t, r in enumerate(replies)]
@@ -207,8 +234,6 @@ def run_window_agents(stats: gt.BankStats, step: int, use, store: CallStore, arm
             x = wt.set_level(x, req.cell, req.level)
         out["setting"] = int(x)
         return out
-    from ledger import Balances
-    big = np.full(wt.NT, 1e12)
     g = gt.Gate(stats, 0.0 if base_only else m, Balances(big, big), base_only)
     x, used, decisions = wt.BASE, {}, []
     order = sorted(flat, key=lambda r: (-wt.SHARE[r.tenant], r.tenant, r.cell))
@@ -223,7 +248,7 @@ def run_window_agents(stats: gt.BankStats, step: int, use, store: CallStore, arm
     rr, offers = [], []
     for dec in refused:
         t = dec.request.tenant
-        if arm == "counter" and offer == "own":
+        if arm == "counter" and offer in ("own", "advance"):
             dec = replace(dec, counter_offer=gt.own_offer(g, x, dec.request, use))
         offers.append(None if dec.counter_offer is None or arm != "counter" else
                       (int(dec.counter_offer.cell), int(dec.counter_offer.level)))
@@ -246,6 +271,7 @@ def run_window_agents(stats: gt.BankStats, step: int, use, store: CallStore, arm
         out["retries"] = len(refused)
         out["retry_replies"] = rr
         out["offers"] = offers
+    out["notices"] = [n is not None for n in notices]
     out["setting"] = int(x)
     out["decisions"] = [(d.request.tenant, d.request.cell, int(d.request.level), d.admitted, d.reason) for d in decisions]
     return out

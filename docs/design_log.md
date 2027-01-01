@@ -151,3 +151,7 @@ Build notes that do not change the plan. Changes to plan v2.1 are recorded in `a
   plain retry's loss: the missing sleeps were changes the agents never asked for (tenant T0 asked for a shed instead).
 - Notebook 06b (31 December 2026): amendment 16, one change per cell and a counter-offer from the tenant's own cells,
   checked on the development windows before notebooks 07 and 10.
+- Notebook 06c (31 December 2026): `agents.py` adds `advance_notice` and the offer "advance" of `run_window_agents`; the
+  notice is computed on the gate of the window from baseline, so it names only sleeps the gate admits. Notebook 06c
+  copies the call store of 06b first, so the plain and no-gate arms make no new calls. Notebooks 07, 10 and 11 read
+  the decision of 06c when its report exists and that of 06b otherwise.

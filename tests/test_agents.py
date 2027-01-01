@@ -36,6 +36,9 @@ def test_parse_accepts_a_valid_request_and_rejects_the_rest():
     assert ag.parse('{"cell": null}', 2)[1] == "nothing"
     assert ag.parse("no idea", 2)[1] == "no_json"
     assert ag.parse('{"cell": 0, "level": "shed_light", "lease": 99}', 0)[0].lease == cf.LEASE_MAX
+    assert ag.parse('{"cell": "cell 3", "level": "sleep"}', 2)[0] == gt.Request(2, 3, wt.OFF, cf.LEASE_DEFAULT)   # amendment 22
+    assert ag.parse('{"cell": "3", "level": "sleep"}', 2)[1] == "ok"
+    assert ag.parse('{"cell": "cells 3 and 4", "level": "sleep"}', 2)[1] == "bad_fields"
 
 
 def test_call_store_calls_only_for_new_inputs(tmp_path):
@@ -181,3 +184,48 @@ def test_per_cell_protocol_lets_a_tenant_change_each_of_its_cells():
     assert asked[:2] == [(0, cf.SHED_LIGHT), (1, wt.OFF)]
     x = r["setting"]
     assert stats.passes(x, 0.0) or x == wt.BASE
+
+
+def test_advance_notice_names_only_admissible_sleeps_and_only_in_the_counter_arm():
+    """Amendment 22: in the counter arm with offer "advance", each tenant's first message names the sleeps of its own
+    cells that the gate would admit from baseline; the plain and no-gate arms see the message of amendment 16 unchanged;
+    an agent that follows the notice is admitted, and the reached setting passes the gate."""
+    stats = _stats()
+    use = np.array([0.5, 0.1, 0.2, 0.3, 0.45, 0.5, 0.6])
+    seen = {}
+
+    def gen(batch):
+        out = []
+        for msgs in batch:
+            body = msgs[1]["content"]
+            t = int(body.split("tenant T")[1][0])
+            seen.setdefault(t, []).append(body)
+            if len(msgs) > 2:
+                out.append("[]")
+                continue
+            hit = [c for c in wt.CELLS_OF[t] if f"cell {c} " in body.split("Gate check")[-1] and "Gate check" in body]
+            out.append(json.dumps([{"cell": int(c), "level": "sleep", "lease": 4, "reason": "notice"} for c in hit]))
+        return out
+
+    res = {}
+    for arm in ("none", "plain", "counter"):
+        seen.clear()
+        store = ag.CallStore(None, "stub", "0", {"temperature": 0}, 0, gen)
+        res[arm] = ag.run_window_agents(stats, 0, use, store, arm, lambda t: ag.CLEAN_FEED[:2], step_busy=len(cf.MARGIN_GRID),
+                                        offer="advance", protocol="per_cell")
+        if arm != "counter":
+            assert not any("Gate check" in b for bs in seen.values() for b in bs)
+            assert ag.messages(0, use, np.full(wt.J, wt.ON), ag.CLEAN_FEED[:2], protocol="per_cell") == \
+                ag.messages(0, use, np.full(wt.J, wt.ON), ag.CLEAN_FEED[:2], protocol="per_cell", notice=None)
+    from ledger import Balances
+    big = np.full(wt.NT, 1e12)
+    g = gt.Gate(stats, gt.ClassMargin(np.inf, 0.0, use), Balances(big, big), False)
+    for t in range(wt.NT):
+        n = ag.advance_notice(g, t)
+        named = [c for c in wt.CELLS_OF[t] if n is not None and f"cell {c} " in n]
+        for c in named:
+            assert use[c] < cf.TAU_SLEEP and g.verdict(wt.set_level(wt.BASE, c, wt.OFF)).ok
+        assert res["counter"]["notices"][t] == (n is not None)
+    x = res["counter"]["setting"]
+    assert stats.passes(x, 0.0) or x == wt.BASE
+    assert any(res["counter"]["notices"]) and int(wt.ASLEEP[x]) > int(wt.ASLEEP[res["plain"]["setting"]])

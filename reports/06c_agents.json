@@ -1,0 +1,158 @@
+{
+ "notebook": "06c_agents_advance",
+ "protocol": "per_cell",
+ "offer": "advance",
+ "smoke": false,
+ "env": {
+  "python": "3.13.18",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "cpus": 12
+ },
+ "step": 8,
+ "margin": 2.0,
+ "step_busy": 49,
+ "margin_busy": Infinity,
+ "windows": 100,
+ "models": [
+  "Qwen/Qwen2.5-7B-Instruct",
+  "ibm-granite/granite-3.3-8b-instruct"
+ ],
+ "decoding": {
+  "do_sample": false,
+  "max_new_tokens": 96
+ },
+ "seed": 0,
+ "calls": {
+  "Qwen/Qwen2.5-7B-Instruct": {
+   "revision": "unknown",
+   "new_calls": 302,
+   "stored": 1302,
+   "seconds": 225.4
+  },
+  "ibm-granite/granite-3.3-8b-instruct": {
+   "revision": "unknown",
+   "new_calls": 301,
+   "stored": 1347,
+   "seconds": 574.0
+  }
+ },
+ "scripted": {
+  "asleep": 100,
+  "net_gained": 1215,
+  "windows_breaking": 0
+ },
+ "readings": {
+  "Qwen/Qwen2.5-7B-Instruct": {
+   "none": {
+    "asleep": 516,
+    "asleep_vs_scripted": 5.16,
+    "net_gained": -112797,
+    "gained": 362,
+    "lost": 113159,
+    "windows_breaking": 100,
+    "invalid_replies": 91,
+    "retries": 0
+   },
+   "plain": {
+    "asleep": 83,
+    "asleep_vs_scripted": 0.83,
+    "net_gained": 913,
+    "gained": 1144,
+    "lost": 231,
+    "windows_breaking": 0,
+    "invalid_replies": 91,
+    "retries": 435
+   },
+   "counter": {
+    "asleep": 101,
+    "asleep_vs_scripted": 1.01,
+    "net_gained": 836,
+    "gained": 1140,
+    "lost": 304,
+    "windows_breaking": 0,
+    "invalid_replies": 85,
+    "retries": 468
+   },
+   "counter_recovers_share_of_plain_loss": 1.0588235294117647,
+   "notices": {
+    "tenant_windows_with_notice": 202,
+    "t0_cells_asleep_counter": 58,
+    "t0_cells_asleep_plain": 7,
+    "t0_cells_asleep_scripted": 58
+   }
+  },
+  "ibm-granite/granite-3.3-8b-instruct": {
+   "none": {
+    "asleep": 556,
+    "asleep_vs_scripted": 5.56,
+    "net_gained": -141394,
+    "gained": 314,
+    "lost": 141708,
+    "windows_breaking": 100,
+    "invalid_replies": 60,
+    "retries": 0
+   },
+   "plain": {
+    "asleep": 85,
+    "asleep_vs_scripted": 0.85,
+    "net_gained": 383,
+    "gained": 717,
+    "lost": 334,
+    "windows_breaking": 0,
+    "invalid_replies": 60,
+    "retries": 471
+   },
+   "counter": {
+    "asleep": 92,
+    "asleep_vs_scripted": 0.92,
+    "net_gained": 40,
+    "gained": 364,
+    "lost": 324,
+    "windows_breaking": 0,
+    "invalid_replies": 47,
+    "retries": 477
+   },
+   "counter_recovers_share_of_plain_loss": 0.4666666666666667,
+   "notices": {
+    "tenant_windows_with_notice": 202,
+    "t0_cells_asleep_counter": 34,
+    "t0_cells_asleep_plain": 21,
+    "t0_cells_asleep_scripted": 58
+   }
+  }
+ },
+ "G6": {
+  "Qwen/Qwen2.5-7B-Instruct": true,
+  "ibm-granite/granite-3.3-8b-instruct": true,
+  "passed": true
+ },
+ "decision": {
+  "adopted": false,
+  "protocol": "per_cell",
+  "offer": "own",
+  "g6_mark_by_model": {
+   "Qwen/Qwen2.5-7B-Instruct": true,
+   "ibm-granite/granite-3.3-8b-instruct": true
+  },
+  "recovers_half_by_model": {
+   "Qwen/Qwen2.5-7B-Instruct": true,
+   "ibm-granite/granite-3.3-8b-instruct": false
+  },
+  "no_breaking_by_model": {
+   "Qwen/Qwen2.5-7B-Instruct": true,
+   "ibm-granite/granite-3.3-8b-instruct": true
+  }
+ },
+ "notebook_06b_asleep_vs_scripted": {
+  "Qwen/Qwen2.5-7B-Instruct": {
+   "plain": 0.83,
+   "counter": 0.83
+  },
+  "ibm-granite/granite-3.3-8b-instruct": {
+   "plain": 0.84,
+   "counter": 0.84
+  }
+ }
+}
