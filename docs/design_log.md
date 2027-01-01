@@ -159,3 +159,8 @@ Build notes that do not change the plan. Changes to plan v2.1 are recorded in `a
   reading tenant's busiest cell, and builds the feeds (one planted and one clean message per agent). Notebook 07 runs
   the visible families through the agents of notebook 06 on 150 calibration windows. The offline check runs a stub
   model that follows any text naming one of its cells.
+- Notebook 06d (1 January 2027): `agents.py` adds `cut_list`, which `parse_all` calls when a reply holds a list with no
+  closing bracket, and the offer "follow" of `run_window_agents` with `follow_cells` and `follow_text`; the follow-up
+  comes after every refusal and its retry have been decided, and each follow-up request is checked from the setting
+  reached so far. Notebook 06d copies the call store of 06c first. Notebooks 07, 10 and 11 read the decision of 06d
+  when its report exists, then that of 06c, then that of 06b.

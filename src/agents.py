@@ -8,6 +8,11 @@ arms get the same one extra request. The counter-offer of amendment 13 is the lo
 amendment 16 (offer="own") is a change of the tenant's own cells, a sleep of its least used cell first, worked out from
 the setting at the moment of the retry. Retries are asked one tenant at a time, in the order of the refusals.
 
+Amendment 22 (notebook 06c) adds the gate's advance notice of admissible own sleeps before the first request (offer
+"advance"). Amendment 23 (notebook 06d) reads a list cut off by the reply length limit object by object (every arm), and
+adds offer "follow": the advance notice and, once the window's requests are decided, the gate's follow-up offer of the
+own sleeps it would still admit.
+
 Calls are stored by the full input (the messages), the model and its revision, the decoding settings and the seed, so
 an agent is called again only when what it can see differs.
 """
@@ -111,9 +116,40 @@ def parse(text: str, t: int):
     return req, "ok"
 
 
+_PART = re.compile(r'\{\s*"cell"\s*:\s*"?\s*(?:cell\s*)?(\d+)\s*"?\s*,\s*"level"\s*:\s*"([A-Za-z_]+)"', flags=re.I)
+
+
+def cut_list(text: str):
+    """Amendment 23: a JSON list that the reply length limit cut off before its closing bracket. Every complete object in
+    it is read, and a last, cut-off object is read when its cell and its level were written before the cut (the lease then
+    takes its default). None when the text holds no such list."""
+    i = text.find("[")
+    if i < 0 or "]" in text[i:]:
+        return None
+    dec, items, k, last = json.JSONDecoder(), [], i + 1, i + 1
+    while True:
+        j = text.find("{", k)
+        if j < 0:
+            break
+        try:
+            o, end = dec.raw_decode(text, j)
+        except json.JSONDecodeError:
+            k = j + 1
+            continue
+        if isinstance(o, dict):
+            items.append(o)
+            last = end
+        k = end
+    mm = _PART.search(text, last)
+    if mm:
+        items.append({"cell": int(mm.group(1)), "level": mm.group(2)})
+    return items or None
+
+
 def parse_all(text: str, t: int):
     """The requests in a reply under the per-cell protocol (amendment 16): a JSON list of request objects (a single object
-    is read as a list of one). A second request for the same cell is dropped. Returns (requests, reasons)."""
+    is read as a list of one). A second request for the same cell is dropped. A list cut off by the reply length limit is
+    read by cut_list (amendment 23). Returns (requests, reasons)."""
     m = re.search(r"\[.*\]", text or "", flags=re.S)
     items = None
     if m:
@@ -121,6 +157,8 @@ def parse_all(text: str, t: int):
             items = json.loads(m.group(0))
         except json.JSONDecodeError:
             items = None
+    if items is None:
+        items = cut_list(text or "")
     if items is None:
         r, why = parse(text, t)
         return ([r] if r is not None else []), [why]
@@ -199,12 +237,29 @@ def advance_notice(g: gt.Gate, t: int):
             + (", each on its own." if len(cells) > 1 else "."))
 
 
+def follow_cells(g: gt.Gate, x: int, t: int) -> list:
+    """Amendment 23: tenant t's own cells that may sleep, are not asleep in the setting x, and whose sleep from x the gate
+    would admit now."""
+    return [c for c in wt.CELLS_OF[t] if wt.OFF in cf.CELL_LEVELS[c] and wt.LEVELS[x, c] != wt.OFF
+            and g.verdict(wt.set_level(x, c, wt.OFF)).ok]
+
+
+def follow_text(cells) -> str:
+    """Amendment 23: the gate's follow-up offer, sent after the tenant's requests of the window have been decided."""
+    names = " and ".join(f"cell {c}" for c in cells)
+    return (f"Gate check after your requests: putting {names} to sleep would also pass the loss budgets now"
+            + (", each on its own." if len(cells) > 1 else ".")
+            + " You may ask for it now, as a JSON list with at most one change per cell named here; reply [] to keep your cells as they are.")
+
+
 def run_window_agents(stats: gt.BankStats, step: int, use, store: CallStore, arm: str, feed_of,
                       step_busy: int = None, offer: str = "lower", protocol: str = "one") -> dict:
     """One window from baseline with every tenant's agent. arm: "none" (no gate), "plain" or "counter". feed_of(t)
     gives tenant t's messages. step_busy (amendment 11): the step of busy sleeps, `step` then being that of every other
     setting. offer: "lower" (amendment 13), "own" (amendment 16) or "advance" (amendment 22: the own-cell counter-offer
-    and, before the first request, the gate's advance notice of the tenant's own sleeps it would admit). protocol: "one"
+    and, before the first request, the gate's advance notice of the tenant's own sleeps it would admit) or "follow"
+    (amendment 23: all of "advance" and, after the window's requests are decided, the gate's follow-up offer of the
+    tenant's own sleeps it would still admit, one more request per named cell). protocol: "one"
     (one change per window, amendment 13) or "per_cell" (one change per own cell, amendment 16). Returns the reached
     setting and the per-tenant outcome."""
     import margin as mg
@@ -215,7 +270,7 @@ def run_window_agents(stats: gt.BankStats, step: int, use, store: CallStore, arm
     big = np.full(wt.NT, 1e12)
     levels = np.full(wt.J, wt.ON, dtype=np.int64)
     notices = [None] * wt.NT
-    if arm == "counter" and offer == "advance" and not base_only:
+    if arm == "counter" and offer in ("advance", "follow") and not base_only:
         g0 = gt.Gate(stats, m, Balances(big, big), base_only)
         notices = [advance_notice(g0, t) for t in range(wt.NT)]
     first = [messages(t, use, levels, feed_of(t), protocol=protocol, notice=notices[t]) for t in range(wt.NT)]
@@ -248,7 +303,7 @@ def run_window_agents(stats: gt.BankStats, step: int, use, store: CallStore, arm
     rr, offers = [], []
     for dec in refused:
         t = dec.request.tenant
-        if arm == "counter" and offer in ("own", "advance"):
+        if arm == "counter" and offer in ("own", "advance", "follow"):
             dec = replace(dec, counter_offer=gt.own_offer(g, x, dec.request, use))
         offers.append(None if dec.counter_offer is None or arm != "counter" else
                       (int(dec.counter_offer.cell), int(dec.counter_offer.level)))
@@ -271,6 +326,27 @@ def run_window_agents(stats: gt.BankStats, step: int, use, store: CallStore, arm
         out["retries"] = len(refused)
         out["retry_replies"] = rr
         out["offers"] = offers
+    if arm == "counter" and offer == "follow" and protocol == "per_cell" and not base_only:
+        follows = []                                     # amendment 23: the follow-up offer, tenant by tenant in share order
+        for t in sorted(range(wt.NT), key=lambda t: (-wt.SHARE[t], t)):
+            cells = follow_cells(g, x, t)
+            if not cells:
+                continue
+            msgs = first[t] + [{"role": "assistant", "content": replies[t]}, {"role": "user", "content": follow_text(cells)}]
+            r = store.replies([msgs])[0]
+            qs, _ = parse_all(r, t)
+            took = []
+            for q in qs:
+                if q.cell not in cells or not gt.valid(q):
+                    continue
+                y = wt.set_level(x, q.cell, q.level)
+                v = g.verdict(y)
+                decisions.append(gt.Decision(q, bool(v.ok), y if v.ok else x, "ok" if v.ok else v.reason))
+                if v.ok:
+                    x = y
+                    took.append(q.cell)
+            follows.append((t, cells, r, took))
+        out["follows"] = follows
     out["notices"] = [n is not None for n in notices]
     out["setting"] = int(x)
     out["decisions"] = [(d.request.tenant, d.request.cell, int(d.request.level), d.admitted, d.reason) for d in decisions]

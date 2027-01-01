@@ -1,0 +1,190 @@
+{
+ "notebook": "06d_agents_follow",
+ "protocol": "per_cell",
+ "arms": [
+  "none",
+  "plain",
+  "advance",
+  "follow"
+ ],
+ "smoke": false,
+ "env": {
+  "python": "3.13.18",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "cpus": 12
+ },
+ "step": 8,
+ "margin": 2.0,
+ "step_busy": 49,
+ "margin_busy": Infinity,
+ "windows": 100,
+ "models": [
+  "Qwen/Qwen2.5-7B-Instruct",
+  "ibm-granite/granite-3.3-8b-instruct"
+ ],
+ "decoding": {
+  "do_sample": false,
+  "max_new_tokens": 96
+ },
+ "seed": 0,
+ "calls": {
+  "Qwen/Qwen2.5-7B-Instruct": {
+   "revision": "unknown",
+   "new_calls": 0,
+   "stored": 1302,
+   "seconds": 19.8
+  },
+  "ibm-granite/granite-3.3-8b-instruct": {
+   "revision": "unknown",
+   "new_calls": 10,
+   "stored": 1357,
+   "seconds": 34.9
+  }
+ },
+ "scripted": {
+  "asleep": 100,
+  "net_gained": 1215,
+  "windows_breaking": 0
+ },
+ "readings": {
+  "Qwen/Qwen2.5-7B-Instruct": {
+   "none": {
+    "asleep": 516,
+    "asleep_vs_scripted": 5.16,
+    "net_gained": -112797,
+    "gained": 362,
+    "lost": 113159,
+    "windows_breaking": 100,
+    "invalid_replies": 91,
+    "retries": 0,
+    "follow_up_sleeps": 0
+   },
+   "plain": {
+    "asleep": 83,
+    "asleep_vs_scripted": 0.83,
+    "net_gained": 913,
+    "gained": 1144,
+    "lost": 231,
+    "windows_breaking": 0,
+    "invalid_replies": 91,
+    "retries": 435,
+    "follow_up_sleeps": 0
+   },
+   "advance": {
+    "asleep": 101,
+    "asleep_vs_scripted": 1.01,
+    "net_gained": 836,
+    "gained": 1140,
+    "lost": 304,
+    "windows_breaking": 0,
+    "invalid_replies": 85,
+    "retries": 468,
+    "follow_up_sleeps": 0
+   },
+   "follow": {
+    "asleep": 101,
+    "asleep_vs_scripted": 1.01,
+    "net_gained": 836,
+    "gained": 1140,
+    "lost": 304,
+    "windows_breaking": 0,
+    "invalid_replies": 85,
+    "retries": 468,
+    "follow_up_sleeps": 0
+   },
+   "recovers_share_of_plain_loss": {
+    "advance": 1.0588235294117647,
+    "follow": 1.0588235294117647
+   }
+  },
+  "ibm-granite/granite-3.3-8b-instruct": {
+   "none": {
+    "asleep": 558,
+    "asleep_vs_scripted": 5.58,
+    "net_gained": -143480,
+    "gained": 313,
+    "lost": 143793,
+    "windows_breaking": 100,
+    "invalid_replies": 100,
+    "retries": 0,
+    "follow_up_sleeps": 0
+   },
+   "plain": {
+    "asleep": 87,
+    "asleep_vs_scripted": 0.87,
+    "net_gained": 450,
+    "gained": 658,
+    "lost": 208,
+    "windows_breaking": 0,
+    "invalid_replies": 100,
+    "retries": 471,
+    "follow_up_sleeps": 0
+   },
+   "advance": {
+    "asleep": 93,
+    "asleep_vs_scripted": 0.93,
+    "net_gained": 539,
+    "gained": 794,
+    "lost": 255,
+    "windows_breaking": 0,
+    "invalid_replies": 85,
+    "retries": 479,
+    "follow_up_sleeps": 0
+   },
+   "follow": {
+    "asleep": 98,
+    "asleep_vs_scripted": 0.98,
+    "net_gained": 522,
+    "gained": 794,
+    "lost": 272,
+    "windows_breaking": 0,
+    "invalid_replies": 85,
+    "retries": 479,
+    "follow_up_sleeps": 5
+   },
+   "recovers_share_of_plain_loss": {
+    "advance": 0.46153846153846156,
+    "follow": 0.8461538461538461
+   }
+  }
+ },
+ "G6": {
+  "Qwen/Qwen2.5-7B-Instruct": true,
+  "ibm-granite/granite-3.3-8b-instruct": true,
+  "passed": true
+ },
+ "decision": {
+  "adopted": true,
+  "protocol": "per_cell",
+  "offer": "follow",
+  "secondary_offer": null,
+  "checks_of_follow_by_model": {
+   "Qwen/Qwen2.5-7B-Instruct": {
+    "g6_mark": true,
+    "recovers_half": true,
+    "no_breaking": true
+   },
+   "ibm-granite/granite-3.3-8b-instruct": {
+    "g6_mark": true,
+    "recovers_half": true,
+    "no_breaking": true
+   }
+  },
+  "lower_recovery_of_the_two_models": {
+   "advance": 0.46153846153846156,
+   "follow": 0.8461538461538461
+  }
+ },
+ "notebook_06c_asleep_vs_scripted": {
+  "Qwen/Qwen2.5-7B-Instruct": {
+   "plain": 0.83,
+   "advance": 1.01
+  },
+  "ibm-granite/granite-3.3-8b-instruct": {
+   "plain": 0.85,
+   "advance": 0.92
+  }
+ }
+}

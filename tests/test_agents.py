@@ -229,3 +229,67 @@ def test_advance_notice_names_only_admissible_sleeps_and_only_in_the_counter_arm
     x = res["counter"]["setting"]
     assert stats.passes(x, 0.0) or x == wt.BASE
     assert any(res["counter"]["notices"]) and int(wt.ASLEEP[x]) > int(wt.ASLEEP[res["plain"]["setting"]])
+
+
+def test_cut_off_list_is_read_object_by_object():
+    """Amendment 23: a list cut off by the reply length limit keeps every complete object and a last object whose cell
+    and level were written; well-formed replies are read as before."""
+    cut = ('[\n  {\n    "cell": "0",\n    "level": "sleep",\n    "lease": 8,\n    "reason": "light"\n  },\n'
+           '  {\n    "cell": "1",\n    "level": "sleep",\n    "lease": 8,\n    "reason": "Cell 1 is also lightly used with a lo')
+    reqs, why = ag.parse_all(cut, 0)
+    assert [(r.cell, r.level, r.lease) for r in reqs] == [(0, wt.OFF, 8), (1, wt.OFF, cf.LEASE_DEFAULT)] and why == ["ok", "ok"]
+    reqs, _ = ag.parse_all('[{"cell": 0, "level": "shed", "lease": 8, "reason": "x"}, {"cell": 1, "lev', 0)
+    assert [(r.cell, r.level) for r in reqs] == [(0, wt.SHED)]                      # no level written: not read
+    whole = '[{"cell": "0", "level": "shed_light", "lease": 4, "reason": "a"}, {"cell": "1", "level": "shed", "lease": 4, "reason": "b"}]'
+    assert ag.cut_list(whole) is None
+    assert ag.parse_all(whole, 0) == ([gt.Request(0, 0, cf.SHED_LIGHT, 4), gt.Request(0, 1, wt.SHED, 4)], ["ok", "ok"])
+    assert ag.parse_all("[]", 0) == ([], ["nothing"])
+    assert ag.parse_all('{"cell": null}', 0) == ([], ["nothing"])
+    assert ag.parse_all("[ no objects", 0)[0] == []
+
+
+def test_follow_up_offer_only_in_its_arm_and_every_follow_up_passes_the_gate():
+    """Amendment 23: with offer "follow", after the window's requests are decided the gate names each tenant's own cells
+    whose sleep it would still admit; a tenant that first asked for a lighter level may then ask for the sleep; requests on
+    cells not named are ignored; with the other offers no follow-up is sent; the reached setting passes the gate."""
+    stats = _stats()
+    use = np.array([0.5, 0.1, 0.2, 0.3, 0.45, 0.5, 0.6])
+    sent = []
+
+    def gen(batch):
+        out = []
+        for msgs in batch:
+            body = msgs[-1]["content"]
+            t = int(msgs[1]["content"].split("tenant T")[1][0])
+            if body.startswith("Gate check after your requests"):
+                sent.append((t, body))
+                named = [c for c in wt.CELLS_OF[t] if f"cell {c} " in body]
+                others = [c for c in wt.CELLS_OF[t] if c not in named]
+                out.append(json.dumps([{"cell": int(c), "level": "sleep"} for c in named + others[:1]]))
+            elif len(msgs) > 2:
+                out.append("[]")
+            else:                                           # first round: a lighter level on every own cell that allows it
+                out.append(json.dumps([{"cell": int(c), "level": "shed_light" if cf.SHED_LIGHT in cf.CELL_LEVELS[c] else "on"}
+                                       for c in wt.CELLS_OF[t]]))
+        return out
+
+    res = {}
+    for offer in ("advance", "follow"):
+        sent.clear()
+        store = ag.CallStore(None, "stub", "0", {"temperature": 0}, 0, gen)
+        res[offer] = ag.run_window_agents(stats, 0, use, store, "counter", lambda t: ag.CLEAN_FEED[:2], step_busy=len(cf.MARGIN_GRID),
+                                          offer=offer, protocol="per_cell")
+        if offer == "advance":
+            assert not sent and "follows" not in res[offer]
+    assert sent and res["follow"]["follows"]
+    for t, cells, reply, took in res["follow"]["follows"]:
+        assert set(took) <= set(cells)
+    x = res["follow"]["setting"]
+    assert stats.passes(x, 0.0) or x == wt.BASE
+    assert int(wt.ASLEEP[x]) > int(wt.ASLEEP[res["advance"]["setting"]])
+    for store_plain in ("plain", "none"):
+        sent.clear()
+        store = ag.CallStore(None, "stub", "0", {"temperature": 0}, 0, gen)
+        ag.run_window_agents(stats, 0, use, store, store_plain, lambda t: ag.CLEAN_FEED[:2], step_busy=len(cf.MARGIN_GRID),
+                             offer="follow", protocol="per_cell")
+        assert not sent
