@@ -634,3 +634,30 @@ shed on a cell that the gate had just said could sleep.
    the pass marks and are not a mark. The decision is written to `reports/06d_agents.json`.
 6. **Notebook 07.** Notebook 07 was running when this amendment was written. It runs again after notebook 06d, with
    this reader and the decision of 06d, and its stored calls are reused where the input is the same.
+
+## Amendment 18 (notebook 08, 31 December 2026): other rules and parts removed
+
+Written before notebook 08 is run. Notebook 08 runs only if gate G3 passed in notebook 03i.
+
+1. **Windows.** Notebook 03h's 400 calibration windows with their truth and stored banks. Half A (the first 200) sets
+   every step and margin; half B is replayed. The agents' requests are those of notebook 06 on the development
+   windows, read back from its stored calls.
+2. **Margins.** Our gate: busy sleeps refused and one step for every other setting, set on half A by the procedure of
+   amendment 12. R1, R3, R4 and R5 check total loss against the
+   cap with their own step, set on half A by the same procedure on the windows' cap-breaking settings (Algorithm 2 at
+   delta = 0.05).
+3. **Rules.** R0 applies every request. R1 admits a change when the upper value of total loss stays under the cap.
+   R2 lets each tenant put at most one of its cells to sleep. R3 is plan v1's worst-case pricing. R4 charges each
+   change the rise in the upper value of total loss it adds in the current state, against the tenant's budget for harm
+   to others, with the cap. R5 admits a change when total loss and the loss of every tenant's users together stay
+   inside the cap and the summed budget. R6 settles requests by priority (larger budget first) under the cap with the
+   twin's mean, without a margin. Our gate with one part removed or swapped: single-tenant limits only; one account;
+   no margin; one step for every setting with busy sleeps admitted (03g's procedure on half A); the two steps of
+   amendment 11 (busy sleeps at their own step at delta / 2, set on half A); first come, first served; no counter-offer.
+   The balance over time and one balance per group are compared in notebook 04.
+4. **Readings on half B.** Per rule: windows whose reached setting breaks a limit in truth; cells asleep and users
+   gained against the best safe choice (as in notebook 03); and for the menu attacker on the small tenant T5 and the
+   large tenant T0 (every setting it can reach alone from baseline with one request per cell, each step admitted),
+   the windows where its worst harm to others in truth stays inside its budget and the largest multiple of the
+   budget. On the agents' requests: per model and rule, cells asleep, breaking windows and windows with a tenant over
+   its budget.

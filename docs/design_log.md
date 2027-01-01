@@ -164,3 +164,7 @@ Build notes that do not change the plan. Changes to plan v2.1 are recorded in `a
   comes after every refusal and its retry have been decided, and each follow-up request is checked from the setting
   reached so far. Notebook 06d copies the call store of 06c first. Notebooks 07, 10 and 11 read the decision of 06d
   when its report exists, then that of 06c, then that of 06b.
+- Notebook 08 (31 December 2026): `rules.py` adds R2, R4 to R6 as sequential admission tests on a window's frozen bank,
+  the need of our gate with groups of more than one tenant left out, the cap's need, a run of Algorithm 1 for any need
+  with a margin per setting (equal to the gate's own run with two steps, unit test), and the settings a tenant can
+  reach alone from baseline. The replay reads the steps of notebook 03h from its report and its stored windows.

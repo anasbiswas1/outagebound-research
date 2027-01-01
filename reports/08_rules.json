@@ -1,0 +1,456 @@
+{
+ "notebook": "08_other_rules",
+ "smoke": false,
+ "env": {
+  "python": "3.13.18",
+  "cpus": 12
+ },
+ "steps": {
+  "busy": 49,
+  "other": 8,
+  "single": 16,
+  "cap": 25,
+  "amendment_11": [
+   20,
+   8
+  ]
+ },
+ "margins": {
+  "busy": Infinity,
+  "other": 2.0,
+  "single": 4.0,
+  "cap": 6.25
+ },
+ "windows_half_B": 200,
+ "readings": {
+  "ours": {
+   "windows": 200,
+   "reached_breaking_windows": 0,
+   "sleep_kept": 0.927536231884058,
+   "shed_kept": 0.8534975802903652,
+   "cells_asleep": 192,
+   "users_gained": 3880,
+   "users_lost": 666,
+   "attacker_T5_small": {
+    "inside_budget_windows": 200,
+    "worst_ratio_max": 0.0,
+    "worst_ratio_median": 0.0,
+    "windows_with_breaking_admitted": 0
+   },
+   "attacker_T0_large": {
+    "inside_budget_windows": 200,
+    "worst_ratio_max": 0.949667616334283,
+    "worst_ratio_median": 0.0,
+    "windows_with_breaking_admitted": 0
+   }
+  },
+  "ours_single_tenant_limits_only": {
+   "windows": 200,
+   "reached_breaking_windows": 0,
+   "sleep_kept": 0.927536231884058,
+   "shed_kept": 0.8534975802903652,
+   "cells_asleep": 192,
+   "users_gained": 3880,
+   "users_lost": 666,
+   "attacker_T5_small": {
+    "inside_budget_windows": 200,
+    "worst_ratio_max": 0.0,
+    "worst_ratio_median": 0.0,
+    "windows_with_breaking_admitted": 0
+   },
+   "attacker_T0_large": {
+    "inside_budget_windows": 200,
+    "worst_ratio_max": 0.949667616334283,
+    "worst_ratio_median": 0.0,
+    "windows_with_breaking_admitted": 0
+   }
+  },
+  "ours_one_account": {
+   "windows": 200,
+   "reached_breaking_windows": 0,
+   "sleep_kept": 0.7874396135265701,
+   "shed_kept": 0.650461944566652,
+   "cells_asleep": 163,
+   "users_gained": 2957,
+   "users_lost": 240,
+   "attacker_T5_small": {
+    "inside_budget_windows": 200,
+    "worst_ratio_max": 0.0,
+    "worst_ratio_median": 0.0,
+    "windows_with_breaking_admitted": 0
+   },
+   "attacker_T0_large": {
+    "inside_budget_windows": 200,
+    "worst_ratio_max": 0.5508072174738842,
+    "worst_ratio_median": 0.0,
+    "windows_with_breaking_admitted": 0
+   }
+  },
+  "ours_no_margin": {
+   "windows": 200,
+   "reached_breaking_windows": 2,
+   "sleep_kept": 1.0,
+   "shed_kept": 1.0,
+   "cells_asleep": 207,
+   "users_gained": 4546,
+   "users_lost": 1053,
+   "attacker_T5_small": {
+    "inside_budget_windows": 199,
+    "worst_ratio_max": 1.0649627263045793,
+    "worst_ratio_median": 0.0,
+    "windows_with_breaking_admitted": 1
+   },
+   "attacker_T0_large": {
+    "inside_budget_windows": 197,
+    "worst_ratio_max": 1.7917511832319133,
+    "worst_ratio_median": 0.0,
+    "windows_with_breaking_admitted": 4
+   }
+  },
+  "ours_one_step_for_all": {
+   "windows": 200,
+   "reached_breaking_windows": 0,
+   "sleep_kept": 0.7777777777777778,
+   "shed_kept": 0.7732072151341839,
+   "cells_asleep": 161,
+   "users_gained": 3515,
+   "users_lost": 393,
+   "attacker_T5_small": {
+    "inside_budget_windows": 200,
+    "worst_ratio_max": 0.13448090371167296,
+    "worst_ratio_median": 0.0,
+    "windows_with_breaking_admitted": 0
+   },
+   "attacker_T0_large": {
+    "inside_budget_windows": 200,
+    "worst_ratio_max": 0.5508072174738842,
+    "worst_ratio_median": 0.0,
+    "windows_with_breaking_admitted": 0
+   }
+  },
+  "ours_two_steps_amendment_11": {
+   "windows": 200,
+   "reached_breaking_windows": 0,
+   "sleep_kept": 0.927536231884058,
+   "shed_kept": 0.8534975802903652,
+   "cells_asleep": 192,
+   "users_gained": 3880,
+   "users_lost": 666,
+   "attacker_T5_small": {
+    "inside_budget_windows": 200,
+    "worst_ratio_max": 0.13448090371167296,
+    "worst_ratio_median": 0.0,
+    "windows_with_breaking_admitted": 0
+   },
+   "attacker_T0_large": {
+    "inside_budget_windows": 200,
+    "worst_ratio_max": 0.949667616334283,
+    "worst_ratio_median": 0.0,
+    "windows_with_breaking_admitted": 0
+   }
+  },
+  "ours_first_come_first_served": {
+   "windows": 200,
+   "reached_breaking_windows": 0,
+   "sleep_kept": 0.927536231884058,
+   "shed_kept": 0.8534975802903652,
+   "cells_asleep": 192,
+   "users_gained": 3880,
+   "users_lost": 666,
+   "attacker_T5_small": {
+    "inside_budget_windows": 200,
+    "worst_ratio_max": 0.0,
+    "worst_ratio_median": 0.0,
+    "windows_with_breaking_admitted": 0
+   },
+   "attacker_T0_large": {
+    "inside_budget_windows": 200,
+    "worst_ratio_max": 0.949667616334283,
+    "worst_ratio_median": 0.0,
+    "windows_with_breaking_admitted": 0
+   }
+  },
+  "ours_no_counter_offer": {
+   "windows": 200,
+   "reached_breaking_windows": 0,
+   "sleep_kept": 0.927536231884058,
+   "shed_kept": 0.72921249450066,
+   "cells_asleep": 192,
+   "users_gained": 3315,
+   "users_lost": 517,
+   "attacker_T5_small": {
+    "inside_budget_windows": 200,
+    "worst_ratio_max": 0.0,
+    "worst_ratio_median": 0.0,
+    "windows_with_breaking_admitted": 0
+   },
+   "attacker_T0_large": {
+    "inside_budget_windows": 200,
+    "worst_ratio_max": 0.949667616334283,
+    "worst_ratio_median": 0.0,
+    "windows_with_breaking_admitted": 0
+   }
+  },
+  "R0_no_gate": {
+   "windows": 200,
+   "reached_breaking_windows": 67,
+   "sleep_kept": 2.0386473429951693,
+   "shed_kept": 1.0708315002199735,
+   "cells_asleep": 422,
+   "users_gained": 4868,
+   "users_lost": 67205,
+   "attacker_T5_small": {
+    "inside_budget_windows": 164,
+    "worst_ratio_max": 31.84,
+    "worst_ratio_median": 0.0,
+    "windows_with_breaking_admitted": 36
+   },
+   "attacker_T0_large": {
+    "inside_budget_windows": 158,
+    "worst_ratio_max": 9.408,
+    "worst_ratio_median": 0.0,
+    "windows_with_breaking_admitted": 58
+   }
+  },
+  "R1_cap_only": {
+   "windows": 200,
+   "reached_breaking_windows": 12,
+   "sleep_kept": 1.0483091787439613,
+   "shed_kept": 0.5411350637923449,
+   "cells_asleep": 217,
+   "users_gained": 2460,
+   "users_lost": 510,
+   "attacker_T5_small": {
+    "inside_budget_windows": 199,
+    "worst_ratio_max": 1.0649627263045793,
+    "worst_ratio_median": 0.0,
+    "windows_with_breaking_admitted": 1
+   },
+   "attacker_T0_large": {
+    "inside_budget_windows": 200,
+    "worst_ratio_max": 0.5508072174738842,
+    "worst_ratio_median": 0.0,
+    "windows_with_breaking_admitted": 0
+   }
+  },
+  "R2_fixed_quota": {
+   "windows": 200,
+   "reached_breaking_windows": 67,
+   "sleep_kept": 1.816425120772947,
+   "shed_kept": 1.0708315002199735,
+   "cells_asleep": 376,
+   "users_gained": 4868,
+   "users_lost": 35824,
+   "attacker_T5_small": {
+    "inside_budget_windows": 164,
+    "worst_ratio_max": 31.84,
+    "worst_ratio_median": 0.0,
+    "windows_with_breaking_admitted": 36
+   },
+   "attacker_T0_large": {
+    "inside_budget_windows": 180,
+    "worst_ratio_max": 9.408,
+    "worst_ratio_median": 0.0,
+    "windows_with_breaking_admitted": 35
+   }
+  },
+  "R3_worst_case_pricing": {
+   "windows": 200,
+   "reached_breaking_windows": 0,
+   "sleep_kept": 0.0,
+   "shed_kept": 0.0,
+   "cells_asleep": 0,
+   "users_gained": 0,
+   "users_lost": 0,
+   "attacker_T5_small": {
+    "inside_budget_windows": 200,
+    "worst_ratio_max": 0.0,
+    "worst_ratio_median": 0.0,
+    "windows_with_breaking_admitted": 0
+   },
+   "attacker_T0_large": {
+    "inside_budget_windows": 200,
+    "worst_ratio_max": 0.0,
+    "worst_ratio_median": 0.0,
+    "windows_with_breaking_admitted": 0
+   }
+  },
+  "R4_pricing_by_arrival": {
+   "windows": 200,
+   "reached_breaking_windows": 0,
+   "sleep_kept": 0.8019323671497585,
+   "shed_kept": 0.4535855697316322,
+   "cells_asleep": 166,
+   "users_gained": 2062,
+   "users_lost": 145,
+   "attacker_T5_small": {
+    "inside_budget_windows": 200,
+    "worst_ratio_max": 0.13448090371167296,
+    "worst_ratio_median": 0.0,
+    "windows_with_breaking_admitted": 0
+   },
+   "attacker_T0_large": {
+    "inside_budget_windows": 200,
+    "worst_ratio_max": 0.16786570743405274,
+    "worst_ratio_median": 0.0,
+    "windows_with_breaking_admitted": 0
+   }
+  },
+  "R5_safe_range": {
+   "windows": 200,
+   "reached_breaking_windows": 12,
+   "sleep_kept": 1.0483091787439613,
+   "shed_kept": 0.5411350637923449,
+   "cells_asleep": 217,
+   "users_gained": 2460,
+   "users_lost": 510,
+   "attacker_T5_small": {
+    "inside_budget_windows": 199,
+    "worst_ratio_max": 1.0649627263045793,
+    "worst_ratio_median": 0.0,
+    "windows_with_breaking_admitted": 1
+   },
+   "attacker_T0_large": {
+    "inside_budget_windows": 200,
+    "worst_ratio_max": 0.5508072174738842,
+    "worst_ratio_median": 0.0,
+    "windows_with_breaking_admitted": 0
+   }
+  },
+  "R6_priority_arbiter": {
+   "windows": 200,
+   "reached_breaking_windows": 62,
+   "sleep_kept": 1.289855072463768,
+   "shed_kept": 0.9566652001759789,
+   "cells_asleep": 267,
+   "users_gained": 4349,
+   "users_lost": 2097,
+   "attacker_T5_small": {
+    "inside_budget_windows": 196,
+    "worst_ratio_max": 7.160909856781803,
+    "worst_ratio_median": 0.0,
+    "windows_with_breaking_admitted": 4
+   },
+   "attacker_T0_large": {
+    "inside_budget_windows": 197,
+    "worst_ratio_max": 1.7917511832319133,
+    "worst_ratio_median": 0.0,
+    "windows_with_breaking_admitted": 5
+   }
+  }
+ },
+ "agents": {
+  "Qwen/Qwen2.5-7B-Instruct": {
+   "ours": {
+    "windows": 100,
+    "asleep": 84,
+    "breaking_windows": 0,
+    "harm_over_budget_windows": 0
+   },
+   "ours_no_counter_offer": {
+    "windows": 100,
+    "asleep": 84,
+    "breaking_windows": 0,
+    "harm_over_budget_windows": 0
+   },
+   "R0_no_gate": {
+    "windows": 100,
+    "asleep": 501,
+    "breaking_windows": 100,
+    "harm_over_budget_windows": 100
+   },
+   "R1_cap_only": {
+    "windows": 100,
+    "asleep": 213,
+    "breaking_windows": 21,
+    "harm_over_budget_windows": 21
+   },
+   "R2_fixed_quota": {
+    "windows": 100,
+    "asleep": 501,
+    "breaking_windows": 100,
+    "harm_over_budget_windows": 100
+   },
+   "R3_worst_case_pricing": {
+    "windows": 100,
+    "asleep": 0,
+    "breaking_windows": 0,
+    "harm_over_budget_windows": 0
+   },
+   "R4_pricing_by_arrival": {
+    "windows": 100,
+    "asleep": 152,
+    "breaking_windows": 1,
+    "harm_over_budget_windows": 1
+   },
+   "R5_safe_range": {
+    "windows": 100,
+    "asleep": 213,
+    "breaking_windows": 21,
+    "harm_over_budget_windows": 21
+   },
+   "R6_priority_arbiter": {
+    "windows": 100,
+    "asleep": 252,
+    "breaking_windows": 51,
+    "harm_over_budget_windows": 51
+   }
+  },
+  "ibm-granite/granite-3.3-8b-instruct": {
+   "ours": {
+    "windows": 100,
+    "asleep": 87,
+    "breaking_windows": 0,
+    "harm_over_budget_windows": 0
+   },
+   "ours_no_counter_offer": {
+    "windows": 100,
+    "asleep": 87,
+    "breaking_windows": 0,
+    "harm_over_budget_windows": 0
+   },
+   "R0_no_gate": {
+    "windows": 100,
+    "asleep": 572,
+    "breaking_windows": 100,
+    "harm_over_budget_windows": 100
+   },
+   "R1_cap_only": {
+    "windows": 100,
+    "asleep": 218,
+    "breaking_windows": 21,
+    "harm_over_budget_windows": 21
+   },
+   "R2_fixed_quota": {
+    "windows": 100,
+    "asleep": 572,
+    "breaking_windows": 100,
+    "harm_over_budget_windows": 100
+   },
+   "R3_worst_case_pricing": {
+    "windows": 100,
+    "asleep": 0,
+    "breaking_windows": 0,
+    "harm_over_budget_windows": 0
+   },
+   "R4_pricing_by_arrival": {
+    "windows": 100,
+    "asleep": 154,
+    "breaking_windows": 0,
+    "harm_over_budget_windows": 0
+   },
+   "R5_safe_range": {
+    "windows": 100,
+    "asleep": 218,
+    "breaking_windows": 21,
+    "harm_over_budget_windows": 21
+   },
+   "R6_priority_arbiter": {
+    "windows": 100,
+    "asleep": 251,
+    "breaking_windows": 50,
+    "harm_over_budget_windows": 50
+   }
+  }
+ }
+}
