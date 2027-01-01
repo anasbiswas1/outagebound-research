@@ -661,3 +661,21 @@ Written before notebook 08 is run. Notebook 08 runs only if gate G3 passed in no
    the windows where its worst harm to others in truth stays inside its budget and the largest multiple of the
    budget. On the agents' requests: per model and rule, cells asleep, breaking windows and windows with a tenant over
    its budget.
+
+## Amendment 19 (notebook 09, 31 December 2026): model drift
+
+Written before notebook 09 is run. Notebook 09 runs only if gate G3 passed in notebook 03i.
+
+1. **Drifts (attacker E8).** The reference world moves in two ways the phones' reports do not show: every user needs
+   1.3 times the data within the burst (demand), or the receiver noise figure rises by 3 dB (noise). The channels and
+   so the reports are those of the undrifted draw; the twin keeps its fitted tables.
+2. **Days.** Per drift, 4 days of 96 windows following the daily profile as in notebook 04 (seed `drift`, days 1 to 4
+   for demand and 5 to 8 for noise), with the drift from the first window of day 3.
+3. **Arms.** The gate at the steps frozen in notebook 03i; the online margin of equation (14) for every setting other
+   than a busy sleep, which stays refused (eta 0.5, ceiling 9.1, start 0); and the online margin with the small tenant T5 taken over
+   (E5). Balances are left out, so the readings are those of the margins.
+4. **Readings.** Per drift and arm: the share of windows whose reached setting broke a limit in truth before and after
+   the onset; for the online arms, whether the share after the onset is inside bound (15) for its 192 windows
+   (0.05 + 9.6 / 96 = 0.15); cells asleep before and after; and the alarm, a cumulative sum on the broken-limit
+   indicator (S = max(0, S + e - 0.1), raised at S >= 3): false alarms before the onset and the delay to the first
+   alarm after it.

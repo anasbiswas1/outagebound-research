@@ -168,3 +168,6 @@ Build notes that do not change the plan. Changes to plan v2.1 are recorded in `a
   the need of our gate with groups of more than one tenant left out, the cap's need, a run of Algorithm 1 for any need
   with a margin per setting (equal to the gate's own run with two steps, unit test), and the settings a tenant can
   reach alone from baseline. The replay reads the steps of notebook 03h from its report and its stored windows.
+- Notebook 09 (31 December 2026): `drift.py` runs the reference world with more data per user or a higher noise
+  figure, raised only inside the reference world's own runs (unit test), and holds the alarm's cumulative sum. The
+  day loop is that of notebook 04 with the drift switched on at the onset.
