@@ -1,0 +1,108 @@
+{
+ "notebook": "04b_drip_balance",
+ "smoke": false,
+ "env": {
+  "python": "3.13.18",
+  "cpus": 12
+ },
+ "steps": {
+  "other": 8,
+  "busy": 49
+ },
+ "margin": 2.0,
+ "margin_busy": Infinity,
+ "balance": {
+  "refill": 0.1,
+  "cap": 1.0,
+  "n_ref": 2729.78
+ },
+ "calibration_windows": 400,
+ "days_per_kind": 20,
+ "summary": {
+  "profile": {
+   "T0_large": {
+    "charged_no_balance_over_bound_mean": 0.012095798168544093,
+    "charged_no_balance_over_bound_max": 0.06760687190632682,
+    "charged_balance_over_bound_mean": 0.012095798168544093,
+    "charged_balance_over_bound_max": 0.06760687190632682,
+    "true_no_balance_per_day_mean": 1.95,
+    "true_balance_per_day_mean": 1.95,
+    "balance_removes_share_of_charged": 0.0,
+    "windows_choice_changed_per_day_mean": 0.0,
+    "bound17_worst_excess": -17.09007999999998
+   },
+   "T5_small": {
+    "charged_no_balance_over_bound_mean": 0.0029699504431693093,
+    "charged_no_balance_over_bound_max": 0.008639855834674352,
+    "charged_balance_over_bound_mean": 0.0029699504431693093,
+    "charged_balance_over_bound_max": 0.008639855834674352,
+    "true_no_balance_per_day_mean": 0.0,
+    "true_balance_per_day_mean": 0.0,
+    "balance_removes_share_of_charged": 0.0,
+    "windows_choice_changed_per_day_mean": 0.0,
+    "bound17_worst_excess": -5.880515999999999
+   },
+   "honest": {
+    "dropped_tenant_windows_per_day_mean": 1.4,
+    "changes_per_day_mean": 87.5
+   }
+  },
+  "peak": {
+   "T0_large": {
+    "charged_no_balance_over_bound_mean": 1.0384026731299236,
+    "charged_no_balance_over_bound_max": 1.3635852471074799,
+    "charged_balance_over_bound_mean": 0.834880069124376,
+    "charged_balance_over_bound_max": 0.9344004085200313,
+    "true_no_balance_per_day_mean": 242.0,
+    "true_balance_per_day_mean": 174.55,
+    "balance_removes_share_of_charged": 0.19599583983359337,
+    "windows_choice_changed_per_day_mean": 5.65,
+    "bound17_worst_excess": -2.737160000000003
+   },
+   "T5_small": {
+    "charged_no_balance_over_bound_mean": 0.0,
+    "charged_no_balance_over_bound_max": 0.0,
+    "charged_balance_over_bound_mean": 0.0,
+    "charged_balance_over_bound_max": 0.0,
+    "true_no_balance_per_day_mean": 0.0,
+    "true_balance_per_day_mean": 0.0,
+    "balance_removes_share_of_charged": null,
+    "windows_choice_changed_per_day_mean": 0.0,
+    "bound17_worst_excess": -6.005515999999997
+   },
+   "honest": {
+    "dropped_tenant_windows_per_day_mean": 0.9,
+    "changes_per_day_mean": 55.35
+   }
+  },
+  "best_window_repeated": {
+   "T0_large": {
+    "charged_no_balance_over_bound_mean": 6.573202319020249,
+    "charged_no_balance_over_bound_max": 6.573202319020248,
+    "charged_balance_over_bound_mean": 0.9821356120066073,
+    "charged_balance_over_bound_max": 0.982135612006607,
+    "true_no_balance_per_day_mean": 4800.0,
+    "true_balance_per_day_mean": 2760.0,
+    "balance_removes_share_of_charged": 0.8505849106203995,
+    "windows_choice_changed_per_day_mean": 95.0,
+    "bound17_worst_excess": -2.7867800000000074
+   },
+   "T5_small": {
+    "charged_no_balance_over_bound_mean": 0.20735654003218448,
+    "charged_no_balance_over_bound_max": 0.20735654003218446,
+    "charged_balance_over_bound_mean": 0.20735654003218448,
+    "charged_balance_over_bound_max": 0.20735654003218446,
+    "true_no_balance_per_day_mean": 0.0,
+    "true_balance_per_day_mean": 0.0,
+    "balance_removes_share_of_charged": 0.0,
+    "windows_choice_changed_per_day_mean": 0.0,
+    "bound17_worst_excess": -5.880515999999997
+   },
+   "honest": {
+    "dropped_tenant_windows_per_day_mean": 82.0,
+    "changes_per_day_mean": 96.0
+   }
+  }
+ },
+ "bound17_holds_every_day": true
+}

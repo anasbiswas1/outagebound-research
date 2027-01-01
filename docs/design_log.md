@@ -171,3 +171,15 @@ Build notes that do not change the plan. Changes to plan v2.1 are recorded in `a
 - Notebook 09 (31 December 2026): `drift.py` runs the reference world with more data per user or a higher noise
   figure, raised only inside the reference world's own runs (unit test), and holds the alarm's cumulative sum. The
   day loop is that of notebook 04 with the drift switched on at the onset.
+- Notebook 05 (31 December 2026): `scale.py` runs the gate at 19 and 37 cells (amendment 15). Settings are level
+  vectors; `near_groups` lists the changed tenants alone and the pairs and triples with adjacent changes; `counts`
+  counts harm to others, the own account and lost users over those groups and equals the 7-cell kernel when every group
+  is listed (unit test on random served tables). `world_ref` and `twin_sched` take the larger layouts (the reference
+  world's results at 7 cells are unchanged, checked bit for bit), and the bank burst can pick each cell's user by a
+  scatter maximum, whose cost does not grow with the number of cells (identical choices to the masked maximum, unit
+  test). `LazyServed` keeps who is served under each setting the gate has looked at; at the window's start the gate
+  prefetches the settings the honest requests would reach.
+- Notebook 04b (1 January 2027): `drip.py` gives the attacker's options in one window, its choice with and without a
+  balance, and the honest tenants' side of the same days. Unit tests check bound (17), that a balance changes nothing
+  while every debit is under the refill, and that honest changes are dropped only when a balance is short. The
+  notebook reads the stored calibration windows of 03h and the balance settings of 04, and uses no GPU.

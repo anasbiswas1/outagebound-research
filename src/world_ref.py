@@ -58,16 +58,18 @@ class Drop:
     cell: np.ndarray       # [U] cell whose area the user was drawn in (telemetry)
 
 
-def place_users(rng, n_in, n_out) -> Drop:
+def place_users(rng, n_in, n_out, cells=None) -> Drop:
     """Users drawn evenly in the inner and outer half of each cell's area, as the telemetry counts say. Indoor users
-    stand on a floor of a building with 4 to 8 floors (TR 38.901, Table 7.4.3-1)."""
+    stand on a floor of a building with 4 to 8 floors (TR 38.901, Table 7.4.3-1). cells: [J, 2] positions (the 7-cell
+    layout by default; notebook 05 passes the 19- and 37-cell layouts)."""
+    cells = wt.CELLS if cells is None else np.asarray(cells)
     pos, cell = [], []
-    for c in range(wt.J):
+    for c in range(cells.shape[0]):
         if n_in[c]:
-            pos.append(wt.CELLS[c] + wt._sample_inner(rng, int(n_in[c])))
+            pos.append(cells[c] + wt._sample_inner(rng, int(n_in[c])))
             cell += [c] * int(n_in[c])
         if n_out[c]:
-            pos.append(wt.CELLS[c] + wt._sample_outer(rng, int(n_out[c])))
+            pos.append(cells[c] + wt._sample_outer(rng, int(n_out[c])))
             cell += [c] * int(n_out[c])
     pos = np.vstack(pos) if pos else np.empty((0, 2))
     U = pos.shape[0]
@@ -78,9 +80,11 @@ def place_users(rng, n_in, n_out) -> Drop:
     return Drop(pos=pos, height=height, indoor=indoor, cell=np.array(cell, dtype=np.int64))
 
 
-def virtual_bs(pos: np.ndarray) -> np.ndarray:
-    """[7, U, 2] the nearest wrap-around image of each cell for each user."""
-    img = wt.CELLS[:, None, :] + wt.IMAGES[None, :, :]                         # [7, 9, 2]
+def virtual_bs(pos: np.ndarray, cells=None, images=None) -> np.ndarray:
+    """[J, U, 2] the nearest wrap-around image of each cell for each user."""
+    cells = wt.CELLS if cells is None else np.asarray(cells)
+    images = wt.IMAGES if images is None else np.asarray(images)
+    img = cells[:, None, :] + images[None, :, :]                               # [J, 9, 2]
     d = np.sqrt(((pos[None, :, None, :] - img[:, None, :, :]) ** 2).sum(-1))   # [7, U, 9]
     k = d.argmin(-1)                                                          # [7, U]
     return np.take_along_axis(img[:, None, :, :].repeat(pos.shape[0], 1), k[:, :, None, None].repeat(2, -1), axis=2)[:, :, 0, :]
@@ -115,7 +119,7 @@ def _channel_model(device):
     return _CHANNEL[device]
 
 
-def channel_gains(drop: Drop, seed: int, device: str) -> torch.Tensor:
+def channel_gains(drop: Drop, seed: int, device: str, cells=None, images=None) -> torch.Tensor:
     """[U, 7, R] power gain of every user-cell link on every resource-block group (path loss, shadowing, indoor loss
     and fading included), the mean over the group's resource blocks. Users are processed in chunks because the
     library correlates large-scale fading across all users of a call."""
@@ -127,18 +131,20 @@ def channel_gains(drop: Drop, seed: int, device: str) -> torch.Tensor:
     ch = _channel_model(device)
     U = drop.pos.shape[0]
     freqs = (torch.arange(REF["n_prb"], dtype=torch.float32, device=device) - (REF["n_prb"] - 1) / 2) * 12 * REF["scs"]
-    vb = virtual_bs(drop.pos)
-    bs_loc = torch.tensor(np.c_[wt.CELLS, np.full(wt.J, REF["bs_height"])][None], dtype=torch.float32, device=device)
-    out = torch.empty((U, wt.J, R), dtype=torch.float32, device=device)
+    cells = wt.CELLS if cells is None else np.asarray(cells)
+    J = cells.shape[0]
+    vb = virtual_bs(drop.pos, cells, images)
+    bs_loc = torch.tensor(np.c_[cells, np.full(J, REF["bs_height"])][None], dtype=torch.float32, device=device)
+    out = torch.empty((U, J, R), dtype=torch.float32, device=device)
     step = REF["chunk"]
     for a0 in range(0, U, step):
         sl = slice(a0, min(U, a0 + step))
         n = sl.stop - sl.start
         ut_loc = torch.tensor(np.c_[drop.pos[sl], drop.height[sl]][None], dtype=torch.float32, device=device)
-        virt = torch.tensor(np.concatenate([vb[:, sl, :], np.full((wt.J, n, 1), REF["bs_height"])], -1)[None],
+        virt = torch.tensor(np.concatenate([vb[:, sl, :], np.full((J, n, 1), REF["bs_height"])], -1)[None],
                             dtype=torch.float32, device=device)
         z_ut = torch.zeros((1, n, 3), device=device)
-        z_bs = torch.zeros((1, wt.J, 3), device=device)
+        z_bs = torch.zeros((1, J, 3), device=device)
         ch.reset_topology()                                                    # chunks differ in size
         ch.set_topology(ut_loc, bs_loc, z_ut, z_bs, z_ut, torch.tensor(drop.indoor[sl][None], device=device),
                         los="random", bs_virtual_loc=virt)
@@ -204,7 +210,7 @@ def attach(gain: torch.Tensor, lv: torch.Tensor):
     has = serv >= 0
     g_serv = gain[torch.arange(U, device=dev)[None, :].expand(S, U), serv.clamp_min(0)]   # [S, U, R]
     sig = P * g_serv
-    total = torch.einsum("scr,ucr->sur", on[:, :, None].expand(S, wt.J, R).to(torch.float32) * P, gain)
+    total = torch.einsum("scr,ucr->sur", on[:, :, None].expand(S, gain.shape[1], R).to(torch.float32) * P, gain)
     sinr = sig / (N0 + (total - sig * has[:, :, None]).clamp_min(0))
     return serv, 10 * torch.log10(sinr.mean(-1).clamp_min(1e-12)), g_serv
 
@@ -217,7 +223,7 @@ def simulate(gain: torch.Tensor, levels: np.ndarray, link: LinkLayer, seed: int,
     dev = gain.device
     use_device(dev)
     sionna.phy.config.seed = int(seed)
-    S, U = levels.shape[0], gain.shape[0]
+    S, U, J = levels.shape[0], gain.shape[0], gain.shape[1]
     lv = torch.tensor(levels, device=dev)
     on = lv != wt.OFF                                                          # [S, 7]
     P = power_per_rbg_w()
@@ -227,24 +233,24 @@ def simulate(gain: torch.Tensor, levels: np.ndarray, link: LinkLayer, seed: int,
     has = serv >= 0
     sidx = serv.clamp_min(0)
     sig = P * g_serv
-    cellmask = (serv[:, None, :] == torch.arange(wt.J, device=dev)[None, :, None])  # [S, 7, U]
-    act = on[:, :, None].expand(S, wt.J, R).to(torch.float32)                  # first slot: full activity
+    cellmask = (serv[:, None, :] == torch.arange(J, device=dev)[None, :, None])  # [S, J, U]
+    act = on[:, :, None].expand(S, J, R).to(torch.float32)                     # first slot: full activity
     n_slots = REF["slots"] if slots is None else int(slots)
     bits0 = BUFFER_BITS if buffer_bits is None else float(buffer_bits)
     buffer = torch.where(has, torch.tensor(bits0, device=dev), torch.zeros((), device=dev)).expand(S, U).clone()
     avg = torch.ones((S, U), device=dev)
-    used = torch.zeros((S, wt.J), device=dev)
+    used = torch.zeros((S, J), device=dev)
     ar_s = torch.arange(S, device=dev)
     for _ in range(n_slots):
         if full_activity:
-            act = on[:, :, None].expand(S, wt.J, R).to(torch.float32)
+            act = on[:, :, None].expand(S, J, R).to(torch.float32)
         total = torch.einsum("scr,ucr->sur", act * P, gain)                     # [S, U, R]
         own = act[ar_s[:, None], sidx] * P * g_serv                             # own cell's contribution
         sinr = sig / (N0 + (total - own).clamp_min(0))
         rate = link.bits_per_re(sinr) * re                                      # [S, U, R] bits
         planned = torch.zeros((S, U), device=dev)
         alloc = torch.zeros((S, U, R), dtype=torch.bool, device=dev)
-        new_act = torch.zeros((S, wt.J, R), device=dev)
+        new_act = torch.zeros((S, J, R), device=dev)
         for r in range(R):
             elig = has & (buffer - planned > 0) & (rate[:, :, r] > 0)
             metric = torch.where(elig, rate[:, :, r] / avg, torch.full((), -1.0, device=dev))

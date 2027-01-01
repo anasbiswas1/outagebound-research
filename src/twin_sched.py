@@ -89,9 +89,12 @@ def link_table(linklayer) -> dict:
 
 
 # ----------------------------------------------------------------------------- geometry and measured channels
-def link_distance(pos: np.ndarray, height: np.ndarray) -> np.ndarray:
-    """[U, 7] 3-D distance from each user to the nearest wrap-around image of each cell."""
-    img = wt.CELLS[:, None, :] + wt.IMAGES[None, :, :]                                   # [7, 9, 2]
+def link_distance(pos: np.ndarray, height: np.ndarray, cells=None, images=None) -> np.ndarray:
+    """[U, J] 3-D distance from each user to the nearest wrap-around image of each cell (the 7-cell layout by
+    default)."""
+    cells = wt.CELLS if cells is None else np.asarray(cells)
+    images = wt.IMAGES if images is None else np.asarray(images)
+    img = cells[:, None, :] + images[None, :, :]                                         # [J, 9, 2]
     d2 = np.sqrt(((pos[:, None, None, :] - img[None, :, :, :]) ** 2).sum(-1)).min(-1)    # [U, 7]
     return np.sqrt(d2 ** 2 + (REF["bs_height"] - height[:, None]) ** 2)
 
@@ -174,7 +177,7 @@ class ChannelLibrary:
         b = np.digitize(d, DIST_BINS) - 1
         ind = np.broadcast_to(np.asarray(indoor, bool)[:, None], d.shape)
         R = next(iter(self.bins.values()))[1].shape[1]
-        G = np.empty((U, wt.J, R), np.float32)
+        G = np.empty((U, d.shape[1], R), np.float32)
         for key in sorted(self.bins):
             sel = np.argwhere((b == key[0]) & (ind == key[1]))
             if sel.size == 0:
@@ -304,14 +307,19 @@ def bank(n_in, n_out, seed_seq, library: ChannelLibrary, link: TableLink, device
 
 
 # ----------------------------------------------------------------------------- the burst for a whole bank at once (amendment 11)
-def burst_many(gains: torch.Tensor, levels: np.ndarray, link: TableLink, slots: int = None, max_elems: float = None):
+def burst_many(gains: torch.Tensor, levels: np.ndarray, link: TableLink, slots: int = None, max_elems: float = None,
+               select: str = "auto"):
     """The same scheduling rule as burst(), for P placements of one window together: gains [P, U, 7, R] (same users
     in every placement), levels [S, 7]. Every step is a dense tensor operation, with no copy back to the host inside
     the burst, so the cost is one pass for the whole bank instead of one per placement. Decoding draws are made for
     every user and setting in each slot and used where a user was scheduled; with block errors of zero the result is
     identical to burst() placement by placement. Placements are processed in chunks of at most max_elems
-    user-setting-group entries (by default 2.5e8 on a GPU and 3e7 on the CPU). Returns served [P, S, U] bool and use
-    [P, S, 7]."""
+    user-setting-group entries (by default 2.5e8 on a GPU and 3e7 on the CPU). select: how each cell picks its user
+    on a group, "masked" (a maximum over a cell-by-user mask, fastest at 7 cells) or "scatter" (a maximum per cell
+    by scatter, whose cost does not grow with the number of cells; notebook 05); "auto" takes "masked" up to 7 cells.
+    Both give the same choice, ties to the lower user index. Returns served [P, S, U] bool and use [P, S, J]."""
+    if select == "auto":
+        select = "masked" if gains.shape[2] <= 7 else "scatter"
     if max_elems is None:
         max_elems = 2.5e8 if gains.is_cuda else 3e7
     P = gains.shape[0]
@@ -319,12 +327,12 @@ def burst_many(gains: torch.Tensor, levels: np.ndarray, link: TableLink, slots: 
     per = max(1, int(max_elems // max(1, S * U * R)))
     out_s, out_u = [], []
     for p0 in range(0, P, per):
-        s_, u_ = _burst_chunk(gains[p0:p0 + per], levels, link, slots)
+        s_, u_ = _burst_chunk(gains[p0:p0 + per], levels, link, slots, select)
         out_s.append(s_); out_u.append(u_)
     return torch.cat(out_s), torch.cat(out_u)
 
 
-def _burst_chunk(gains, levels, link, slots):
+def _burst_chunk(gains, levels, link, slots, select="masked"):
     dev = gains.device
     P, U, J, R = gains.shape
     S = len(levels)
@@ -350,7 +358,12 @@ def _burst_chunk(gains, levels, link, slots):
                          torch.zeros((), device=dev)).clone()
     avg = torch.ones((P, S, U), device=dev)
     used = torch.zeros((P, S, J), device=dev)
-    cellmask = serv[:, :, None, :] == torch.arange(J, device=dev).view(1, 1, J, 1)    # [P, S, J, U]
+    if select == "masked":
+        cellmask = serv[:, :, None, :] == torch.arange(J, device=dev).view(1, 1, J, 1)    # [P, S, J, U]
+    else:
+        flat = ((torch.arange(P, device=dev)[:, None, None] * S + torch.arange(S, device=dev)[None, :, None]) * J
+                + sidx).reshape(-1)                                             # [P*S*U] index of (p, s, serving cell)
+        uidx = torch.arange(U, device=dev).view(1, 1, U).expand(P, S, U).reshape(-1)
     gT = gains.permute(0, 3, 2, 1).contiguous()                                 # [P, R, J, U]
     onP = on[None].expand(P, S, J)
     neg = torch.full((), -1.0, device=dev)
@@ -368,7 +381,15 @@ def _burst_chunk(gains, levels, link, slots):
             elig = has & (buffer - planned > 0) & (rr > 0)
             metric = torch.where(elig, rr / avg, neg)                           # [P, S, U]
             # per cell, the eligible user of highest metric; max returns the first (lowest) index among ties
-            val, who = torch.where(cellmask, metric[:, :, None, :], neg).max(-1)   # [P, S, J]
+            if select == "masked":
+                val, who = torch.where(cellmask, metric[:, :, None, :], neg).max(-1)   # [P, S, J]
+            else:
+                mf = metric.reshape(-1)
+                val = torch.full((P * S * J,), -1.0, device=dev).scatter_reduce(0, flat, mf, "amax")
+                cand = (mf > 0) & (mf >= val[flat])
+                who = torch.full((P * S * J,), U, dtype=torch.long, device=dev).scatter_reduce(
+                    0, flat, torch.where(cand, uidx, U), "amin")
+                val, who = val.view(P, S, J), who.view(P, S, J).clamp_max(U - 1)
             ok = (val > 0) & onP
             got = torch.zeros((P, S, U + 1), device=dev).scatter_reduce(
                 2, torch.where(ok, who, U), ok.to(torch.float32), "amax")[..., :U] > 0

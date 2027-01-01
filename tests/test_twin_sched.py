@@ -190,3 +190,18 @@ def test_level_noise_changes_levels_only_when_asked():
     lv = lambda g: -10 * np.log10(g.mean(-1))
     diff = lv(c) - lv(a)
     assert 1.0 < float(np.std(diff)) < 3.5
+
+
+def test_burst_many_scatter_selection_equals_masked():
+    """Notebook 05: the scatter selection picks the same user on every group as the masked one, with and without
+    block errors (the decoding draws are the same stream), so the two give identical bursts."""
+    rng = np.random.default_rng(24)
+    Gs = [_gains(rng, 90) for _ in range(3)]
+    idx = np.r_[wt.BASE, rng.choice(wt.C, 31, replace=False)]
+    for fail in (0.0, 0.2):
+        link = ts.TableLink(*_tables(fail))
+        link.reseed(3)
+        a = ts.burst_many(torch.as_tensor(np.stack(Gs)), wt.LEVELS[idx], link, select="masked")
+        link.reseed(3)
+        b = ts.burst_many(torch.as_tensor(np.stack(Gs)), wt.LEVELS[idx], link, select="scatter")
+        assert torch.equal(a[0], b[0]) and torch.allclose(a[1], b[1])

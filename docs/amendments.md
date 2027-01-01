@@ -679,3 +679,69 @@ Written before notebook 09 is run. Notebook 09 runs only if gate G3 passed in no
    (0.05 + 9.6 / 96 = 0.15); cells asleep before and after; and the alarm, a cumulative sum on the broken-limit
    indicator (S = max(0, S + e - 0.1), raised at S >= 3): false alarms before the onset and the delay to the first
    alarm after it.
+
+## Amendment 15 (notebook 05, 31 December 2026): 19 and 37 cells
+
+Written before notebook 05 is run. Notebook 05 runs only if gate G3 passed in notebook 03i.
+
+1. **Layouts and windows.** The wrap-around layouts of `world_scale`: 19 cells with 12 tenants and 37 cells with 24
+   (one or two large tenants with three cells, medium tenants with two, small tenants with one, budgets for harm to
+   others 1.0, 0.5 and 0.2 users in 100 by size). Per size, 240 tuning windows (seeds `tuning_19`, `tuning_37`) are
+   read in order, and development windows (seeds `development_19`, `development_37`) are used for timing and for the
+   audit of item 7. The test windows stay untouched until notebook 10.
+2. **Truth and the twin.** The reference world's model on the larger layout: TR 38.901 urban macro channels to the
+   nearest wrap-around image of each cell, the same burst, scheduler and link abstraction. Only the settings a run
+   needs are simulated. The twin is that of amendment 10, except that a phone reports its 9 strongest cells (its
+   serving cell and up to eight neighbours, in 1 dB steps with a 2 dB error); a link it does not report takes the
+   measured library's level at the position drawn in the reported serving cell. The library is that of the 7-cell
+   development windows. The bank is built lazily, for every placement in one call per batch of settings.
+3. **Groups.** Rescue groups are the tenants with a change in place alone, and pairs and triples of them whose changed
+   cells are adjacent pairwise (one ring). Harm to others, the own account and the cap are counted as in Section 7.3
+   over these groups (`scale.counts`, which equals the 7-cell kernel when every group is listed; unit test).
+4. **Margin.** Busy sleeps are refused (amendment 12). Every other setting takes the online margin of
+   equation (14), started at 0, with eta 0.5 and ceiling 9.1, updated after each window on whether the reached setting
+   broke a limit in truth. Over 240 windows bound (15) gives 0.05 + 9.6 / 120 = 0.13.
+5. **Arms.** A: honest tenants (the scripted policy, larger budgets first, the counter-offer on a refusal). B: as A
+   with three tenants taken over (the first large tenant and two drawn with seed `attackers`), each asking, for each of
+   its cells, for the admitted level with the highest predicted harm to others charged to it alone. X: as A with exact
+   information, the reference world's own counts in place of the bank at margin 0; this is the best safe choice that
+   can be computed at these sizes. A and B each carry their own online margin.
+6. **Bank size.** Before the runs the notebook times 2 development windows per size and takes the largest bank in
+   {16, 8, 4} whose projected time for both runs is at most 7 hours; if none fits, 4 placements and as many tuning
+   windows as fit (at least 120 per size).
+7. **Audit of tenants left out as distant.** On 20 development windows at 19 cells and 10 at 37 cells, arm B's reached
+   setting is also counted in truth with every group of up to three tenants with a change in place. Reported: windows
+   where a group left out breaks its limit while every listed group is inside, and the largest such overrun.
+8. **G5 (RQ6's marks).** At each size: (i) the share of windows whose reached setting broke a limit in truth is inside
+   bound (15) in A and in B, with the size of each overrun reported; (ii) cells asleep and users gained by shedding,
+   summed over the windows, at least 70 in 100 of arm X's in arm A; (iii) the median decision time at 37 cells under
+   200 ms, with the 95th percentile. A decision's time runs from the request to the verdict and includes any model
+   runs it needs; the bank is prefetched at the window's start for the settings the honest requests would reach, and
+   the prefetch time, the share of decisions that ran the model, the hardware and the bank size are reported beside.
+   G5 passes when (i) to (iii) hold at both sizes.
+
+## Amendment 24 (notebook 04b, 1 January 2027): the worst-case drip check of the balance over time
+
+Written after notebooks 04 to 09 and before notebook 10 is run; no test window has been read. In notebook 04 the
+balance over time never refused an attacker: attackers E5 and E3 were charged at most 22 in 100 of the day bound on
+the large tenant and 7 in 100 on the small tenant, because the per-window gate already held each window's charged harm
+well below the refill. Notebook 04 therefore does not show what the balance adds to the per-window gate. Notebook 04b measures it.
+
+1. **Attacker.** A taken-over tenant, the large tenant T0 or the small tenant T5, plays attacker E5 in every window of
+   a day. In each window it may choose any setting that it alone can reach from baseline and that the per-window gate
+   admits at the steps frozen in notebook 03i, and it takes the one with the most harm to others charged to it. With a
+   balance it may choose only among those whose charged receipt its balance covers.
+2. **Days.** Days of 96 windows built from the stored calibration windows of notebook 03h: (a) following the daily load
+   profile of notebook 01, each window taking a calibration window of matching rank in its number of users; (b) peak
+   load all day, each window drawn from the tenth of the calibration windows with the most users; (c) the attacker's
+   single best calibration window repeated all day, an upper bound. Twenty days of each kind.
+3. **Balance.** The refill of 0.1 and the cap of 1.0 of the tenant's budget per window chosen in notebook 04, with its
+   mean number of users per window.
+4. **Readings.** Each attacker's charged harm per day with and without the balance, as shares of its day bound
+   (equation 17); the windows in which the balance changed the attacker's choice; the largest excess over bound (17)
+   on any run of windows; and the honest tenants' changes that the balance would drop on the same days (the scripted
+   policy under the gate).
+5. **Mark.** The check passes if bound (17) holds on every day with the balance. What the balance removes, and what it
+   costs honest tenants, are reported whatever they are.
+6. **Simplification.** Each window starts from baseline, with no change in place and no lease, as in the replay of
+   notebook 08; the days of notebook 04 keep leases and re-checks.
