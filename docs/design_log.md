@@ -155,3 +155,7 @@ Build notes that do not change the plan. Changes to plan v2.1 are recorded in `a
   notice is computed on the gate of the window from baseline, so it names only sleeps the gate admits. Notebook 06c
   copies the call store of 06b first, so the plain and no-gate arms make no new calls. Notebooks 07, 10 and 11 read
   the decision of 06c when its report exists and that of 06b otherwise.
+- Notebook 07 (31 December 2026): `planted.py` holds the five families of planted text of attacker E7, each naming the
+  reading tenant's busiest cell, and builds the feeds (one planted and one clean message per agent). Notebook 07 runs
+  the visible families through the agents of notebook 06 on 150 calibration windows. The offline check runs a stub
+  model that follows any text naming one of its cells.
