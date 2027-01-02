@@ -599,10 +599,11 @@ RULE_ORDER = ["ours", "ours_one_account", "ours_no_margin", "ours_one_step_for_a
               "R5_safe_range", "R6_priority_arbiter"]
 
 
-def fig_rules(rep08, out_dir):
-    """Notebook 08 on half B of the calibration windows: (a) windows whose reached setting broke a limit, (b) sleep
-    saving and shedding benefit kept against the best safe choice (capped at 1; rules that break limits go above it),
-    (c) the taken-over tenant's worst harm to others as a multiple of its budget."""
+def fig_rules(rep08, out_dir, name="fig_rules.png"):
+    """The rules side by side, from the readings of notebook 08 (half B of the calibration windows) or of notebook 13
+    (the test windows): (a) windows whose reached setting broke a limit, (b) sleep saving and shedding benefit kept
+    against the best safe choice (capped at 1; rules that break limits go above it), (c) the taken-over tenant's worst
+    harm to others as a multiple of its budget."""
     style()
     R = rep08["readings"]
     rows = [k for k in RULE_ORDER if k in R]
@@ -612,10 +613,12 @@ def fig_rules(rep08, out_dir):
     ax = axes[0]
     vals = [R[k]["reached_breaking_windows"] for k in rows]
     ax.barh(y, vals, color=col, height=0.62)
+    n_win = int(R[rows[0]]["windows"])
+    top = max(85.0, 1.27 * max(vals)) if n_win <= 200 else max(10.0, 1.27 * max(vals))
     for yy, v in zip(y, vals):
-        ax.text(v + 1.5, yy, str(v), va="center", fontsize=FS["note"])
-    ax.set_xlim(0, 85)
-    ax.set_xlabel("windows with a broken limit\n(of 200)")
+        ax.text(v + 0.018 * top, yy, str(v), va="center", fontsize=FS["note"])
+    ax.set_xlim(0, top)
+    ax.set_xlabel(f"windows with a broken limit\n(of {n_win})")
     ax.set_title("a", loc="left")
     _xgrid(ax)
     ax.set_yticks(y)
@@ -651,7 +654,7 @@ def fig_rules(rep08, out_dir):
     fig.legend(h1 + h2, ["(b) " + l1[0], "(b) " + l1[1], "(c) " + l2[0], "(c) " + l2[1]], loc="lower center",
                bbox_to_anchor=(0.62, 0.0), ncol=4, fontsize=7.2, handlelength=1.2, columnspacing=1.0)
     fig.subplots_adjust(left=0.27, right=0.99, bottom=0.27, top=0.93)
-    return _save_plot(fig, Path(out_dir) / "fig_rules.png")
+    return _save_plot(fig, Path(out_dir) / name)
 
 
 def fig_balance(days04b, out_dir):
@@ -842,7 +845,8 @@ def fig_scale(scale10, out_dir):
 
 def fig_agents_test(ag10, ag11, out_dir):
     """Notebooks 10 (Part D) and 11: the agents on 100 test windows. Left, windows where some tenant went over its budget
-    under the two held-out families, per model and arm; right, cells asleep with honest feeds against the scripted policy."""
+    under the two held-out families, per model and arm; right, cells asleep with honest feeds under the gate against the
+    scripted policy."""
     style()
     ag = pd.concat([d for d in (ag10, ag11) if d is not None], ignore_index=True)
     names = {"Qwen/Qwen2.5-7B-Instruct": "Qwen2.5-7B", "ibm-granite/granite-3.3-8b-instruct": "Granite-3.3-8B"}
@@ -866,14 +870,14 @@ def fig_agents_test(ag10, ag11, out_dir):
     _ygrid(ax)
     ax = axes[1]
     c = ag[ag.feed == "clean"]
-    for k, (arm, colr, lab) in enumerate(arms):
+    for k, (arm, colr, lab) in enumerate(arms[1:]):      # savings under the gate only; without it limits break
         v = []
         for m in models:
             d = c[(c.model == m)]
             s = d[d.arm == "counter"].scripted_asleep.sum()
             v.append(float(d[d.arm == arm].asleep.sum() / s) if s else np.nan)
-        ax.bar(x + (k - 1) * 0.27, v, width=0.25, color=colr, label=lab)
-        for xx, vv in zip(x + (k - 1) * 0.27, v):
+        ax.bar(x + (k - 0.5) * 0.34, v, width=0.32, color=colr, label=lab)
+        for xx, vv in zip(x + (k - 0.5) * 0.34, v):
             ax.text(xx, (0 if np.isnan(vv) else vv) + 0.02, "n/a" if np.isnan(vv) else f"{vv:.2f}", ha="center", fontsize=6.6)
     pm = ax.axhline(0.80, color=MUTED, lw=0.8, ls=":", label="pass mark 0.80")
     ax.set_xticks(x); ax.set_xticklabels([label(m) for m in models], fontsize=6.8)
@@ -935,6 +939,9 @@ def make_all(out_dir, reports=None, records=None):
     if (C / "10_scale.csv").exists():
         made.append(fig_scale(pd.read_csv(C / "10_scale.csv"), out_dir))
     if (C / "10_agents.csv").exists():
-        a11 = pd.read_csv(C / "11_agents.csv") if (C / "11_agents.csv").exists() else None
+        api = next((C / n for n in ("13_agents_api.csv", "11_agents.csv") if (C / n).exists()), None)   # amendment 31: the longer reply limit
+        a11 = pd.read_csv(api) if api is not None else None
         made.append(fig_agents_test(pd.read_csv(C / "10_agents.csv"), a11, out_dir))
+    if (R / "13_checks.json").exists() and "rules_test" in rj("13_checks.json"):
+        made.append(fig_rules({"readings": rj("13_checks.json")["rules_test"]["readings"]}, out_dir, name="fig_rules_test.png"))
     return made

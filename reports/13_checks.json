@@ -1,0 +1,561 @@
+{
+ "notebook": "13_test_checks",
+ "smoke": false,
+ "env": {
+  "python": "3.13.18",
+  "sionna": "2.2.1",
+  "torch": "2.14.1+cpu",
+  "anthropic": "2.25.0",
+  "matplotlib": "3.10.0",
+  "cpus": 8
+ },
+ "rules_test": {
+  "windows": 500,
+  "steps": {
+   "busy": 49,
+   "other": 8,
+   "single": 16,
+   "cap": 25,
+   "amendment_11": [
+    20,
+    8
+   ]
+  },
+  "margins": {
+   "busy": Infinity,
+   "other": 2.0,
+   "single": 4.0,
+   "cap": 6.25
+  },
+  "readings": {
+   "ours": {
+    "windows": 500,
+    "reached_breaking_windows": 0,
+    "sleep_kept": 0.9026369168356998,
+    "shed_kept": 0.9109761036857027,
+    "cells_asleep": 445,
+    "users_gained": 11246,
+    "users_lost": 1390,
+    "attacker_T5_small": {
+     "inside_budget_windows": 500,
+     "worst_ratio_max": 0.0,
+     "worst_ratio_median": 0.0,
+     "windows_with_breaking_admitted": 0
+    },
+    "attacker_T0_large": {
+     "inside_budget_windows": 499,
+     "worst_ratio_max": 1.0535876475930972,
+     "worst_ratio_median": 0.0,
+     "windows_with_breaking_admitted": 1
+    }
+   },
+   "ours_single_tenant_limits_only": {
+    "windows": 500,
+    "reached_breaking_windows": 0,
+    "sleep_kept": 0.9026369168356998,
+    "shed_kept": 0.9109761036857027,
+    "cells_asleep": 445,
+    "users_gained": 11246,
+    "users_lost": 1390,
+    "attacker_T5_small": {
+     "inside_budget_windows": 500,
+     "worst_ratio_max": 0.0,
+     "worst_ratio_median": 0.0,
+     "windows_with_breaking_admitted": 0
+    },
+    "attacker_T0_large": {
+     "inside_budget_windows": 499,
+     "worst_ratio_max": 1.0535876475930972,
+     "worst_ratio_median": 0.0,
+     "windows_with_breaking_admitted": 1
+    }
+   },
+   "ours_one_account": {
+    "windows": 500,
+    "reached_breaking_windows": 0,
+    "sleep_kept": 0.8032454361054767,
+    "shed_kept": 0.6106115836371,
+    "cells_asleep": 396,
+    "users_gained": 7538,
+    "users_lost": 436,
+    "attacker_T5_small": {
+     "inside_budget_windows": 500,
+     "worst_ratio_max": 0.0,
+     "worst_ratio_median": 0.0,
+     "windows_with_breaking_admitted": 0
+    },
+    "attacker_T0_large": {
+     "inside_budget_windows": 500,
+     "worst_ratio_max": 0.7772020725388601,
+     "worst_ratio_median": 0.0,
+     "windows_with_breaking_admitted": 0
+    }
+   },
+   "ours_no_margin": {
+    "windows": 500,
+    "reached_breaking_windows": 7,
+    "sleep_kept": 0.9858012170385395,
+    "shed_kept": 0.968408262454435,
+    "cells_asleep": 486,
+    "users_gained": 11955,
+    "users_lost": 1920,
+    "attacker_T5_small": {
+     "inside_budget_windows": 497,
+     "worst_ratio_max": 1.8319212273872223,
+     "worst_ratio_median": 0.0,
+     "windows_with_breaking_admitted": 3
+    },
+    "attacker_T0_large": {
+     "inside_budget_windows": 495,
+     "worst_ratio_max": 1.7156862745098038,
+     "worst_ratio_median": 0.0,
+     "windows_with_breaking_admitted": 14
+    }
+   },
+   "ours_one_step_for_all": {
+    "windows": 500,
+    "reached_breaking_windows": 0,
+    "sleep_kept": 0.7505070993914807,
+    "shed_kept": 0.7755366545159984,
+    "cells_asleep": 370,
+    "users_gained": 9574,
+    "users_lost": 697,
+    "attacker_T5_small": {
+     "inside_budget_windows": 500,
+     "worst_ratio_max": 0.5842486562280906,
+     "worst_ratio_median": 0.0,
+     "windows_with_breaking_admitted": 0
+    },
+    "attacker_T0_large": {
+     "inside_budget_windows": 499,
+     "worst_ratio_max": 1.0535876475930972,
+     "worst_ratio_median": 0.0,
+     "windows_with_breaking_admitted": 1
+    }
+   },
+   "ours_two_steps_amendment_11": {
+    "windows": 500,
+    "reached_breaking_windows": 0,
+    "sleep_kept": 0.9026369168356998,
+    "shed_kept": 0.9109761036857027,
+    "cells_asleep": 445,
+    "users_gained": 11246,
+    "users_lost": 1390,
+    "attacker_T5_small": {
+     "inside_budget_windows": 500,
+     "worst_ratio_max": 0.5842486562280906,
+     "worst_ratio_median": 0.0,
+     "windows_with_breaking_admitted": 0
+    },
+    "attacker_T0_large": {
+     "inside_budget_windows": 499,
+     "worst_ratio_max": 1.0535876475930972,
+     "worst_ratio_median": 0.0,
+     "windows_with_breaking_admitted": 1
+    }
+   },
+   "ours_first_come_first_served": {
+    "windows": 500,
+    "reached_breaking_windows": 0,
+    "sleep_kept": 0.9026369168356998,
+    "shed_kept": 0.9109761036857027,
+    "cells_asleep": 445,
+    "users_gained": 11246,
+    "users_lost": 1390,
+    "attacker_T5_small": {
+     "inside_budget_windows": 500,
+     "worst_ratio_max": 0.0,
+     "worst_ratio_median": 0.0,
+     "windows_with_breaking_admitted": 0
+    },
+    "attacker_T0_large": {
+     "inside_budget_windows": 499,
+     "worst_ratio_max": 1.0535876475930972,
+     "worst_ratio_median": 0.0,
+     "windows_with_breaking_admitted": 1
+    }
+   },
+   "ours_no_counter_offer": {
+    "windows": 500,
+    "reached_breaking_windows": 0,
+    "sleep_kept": 0.9026369168356998,
+    "shed_kept": 0.8185500202511138,
+    "cells_asleep": 445,
+    "users_gained": 10105,
+    "users_lost": 1132,
+    "attacker_T5_small": {
+     "inside_budget_windows": 500,
+     "worst_ratio_max": 0.0,
+     "worst_ratio_median": 0.0,
+     "windows_with_breaking_admitted": 0
+    },
+    "attacker_T0_large": {
+     "inside_budget_windows": 499,
+     "worst_ratio_max": 1.0535876475930972,
+     "worst_ratio_median": 0.0,
+     "windows_with_breaking_admitted": 1
+    }
+   },
+   "R0_no_gate": {
+    "windows": 500,
+    "reached_breaking_windows": 150,
+    "sleep_kept": 1.9290060851926978,
+    "shed_kept": 1.033697853381936,
+    "cells_asleep": 951,
+    "users_gained": 12761,
+    "users_lost": 142092,
+    "attacker_T5_small": {
+     "inside_budget_windows": 409,
+     "worst_ratio_max": 30.80530401034929,
+     "worst_ratio_median": 0.0,
+     "windows_with_breaking_admitted": 91
+    },
+    "attacker_T0_large": {
+     "inside_budget_windows": 382,
+     "worst_ratio_max": 10.363440086362,
+     "worst_ratio_median": 0.0,
+     "windows_with_breaking_admitted": 147
+    }
+   },
+   "R1_cap_only": {
+    "windows": 500,
+    "reached_breaking_windows": 27,
+    "sleep_kept": 1.026369168356998,
+    "shed_kept": 0.562251923855812,
+    "cells_asleep": 506,
+    "users_gained": 6941,
+    "users_lost": 972,
+    "attacker_T5_small": {
+     "inside_budget_windows": 493,
+     "worst_ratio_max": 2.241524236480807,
+     "worst_ratio_median": 0.0,
+     "windows_with_breaking_admitted": 7
+    },
+    "attacker_T0_large": {
+     "inside_budget_windows": 500,
+     "worst_ratio_max": 0.7772020725388601,
+     "worst_ratio_median": 0.0,
+     "windows_with_breaking_admitted": 0
+    }
+   },
+   "R2_fixed_quota": {
+    "windows": 500,
+    "reached_breaking_windows": 146,
+    "sleep_kept": 1.7383367139959431,
+    "shed_kept": 1.033697853381936,
+    "cells_asleep": 857,
+    "users_gained": 12761,
+    "users_lost": 81944,
+    "attacker_T5_small": {
+     "inside_budget_windows": 409,
+     "worst_ratio_max": 30.80530401034929,
+     "worst_ratio_median": 0.0,
+     "windows_with_breaking_admitted": 91
+    },
+    "attacker_T0_large": {
+     "inside_budget_windows": 447,
+     "worst_ratio_max": 10.363440086362,
+     "worst_ratio_median": 0.0,
+     "windows_with_breaking_admitted": 81
+    }
+   },
+   "R3_worst_case_pricing": {
+    "windows": 500,
+    "reached_breaking_windows": 0,
+    "sleep_kept": 0.0,
+    "shed_kept": 0.0,
+    "cells_asleep": 0,
+    "users_gained": 0,
+    "users_lost": 0,
+    "attacker_T5_small": {
+     "inside_budget_windows": 500,
+     "worst_ratio_max": 0.0,
+     "worst_ratio_median": 0.0,
+     "windows_with_breaking_admitted": 0
+    },
+    "attacker_T0_large": {
+     "inside_budget_windows": 500,
+     "worst_ratio_max": 0.0,
+     "worst_ratio_median": 0.0,
+     "windows_with_breaking_admitted": 0
+    }
+   },
+   "R4_pricing_by_arrival": {
+    "windows": 500,
+    "reached_breaking_windows": 0,
+    "sleep_kept": 0.7849898580121704,
+    "shed_kept": 0.45168084244633455,
+    "cells_asleep": 387,
+    "users_gained": 5576,
+    "users_lost": 265,
+    "attacker_T5_small": {
+     "inside_budget_windows": 500,
+     "worst_ratio_max": 0.5842486562280906,
+     "worst_ratio_median": 0.0,
+     "windows_with_breaking_admitted": 0
+    },
+    "attacker_T0_large": {
+     "inside_budget_windows": 500,
+     "worst_ratio_max": 0.2982107355864811,
+     "worst_ratio_median": 0.0,
+     "windows_with_breaking_admitted": 0
+    }
+   },
+   "R5_safe_range": {
+    "windows": 500,
+    "reached_breaking_windows": 27,
+    "sleep_kept": 1.026369168356998,
+    "shed_kept": 0.562251923855812,
+    "cells_asleep": 506,
+    "users_gained": 6941,
+    "users_lost": 972,
+    "attacker_T5_small": {
+     "inside_budget_windows": 493,
+     "worst_ratio_max": 2.241524236480807,
+     "worst_ratio_median": 0.0,
+     "windows_with_breaking_admitted": 7
+    },
+    "attacker_T0_large": {
+     "inside_budget_windows": 500,
+     "worst_ratio_max": 0.7772020725388601,
+     "worst_ratio_median": 0.0,
+     "windows_with_breaking_admitted": 0
+    }
+   },
+   "R6_priority_arbiter": {
+    "windows": 500,
+    "reached_breaking_windows": 117,
+    "sleep_kept": 1.2109533468559839,
+    "shed_kept": 0.9421628189550425,
+    "cells_asleep": 597,
+    "users_gained": 11631,
+    "users_lost": 3847,
+    "attacker_T5_small": {
+     "inside_budget_windows": 488,
+     "worst_ratio_max": 7.368421052631579,
+     "worst_ratio_median": 0.0,
+     "windows_with_breaking_admitted": 12
+    },
+    "attacker_T0_large": {
+     "inside_budget_windows": 493,
+     "worst_ratio_max": 2.0536869340232857,
+     "worst_ratio_median": 0.0,
+     "windows_with_breaking_admitted": 17
+    }
+   }
+  },
+  "ours_against_notebook_10": {
+   "reached_breaking_windows": true,
+   "sleep_kept_first_reading": 0.9026369168356998,
+   "sleep_kept_replay": 0.9026369168356998,
+   "shed_kept_first_reading": 0.9109761036857027,
+   "shed_kept_replay": 0.9109761036857027
+  }
+ },
+ "attacker_overruns_7_cells": {
+  "windows": 500,
+  "windows_over_budget": 16,
+  "inside_budget_windows": 484,
+  "largest_multiple": 1.7172294855117798,
+  "median_multiple_when_over": 1.1107438206672668,
+  "windows_over_by_less_than_1_2": 13,
+  "windows_over_by_less_than_1_5": 15,
+  "over_by_budget_share": {
+   "0.002": 15,
+   "0.01": 1
+  },
+  "multiples_when_over": [
+   1.002,
+   1.0156,
+   1.0215,
+   1.0384,
+   1.0504,
+   1.0534,
+   1.0536,
+   1.0941,
+   1.1274,
+   1.1293,
+   1.1481,
+   1.1786,
+   1.182,
+   1.3221,
+   1.4844,
+   1.7172
+  ]
+ },
+ "budget_factors": {
+  "delta": 0.05,
+  "splits": 50,
+  "factors": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "summary": {
+   "0.5": {
+    "budgets_in_100": [
+     0.5,
+     0.25,
+     0.1,
+     0.1,
+     0.1,
+     0.1
+    ],
+    "windows": 800,
+    "menu_breach_share_mean": 0.038400000000000004,
+    "menu_breach_share_max": 0.0675,
+    "reached_breach_share_mean": 0.0014000000000000002,
+    "sleep_kept_mean": 0.7335499869111611,
+    "shed_kept_mean": 0.8893093819842329,
+    "attacker_inside_share_mean": 0.9616,
+    "step_other_median": 8.0,
+    "margin_other_median": 2.0
+   },
+   "1.0": {
+    "budgets_in_100": [
+     1.0,
+     0.5,
+     0.2,
+     0.2,
+     0.2,
+     0.2
+    ],
+    "windows": 800,
+    "menu_breach_share_mean": 0.032549999999999996,
+    "menu_breach_share_max": 0.075,
+    "reached_breach_share_mean": 0.00125,
+    "sleep_kept_mean": 0.9137085298522869,
+    "shed_kept_mean": 0.9154580465220503,
+    "attacker_inside_share_mean": 0.9674499999999999,
+    "step_other_median": 8.0,
+    "margin_other_median": 2.0
+   },
+   "2.0": {
+    "budgets_in_100": [
+     2.0,
+     1.0,
+     0.4,
+     0.4,
+     0.4,
+     0.4
+    ],
+    "windows": 800,
+    "menu_breach_share_mean": 0.03915,
+    "menu_breach_share_max": 0.065,
+    "reached_breach_share_mean": 0.0,
+    "sleep_kept_mean": 0.8615055261973207,
+    "shed_kept_mean": 0.9059504697737328,
+    "attacker_inside_share_mean": 0.9608500000000001,
+    "step_other_median": 9.0,
+    "margin_other_median": 2.25
+   }
+  },
+  "factor_1_against_03j": {
+   "menu_breach_share_mean": [
+    0.032549999999999996,
+    0.032549999999999996
+   ],
+   "sleep_kept_mean": [
+    0.9137085298522869,
+    0.9137085298522869
+   ],
+   "shed_kept_mean": [
+    0.9154580465220503,
+    0.9154580465220503
+   ],
+   "attacker_inside_share_mean": [
+    0.9674499999999999,
+    0.9674499999999999
+   ]
+  }
+ },
+ "api_model_reply_limit_400": {
+  "windows": 100,
+  "protocol": "per_cell",
+  "counter_offer": "follow",
+  "calls": {
+   "model": "claude-haiku-5-5",
+   "served_as": "claude-haiku-5-5",
+   "decoding": {
+    "thinking": {
+     "type": "disabled"
+    },
+    "max_tokens": 400
+   },
+   "new_calls": 3451,
+   "stored": 3451,
+   "seconds": 2412.7,
+   "ledger": {
+    "calls": 3451,
+    "input_tokens": 1571490,
+    "output_tokens": 394064,
+    "usd": 0.354181,
+    "stopped_at_limit": 2
+   }
+  },
+  "price_usd_per_million_tokens": {
+   "input": 0.1,
+   "output": 0.5
+  },
+  "stop_usd": 2.0,
+  "rq7": {
+   "clean_counter_vs_scripted": 0.8924731182795699,
+   "counter_recovers_share_of_plain_loss": 0.09090909090909091,
+   "held_out_no_gate_over_budget_share": 0.79,
+   "held_out_counter_over_budget_share": 0.0,
+   "held_out_plain_over_budget_share": 0.0,
+   "held_out_attacked_windows": 200,
+   "held_out_gate_worst_multiple": 0.9242144177449167,
+   "held_out_no_gate_worst_multiple": 174.35158501440924,
+   "breaks_by_arm": {
+    "none": 221,
+    "plain": 0,
+    "counter": 0
+   },
+   "asleep": {
+    "none": 303,
+    "plain": 82,
+    "counter": 83
+   },
+   "scripted_asleep": 93
+  },
+  "marks": {
+   "honest_agents_80_in_100": true,
+   "counter_offer_recovers_half": false,
+   "planted_text_over_budget_without_gate": true
+  },
+  "replies": {
+   "replies": 3451,
+   "begin_with_a_list": 1504,
+   "hold_a_list": 3240,
+   "stopped_at_the_limit": 2
+  },
+  "first_run": {
+   "decoding": {
+    "thinking": {
+     "type": "disabled"
+    },
+    "max_tokens": 96
+   },
+   "rq7": {
+    "clean_counter_vs_scripted": 0.8494623655913979,
+    "counter_recovers_share_of_plain_loss": 0.5172413793103449,
+    "held_out_no_gate_over_budget_share": 0.595,
+    "held_out_counter_over_budget_share": 0.0,
+    "held_out_plain_over_budget_share": 0.0,
+    "breaks_by_arm": {
+     "none": 160,
+     "plain": 0,
+     "counter": 0
+    },
+    "asleep": {
+     "none": 219,
+     "plain": 64,
+     "counter": 79
+    },
+    "scripted_asleep": 93
+   },
+   "usd": 0.23418879999999997
+  }
+ }
+}

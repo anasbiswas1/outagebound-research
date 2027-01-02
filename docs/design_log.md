@@ -238,3 +238,14 @@ Build notes that do not change the plan. Changes to plan v2.1 are recorded in `a
 - Notebook 12 (1 January 2027): the paper's figures and numbers, drawn only from the committed reports and records
   (`src/paper_figures.py`, `src/paper_numbers.py`): the explanatory figures, the result figures at 600 dpi or more with
   no overlapping labels, and exact 95 % intervals for every share of windows the paper cites; no experiment is rerun.
+- Notebooks 13 and 13b (2 January 2027): `scale_checks.py` (run by notebook 13b) runs recorded windows at 19 and 37 cells again through
+  `scale_runs.run_one` and keeps the counts that `scale.truth` returns, so that the limit that was over can be named; a
+  rerun is compared with the first run's setting and worst ratio. The replay of the other rules on the test windows
+  and the budget sweep reuse `rules.py` and `calibrate.py`; for the sweep the budgets are scaled in place and put
+  back. `paper_figures.fig_rules` takes any number of windows, and `fig_agents_test` shows the savings of the gated
+  arms only (without the gate the agents put far more cells to sleep than the scripted policy, and limits break).
+- Notebook 13, run of 2 January 2027: Stages 1 to 9 ran on a new CPU runtime and wrote the report and records. Stage 10
+  then stopped with an import error, because the install of Stage 1 had replaced matplotlib on disk while the kernel
+  still held the earlier version (the one in the report's `env`). Stage 1 now drops the loaded matplotlib after the
+  install, and Stages 10 and 11 and the commit were run in a new process from the written report and records; no
+  reading was computed again.

@@ -915,3 +915,33 @@ Written while notebook 05b runs (120 of its 240 tuning windows at 37 cells done)
    number of windows actually run. A size with fewer than 100 stored windows is not stopped. Notebook 10 then stops at
    its Stage 8 and is run again; it resumes every part from the store.
 3. **Reporting.** The number of windows run at each size is reported with every reading of Part C.
+
+## Amendment 31 (notebooks 13 and 13b, 2 January 2027): checks after the locked test
+
+Written after the test of notebook 10 was read and before any of these checks was run. Nothing in the method changes,
+and the pass-mark table of notebook 10 stands as read. None of the readings below is a pass mark.
+
+1. **Other rules on the test windows.** R0 to R6 and the gate with one part removed or swapped (amendment 18) are
+   replayed on the 500 stored test windows at 7 cells, with the steps and margins that notebook 08 set on calibration
+   windows (`reports/08_rules.json`). The readings are those of notebook 08.
+2. **How far over.** For the menu attacker on the 500 test windows, the largest harm to others among the settings that
+   pass, as a multiple of the tenant's budget, is read from the stored windows of notebook 10. At 19 and 37 cells,
+   every test window in which a limit broke is run again with its recorded margins by `scale_runs.run_one`, unchanged,
+   and the limit that was over is named (the cap, a tenant's own account, or harm to others by a tenant or a group)
+   with its size. From the stored settings, the cells that the tenants not taken over kept asleep in the arm with
+   three tenants taken over are counted against the arm with honest tenants only.
+3. **Decision time on a GPU that is not shared.** The first 12 test windows at 37 cells and the windows of item 2 are
+   run again, one process at a time, and their decision times are set beside those of the first run, which shared the
+   GPU with the other size. The mark of RQ6 stays as read in notebook 10.
+4. **Budgets halved and doubled.** The budgets for harm to others are multiplied by 0.5 and by 2 (own budget and cap
+   unchanged). The 800 calibration windows of notebooks 03h and 03i are reduced again from their stored reference
+   tables and banks, and the procedure of notebook 03j is repeated at delta 0.05 with its 50 half splits. The factor 1
+   must return the numbers of notebook 03j.
+5. **The API model with a longer reply limit.** In notebook 11 the limit of 96 output tokens cut off about 45 in 100
+   of the API model's replies before the list of requests was written: of 2,965 stored replies, 1,458 begin with prose
+   and 1,192 of these stop without a closing mark, and 145 lists have no closing bracket. The model is run again on
+   the same windows, feeds and arms with a limit of 400 output tokens and no other change. Both runs are kept and
+   reported. The cost stop of this run is 2.00 US dollars, which keeps both runs together under the cap of 5.
+6. **Two notebooks.** Items 1, 4 and 5 and the 7-cell part of item 2 need no GPU and run in notebook 13. The windows
+   at 19 and 37 cells of items 2 and 3 run in notebook 13b when a GPU is free.
+7. **Reporting.** `reports/13_checks.json`, `reports/13b_scale_checks.json`, `records/13_*.csv` and `records/13b_*.csv`.
