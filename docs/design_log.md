@@ -249,3 +249,9 @@ Build notes that do not change the plan. Changes to plan v2.1 are recorded in `a
   still held the earlier version (the one in the report's `env`). Stage 1 now drops the loaded matplotlib after the
   install, and Stages 10 and 11 and the commit were run in a new process from the written report and records; no
   reading was computed again.
+- Notebook 14 (2 January 2027): `noise_check.py` draws the settings whose truth the test read again with fresh decoding
+  draws on the same users and channels. `hybrid_counts` copies the stored table and puts the drawn rows in place, so
+  the counts at a setting whose whole family (the setting, the baseline and every restore) was drawn again are those of
+  the fresh draw alone; counts at other settings are not read. `paper_figures`: the own-account text of `fig2_who_pays`
+  (a user may count in both accounts), the legend and note of `fig_locked`, and bound (14) in `fig_drift` drawn against
+  the windows since the onset with the margin axis raised to hold the highest margin.

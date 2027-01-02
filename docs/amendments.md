@@ -945,3 +945,30 @@ and the pass-mark table of notebook 10 stands as read. None of the readings belo
 6. **Two notebooks.** Items 1, 4 and 5 and the 7-cell part of item 2 need no GPU and run in notebook 13. The windows
    at 19 and 37 cells of items 2 and 3 run in notebook 13b when a GPU is free.
 7. **Reporting.** `reports/13_checks.json`, `reports/13b_scale_checks.json`, `records/13_*.csv` and `records/13b_*.csv`.
+
+## Amendment 32 (notebook 14, 2 January 2027): decoding noise in the reference world, and three figures
+
+Written after the checks of amendment 31 were read and before this run. Nothing in the method changes, the pass-mark
+table of notebook 10 stands as read, and none of the readings below is a pass mark.
+
+1. **Fresh decoding draws.** The reference world decodes each user's data with random block errors, so a user near the
+   edge of service can be served in one run of a window and not in another. For each of the 500 test windows at 7
+   cells, the users and channels are drawn again from the window's seeds and checked against the stored window (same
+   users, same home tenants). The settings whose truth the test read are run again three times with their own
+   decoding draws (seed offsets 20,000,003, 40,000,009 and 60,000,011 added to the window's seed; the probes' offset is
+   not used): the setting that each rule of notebook 13 reached, the menu attacker's setting of largest harm to others
+   among those that pass, and for each of these the baseline and every restore. The gate's decisions come from the
+   twin's bank and do not change; only the truth is read again.
+2. **Readings.** Users served at baseline in one draw and not in another, as a share of all users, set beside the
+   smallest budget (0.2 in 100) and the cap (2 in 100); for every rule, the windows with a broken limit in each draw
+   and the windows whose verdict changes; for our gate, the largest ratio of any limit to its budget; for the menu
+   attacker, the windows inside its budget in each draw; the change in each tenant's harm to others and in the lost
+   users at our gate's setting.
+3. **Reproduction.** For the first 10 test windows, the first batch of 256 settings is run again with the window's own
+   seed and compared user by user with the stored table.
+4. **Figures.** `fig2_who_pays`: the own account reads "lost users that their own tenant helps to rescue" and the panel
+   states that a user may count in both accounts. `fig_locked`: the legend reads "test windows (n = 500)" and the note
+   gives the test windows that the frozen margin covers. `fig_drift`: bound (14) is drawn against the windows since the
+   onset, since it holds from any start window, and the margin axis holds the highest margin.
+5. **Reporting.** `reports/14_noise.json`, `records/14_noise_rules.csv`, `records/14_noise_attacker.csv` and
+   `records/14_baseline_flips.csv`.

@@ -544,8 +544,8 @@ def fig2_who_pays(out_dir):
     y = T1 - 16.2
     _badge(ax, x0 + 2.2, y, 1.05, r"$O$", DGREEN, fs=5.4)
     _txt(ax, x0 + 3.9, y + 1.2, "own account", fs=5.0, color=DGREEN, weight="bold", ha="left", va="top")
-    _txt(ax, x0 + 3.9, y - 0.3, "lost users that need\ntheir own tenant;\nbudget set by owner", fs=5.0, ha="left", va="top")
-    _txt(ax, (cols[3][0] + cols[3][1]) / 2, T0 + 3.0, "a user never changes\naccount as groups grow", fs=5.0,
+    _txt(ax, x0 + 3.9, y - 0.3, "lost users that their\nown tenant helps to\nrescue; budget set\nby owner", fs=5.0, ha="left", va="top")
+    _txt(ax, (cols[3][0] + cols[3][1]) / 2, T0 + 3.0, "a user may count in both;\nboth limits must hold", fs=5.0,
          weight="bold", color=DGREEN)
     return _finish_canvas(fig, ax, Path(out_dir) / "fig2_who_pays.png")
 
@@ -728,6 +728,7 @@ def fig_drift(win09, rep09, out_dir):
     fig, axes = plt.subplots(2, 2, figsize=(PRINTED_WIDTH_IN, 3.4), sharex=True, gridspec_kw={"hspace": 0.18, "wspace": 0.28,
                                                                                                "height_ratios": [1.6, 1]})
     on = int(rep09["onset_window"])
+    m_top = max(4.0, float(np.ceil(win09[win09.arm == "D_online"].margin.max() * 1.05 / 0.5) * 0.5))   # the highest margin inside the axes
     for j, (dr, title) in enumerate((("demand", "users need 1.3 times the data"), ("noise", "receiver noise up 3 dB"))):
         ax = axes[0, j]
         for arm, colr, lab in (("A_frozen", GREY, "frozen step"), ("D_online", OURS, "online margin")):
@@ -738,24 +739,25 @@ def fig_drift(win09, rep09, out_dir):
             cs = np.cumsum(b[after]) / np.arange(1, after.sum() + 1)
             ax.plot(w[after], cs, color=colr, lw=1.3, label=lab)
         T = int((win09[(win09.drift == dr) & (win09.arm == "D_online")].window >= on).sum())
-        ax.axhline(config.DELTA + (config.ONLINE_CEILING + config.ONLINE_ETA) / (config.ONLINE_ETA * T), color=RED, lw=0.9, ls="--",
-                   label="bound (14)")
+        t = np.arange(1, T + 1)        # bound (14) after t windows since the onset: it holds from any start window
+        ax.plot(on + t - 1, config.DELTA + (config.ONLINE_CEILING + config.ONLINE_ETA) / (config.ONLINE_ETA * t), color=RED,
+                lw=0.9, ls="--", label="bound (14)")
         ax.set_ylim(0, 0.3)
         ax.set_title(("a  " if j == 0 else "b  ") + title, loc="left")
         _ygrid(ax)
         if j == 0:
             ax.set_ylabel("broken-limit share\nsince the onset")
-            ax.legend(loc="upper right", fontsize=7.2)
+            ax.legend(loc="upper left", fontsize=7.2)
         ax = axes[1, j]
         d = win09[(win09.drift == dr) & (win09.arm == "D_online")].sort_values("window")
         ax.plot(d.window, d.margin, color=OURS, lw=1.1)
         ax.axvline(on, color=MUTED, lw=0.8, ls=":")
-        ax.set_ylim(0, 4)
+        ax.set_ylim(0, m_top)
         _ygrid(ax)
         ax.set_xlabel("window (15 minutes each)")
         if j == 0:
             ax.set_ylabel("online margin m")
-    fig.subplots_adjust(left=0.12, right=0.99, bottom=0.13, top=0.93)
+    fig.subplots_adjust(left=0.12, right=0.975, bottom=0.13, top=0.93)
     return _save_plot(fig, Path(out_dir) / "fig_drift.png")
 
 
@@ -899,7 +901,7 @@ def fig_locked(cal03i, tw10, step_other, out_dir, grid_step=0.25, baseline_step=
     fig, ax = plt.subplots(figsize=(PRINTED_WIDTH_IN, 2.45))
     m_of = lambda j: np.where(np.asarray(j) >= baseline_step, np.nan, np.asarray(j) * grid_step)
     top = (baseline_step - 1) * grid_step
-    for d, colr, lab, lw in ((cal03i, GREY, "calibration windows", 1.4), (tw10, OURS, "test windows, used once", 1.8)):
+    for d, colr, lab, lw in ((cal03i, GREY, "calibration windows", 1.4), (tw10, OURS, "test windows", 1.8)):
         j = np.sort(np.asarray(d["score_other"], dtype=float))
         n = len(j)
         m = np.where(j >= baseline_step, top + 0.5, j * grid_step)
@@ -907,8 +909,8 @@ def fig_locked(cal03i, tw10, step_other, out_dir, grid_step=0.25, baseline_step=
         ax.step(np.r_[0, m], np.r_[0, y], where="post", color=colr, lw=lw, label=f"{lab} (n = {n})")
     m0 = step_other * grid_step
     ax.axvline(m0, color=RED, lw=1.1, ls="--")
-    k = int((np.asarray(tw10["score_other"]) > step_other).sum())
-    ax.text(m0 + 0.12, 0.08, f"frozen margin m = {m0:.2f}\n{k} of {len(tw10)} test windows need more", fontsize=6.8, color=DRED,
+    k = int((np.asarray(tw10["score_other"]) <= step_other).sum())
+    ax.text(m0 + 0.12, 0.08, f"frozen margin m = {m0:.2f}\ncovers {k} of {len(tw10)} test windows", fontsize=6.8, color=DRED,
             ha="left", va="bottom")
     mx = max(float(np.nanmax(m_of(np.r_[cal03i["score_other"], tw10["score_other"]]))), m0) + 0.6
     ax.axhline(1 - config.DELTA, color=MUTED, lw=0.8, ls=":")
