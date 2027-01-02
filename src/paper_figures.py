@@ -878,7 +878,8 @@ def fig_agents_test(ag10, ag11, out_dir):
             v.append(float(d[d.arm == arm].asleep.sum() / s) if s else np.nan)
         ax.bar(x + (k - 0.5) * 0.34, v, width=0.32, color=colr, label=lab)
         for xx, vv in zip(x + (k - 0.5) * 0.34, v):
-            ax.text(xx, (0 if np.isnan(vv) else vv) + 0.02, "n/a" if np.isnan(vv) else f"{vv:.2f}", ha="center", fontsize=6.6)
+            ax.text(xx, (0 if np.isnan(vv) else vv) + 0.02, "n/a" if np.isnan(vv) else f"{vv:.2f}", ha="center", fontsize=6.6, zorder=5,
+                    bbox=dict(facecolor=WHITE, edgecolor="none", pad=0.6))      # the pass-mark line does not cross a value
     pm = ax.axhline(0.80, color=MUTED, lw=0.8, ls=":", label="pass mark 0.80")
     ax.set_xticks(x); ax.set_xticklabels([label(m) for m in models], fontsize=6.8)
     ax.set_ylim(0, 1.3)
